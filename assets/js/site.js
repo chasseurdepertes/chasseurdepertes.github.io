@@ -1,0 +1,554 @@
+/* Chasseur de pertes : interactions du site. Aucune dépendance, aucun cookie. */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nf = (d = 0) => new Intl.NumberFormat('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const f0 = nf(0), f1 = nf(1), f2 = nf(2);
+  const NB = ' '; // espace fine insécable
+  const svg = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const pct = (x) => {
+    const v = x * 100;
+    return (v < 10 && Math.abs(v - Math.round(v)) > 0.05 ? f1.format(v) : f0.format(v)) + NB + '%';
+  };
+  const setFill = (input) => {
+    const p = ((input.value - input.min) / (input.max - input.min)) * 100;
+    input.style.setProperty('--p', p + '%');
+  };
+
+  /* ------------------------------------------------ navigation */
+  const nav = $('#nav'), progress = $('#progress'), burger = $('#burger');
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('solid', y > 24);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* section active : lien du menu et rail unifilaire */
+  const rail = $('#rail');
+  const alias = { goulot: 'probleme', calcul: 'preuve' };
+  const secs = $$('main > section, footer.site-foot');
+  const setActive = (sec) => {
+    const id = sec.id;
+    const navId = alias[id] || id;
+    $$('#nav-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + navId));
+    $$('#rail a').forEach(a => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    rail.classList.toggle('light', sec.dataset.theme === 'light');
+    rail.classList.toggle('away', id === 'top');
+  };
+  const secObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target); });
+  }, { rootMargin: '-48% 0px -50% 0px' });
+  secs.forEach(s => secObs.observe(s));
+
+  /* ------------------------------------------------ apparitions */
+  const revealTargets = $$('.rv, .chart, .why, #fiche');
+  const onReveal = new Map();
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      const fn = onReveal.get(e.target);
+      if (fn) fn();
+      revObs.unobserve(e.target);
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  const watch = (el, fn) => { if (fn) onReveal.set(el, fn); revObs.observe(el); };
+  revealTargets.forEach(el => watch(el));
+
+  /* ------------------------------------------------ héros : le réseau */
+  const net = $('#net');
+  const BASE = 110, PERIOD = 150, X0 = 140, NH = 10;
+  const tips = [];
+  let d = `M96 ${BASE} L${X0} ${BASE}`;
+  for (let i = 0; i < NH; i++) {
+    const x = X0 + i * PERIOD;
+    tips.push(x);
+    d += ` L${x + 22} ${BASE - 22} L${x + 22} ${BASE - 53} L${x + 53} ${BASE - 53} L${x + 75} ${BASE - 75} L${x + 97} ${BASE - 53} L${x + 128} ${BASE - 53} L${x + 128} ${BASE - 22} L${x + 150} ${BASE}`;
+  }
+  tips.push(X0 + NH * PERIOD);
+  d += ` L1640 ${BASE}`;
+  // poste source (symbole de transformateur : deux cercles)
+  const halo = svg('circle', { cx: 65, cy: BASE, r: 34, fill: '#F2A93B', 'fill-opacity': .1 }, net);
+  if (!reduce) svg('animate', { attributeName: 'fill-opacity', values: '0.08;0.24;0.08', dur: '3.2s', repeatCount: 'indefinite' }, halo);
+  svg('circle', { cx: 54, cy: BASE, r: 17, fill: 'none', stroke: '#F4EDE1', 'stroke-width': 2.5, 'stroke-opacity': .8 }, net);
+  svg('circle', { cx: 76, cy: BASE, r: 17, fill: 'none', stroke: '#F2A93B', 'stroke-width': 2.5 }, net);
+  const pl = svg('text', { x: 65, y: BASE + 50, 'text-anchor': 'middle', fill: '#AEB7CE', 'font-family': 'JetBrains Mono, monospace', 'font-size': 12, 'letter-spacing': 2 }, net);
+  pl.textContent = 'POSTE';
+  svg('path', { d, fill: 'none', stroke: '#F2A93B', 'stroke-width': 3, 'stroke-linejoin': 'round' }, net);
+  svg('path', { d, fill: 'none', stroke: '#FFE7BF', 'stroke-width': 3.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', class: 'flow' }, net);
+  const houses = [];
+  tips.slice(1).forEach((x) => {
+    const g = svg('g', {}, net);
+    const drop = svg('line', { x1: x, y1: BASE, x2: x, y2: BASE + 58, class: 'net-drop' }, g);
+    svg('circle', { cx: x, cy: BASE, r: 4.5, fill: '#F2A93B' }, g);
+    const h = svg('path', { d: `M${x - 21} ${BASE + 104}L${x - 21} ${BASE + 76}L${x} ${BASE + 58}L${x + 21} ${BASE + 76}L${x + 21} ${BASE + 104}Z`, class: 'net-house' }, g);
+    const w = svg('rect', { x: x - 6, y: BASE + 82, width: 12, height: 12, rx: 2, class: 'net-win' }, g);
+    houses.push({ x, drop, h, w });
+  });
+  // viseur et étiquette
+  const sight = svg('g', { class: 'sight' }, net);
+  const sightRing = svg('g', { class: 'ring' }, sight);
+  svg('circle', { cx: 0, cy: 0, r: 36, fill: 'none', stroke: '#D0603A', 'stroke-width': 2.5 }, sightRing);
+  [[0, -46, 0, -28], [0, 28, 0, 46], [-46, 0, -28, 0], [28, 0, 46, 0]].forEach(([a, b, c, e]) =>
+    svg('line', { x1: a, y1: b, x2: c, y2: e, stroke: '#D0603A', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, sightRing));
+  const callout = svg('g', { class: 'callout' }, net);
+  const cBox = svg('rect', { x: 0, y: 0, height: 52, rx: 10, fill: '#18233F', stroke: 'rgba(208,96,58,.7)', 'stroke-width': 1.5 }, callout);
+  const cT1 = svg('text', { x: 14, y: 20, fill: '#F2A93B', 'font-size': 11.5, 'letter-spacing': 1.6, 'font-weight': 700 }, callout);
+  const cT2 = svg('text', { x: 14, y: 40, fill: '#F4EDE1', 'font-size': 14.5, 'font-family': 'Instrument Sans, system-ui, sans-serif', 'font-weight': 600 }, callout);
+  const reasons = [
+    ['À CONTRÔLER EN PRIORITÉ', 'Électricité −71 %, gaz stable'],
+    ['ÉCART AUX VOISINS', '94 % de moins que le quartier'],
+    ['SEUIL DE 100 DH', 'Factures tassées juste sous le seuil'],
+    ['QUALITÉ DE FACTURATION', 'Relevé estimé trois fois de suite'],
+    ['SECOND COMPTEUR', 'Eau stable, électricité en chute'],
+  ];
+  let ri = 0, hi = -1;
+  const visibleUnits = () => {
+    const r = net.getBoundingClientRect();
+    if (!r.height) return 1600;
+    const k = Math.max(r.width / 1600, r.height / 300);
+    return r.width / k;
+  };
+  const target = () => {
+    const vw = visibleUnits();
+    const cand = houses.map((h, i) => i).filter(i => houses[i].x < vw - 50);
+    if (!cand.length) return;
+    let n = cand[Math.floor(Math.random() * cand.length)];
+    if (n === hi && cand.length > 1) n = cand[(cand.indexOf(n) + 1) % cand.length];
+    if (hi >= 0) { const o = houses[hi]; o.h.classList.remove('hit'); o.drop.classList.remove('hit'); o.w.classList.remove('hit'); }
+    hi = n;
+    const H = houses[n];
+    H.h.classList.add('hit'); H.drop.classList.add('hit'); H.w.classList.add('hit');
+    sight.setAttribute('transform', `translate(${H.x} ${BASE + 82})`);
+    sight.style.transform = `translate(${H.x}px, ${BASE + 82}px)`;
+    const [a, b] = reasons[ri++ % reasons.length];
+    cT1.textContent = a; cT2.textContent = b;
+    const r = net.getBoundingClientRect();
+    const k = r.height ? Math.max(r.width / 1600, r.height / 300) : 1;
+    const z = Math.max(1, 0.78 / k);
+    cT1.setAttribute('font-size', 11.5 * z); cT1.setAttribute('x', 14 * z); cT1.setAttribute('y', 20 * z);
+    cT2.setAttribute('font-size', 14.5 * z); cT2.setAttribute('x', 14 * z); cT2.setAttribute('y', 40 * z);
+    cBox.setAttribute('height', 52 * z);
+    let w = 260;
+    try { w = Math.max(cT1.getComputedTextLength(), cT2.getComputedTextLength()) + 28 * z; } catch (_) { /* rendu différé */ }
+    cBox.setAttribute('width', w);
+    let cx = H.x + 52;
+    if (cx + w > vw - 8) cx = H.x - 52 - w;
+    if (cx < 100) cx = Math.max(4, Math.min(H.x + 52, vw - w - 8));
+    const cy = z > 1 ? BASE + 118 : BASE - 2;
+    callout.setAttribute('transform', `translate(${cx} ${cy})`);
+    callout.style.transform = `translate(${cx}px, ${cy}px)`;
+    if (!reduce) requestAnimationFrame(() => { sight.classList.add('ready'); callout.classList.add('ready'); });
+  };
+  // on attend les polices pour mesurer les étiquettes
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
+    target();
+    if (!reduce) setInterval(() => { if (!document.hidden) target(); }, 3400);
+  });
+  window.addEventListener('resize', () => { if (hi >= 0 && houses[hi].x > visibleUnits() - 50) target(); });
+
+  /* compteur de pertes : ≈ 2 Md DH par an */
+  const tick = $('#ticker');
+  const RATE = 2e9 / (365.25 * 24 * 3600);
+  const t0 = performance.now();
+  let lastTick = 0;
+  const loop = (t) => {
+    if (t - lastTick > 90) {
+      lastTick = t;
+      tick.textContent = f0.format(((t - t0) / 1000) * RATE) + NB + 'DH';
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+
+  /* ------------------------------------------------ 1. problème : 100 kWh */
+  const cellsEl = $('#cells');
+  const cells = [];
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement('span');
+    c.className = 'cell';
+    c.style.setProperty('--i', i);
+    cellsEl.appendChild(c);
+    cells.push(c);
+  }
+  const NETS = {
+    elec: { bill: 85.34, goal: 93, unit: '1 case = 1 kWh sur 100 distribués', label: 'kWh' },
+    eau: { bill: 68.49, goal: 80, unit: '1 case = 1 m³ sur 100 distribués', label: 'm³' },
+  };
+  const drawNet = (key) => {
+    const n = NETS[key];
+    const billed = Math.round(n.bill);
+    cells.forEach((c, i) => {
+      c.classList.toggle('lost', i >= billed);
+      c.classList.toggle('gap', i >= billed && i < n.goal);
+    });
+    $('#r-bill').textContent = f2.format(n.bill) + NB + '%';
+    $('#r-goal').textContent = n.goal + NB + '%';
+    $('#r-gap').textContent = f1.format(n.goal - n.bill) + NB + 'pts';
+    $('#kwh-unit').textContent = n.unit.replace(' 100', ' 100');
+    cellsEl.setAttribute('aria-label', `Sur 100 ${n.label} distribués, ${billed} sont facturés et ${100 - billed} ne le sont jamais. L’objectif du contrat est ${n.goal}.`);
+    $$('[data-net]').forEach(b => b.setAttribute('aria-pressed', b.dataset.net === key));
+  };
+  $$('[data-net]').forEach(b => b.addEventListener('click', () => drawNet(b.dataset.net)));
+  drawNet('elec');
+
+  /* ------------------------------------------------ 2. goulot */
+  const dotsEl = $('#dots');
+  const dots = [];
+  let seed = 20260915;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const order = Array.from({ length: 1000 }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const rank = new Array(1000);
+  order.forEach((v, i) => { rank[v] = i; });
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 1000; i++) { const s = document.createElement('span'); s.className = 'dot'; frag.appendChild(s); dots.push(s); }
+  dotsEl.appendChild(frag);
+  const teams = $('#teams');
+  let shown = 0;
+  const drawTeams = () => {
+    const t = +teams.value;
+    const n = Math.min(1000, t * 20);
+    dots.forEach((d, i) => d.classList.toggle('on', rank[i] < n));
+    const tl = t + ' équipe' + (t > 1 ? 's' : '');
+    $('#teams-out').textContent = tl;
+    $('#cov-t').textContent = tl;
+    $('#cov').textContent = pct(Math.min(1, t * 2000 / 100000));
+    $('#cov-c').textContent = f0.format(t * 2000) + ' contrôles';
+    $('#dots-n').textContent = f0.format(n) + ' points contrôlés';
+    dotsEl.setAttribute('aria-label', `1 000 points représentent 100 000 clients. Avec ${tl}, ${n} points sont contrôlés dans l’année.`);
+    setFill(teams);
+    shown = n;
+  };
+  teams.addEventListener('input', drawTeams);
+  // les points s'allument une fois la section visible
+  dots.forEach(d => d.classList.remove('on'));
+  setFill(teams);
+  watch(dotsEl, () => setTimeout(drawTeams, reduce ? 0 : 350));
+
+  /* ------------------------------------------------ 3. fiche client */
+  (() => {
+    const box = $('#fiche-chart');
+    const W = 520, H = 190, L = 34, R = 22, T = 10, B = 26;
+    const years = [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012];
+    const client = [null, 47, 65, 23, 19, 10, 12, 11];
+    const vois = (window.CDP_DATA && window.CDP_DATA.voisins63) || [95, 98, 97, 98, 100, 102, 107, 115];
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Consommation du client de 47 à 65 kWh par mois en 2006 et 2007, puis environ 10 kWh à partir de 2010, alors que ses voisins restent autour de 100 kWh.' });
+    const X = (i) => L + (i / (years.length - 1)) * (W - L - R);
+    const Y = (v) => T + (1 - v / 150) * (H - T - B);
+    [0, 50, 100, 150].forEach(v => {
+      svg('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'rgba(18,26,46,.08)' }, s);
+      const t = svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s);
+      t.textContent = v;
+    });
+    years.forEach((y, i) => {
+      const t = svg('text', { x: X(i), y: H - 4, 'text-anchor': 'middle', 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s);
+      t.textContent = y;
+    });
+    svg('path', { d: vois.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(''), fill: 'none', stroke: '#4A5068', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
+    const pts = client.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
+    const p = svg('path', { d: pts.map((q, i) => (i ? 'L' : 'M') + q[0] + ' ' + q[1]).join(''), fill: 'none', stroke: '#D0603A', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s);
+    const dotsC = pts.map(q => svg('circle', { cx: q[0], cy: q[1], r: 4, fill: '#D0603A', stroke: '#fff', 'stroke-width': 1.5, opacity: reduce ? 1 : 0, style: 'transition:opacity .4s' }, s));
+    box.appendChild(s);
+    const len = p.getTotalLength ? p.getTotalLength() : 600;
+    if (!reduce) { p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .4s'; }
+    watch($('#fiche'), () => {
+      $('#score-arc').style.strokeDashoffset = 226.2 * (1 - 0.68);
+      p.style.strokeDashoffset = 0;
+      dotsC.forEach((c, i) => setTimeout(() => c.setAttribute('opacity', 1), 500 + i * 180));
+    });
+  })();
+
+  /* ------------------------------------------------ courbe du POC */
+  const D = window.CDP_DATA;
+  const cumAt = (which, kk) => {
+    if (which === 'h') return kk * D.taux;
+    const K = D.k, a = D[which], last = K.length - 1;
+    if (kk <= 0) return 0;
+    if (kk >= K[last]) {
+      // au-delà de la courbe mesurée : droite prudente jusqu'à « tous les clients contrôlés »
+      const t = Math.min(1, (kk - K[last]) / (D.N - K[last]));
+      return a[last] + (D.fraudes - a[last]) * t;
+    }
+    let i = 1;
+    while (K[i] < kk) i++;
+    return a[i - 1] + (a[i] - a[i - 1]) * (kk - K[i - 1]) / (K[i] - K[i - 1]);
+  };
+
+  const DM = D.demo;
+  const cumDemo = (which, kk) => {
+    if (which === 'h') return kk * D.taux;
+    const K = DM.x, a = DM[which];
+    if (kk <= 0) return 0;
+    let i = 1;
+    while (i < K.length - 1 && K[i] < kk) i++;
+    return a[i - 1] + (a[i] - a[i - 1]) * (kk - K[i - 1]) / (K[i] - K[i - 1]);
+  };
+  (() => {
+    const box = $('#gain-chart');
+    const W = 720, H = 440, L = 56, R = 24, T = 16, B = 52;
+    const XMAX = DM.x[DM.x.length - 1], YMAX = 900;
+    const cumAt = cumDemo;
+    const X = (k) => L + (k / XMAX) * (W - L - R);
+    const Y = (v) => T + (1 - v / YMAX) * (H - T - B);
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: 'slider', 'aria-label': 'Nombre de contrôles sur la courbe du POC', 'aria-valuemin': 100, 'aria-valuemax': XMAX, 'aria-valuenow': 1000 });
+    const defs = svg('defs', {}, s);
+    const hatch = svg('pattern', { id: 'hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    svg('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#F2A93B', 'stroke-width': 2, 'stroke-opacity': .35 }, hatch);
+    [0, 300, 600, 900].forEach(v => {
+      svg('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: 'ax' }, s);
+      const t = svg('text', { x: L - 10, y: Y(v) + 4, 'text-anchor': 'end', class: 'ax-t' }, s);
+      t.textContent = f0.format(v);
+    });
+    [0, 1000, 2000, 3000, 4000].forEach(v => {
+      const t = svg('text', { x: X(v), y: H - B + 22, 'text-anchor': 'middle', class: 'ax-t' }, s);
+      t.textContent = f0.format(v);
+    });
+    const xl = svg('text', { x: L, y: H - 6, class: 'ax-t' }, s);
+    xl.textContent = 'Contrôles effectués, du plus suspect au moins suspect →';
+    const yl = svg('text', { x: L + 8, y: T + 14, class: 'ax-t' }, s);
+    yl.textContent = 'Fraudes trouvées';
+    // repère 1 % des clients
+    const k1 = Math.round(D.N * 0.01);
+    svg('line', { x1: X(k1), x2: X(k1), y1: T + 24, y2: H - B, stroke: 'rgba(244,237,225,.22)', 'stroke-dasharray': '2 5' }, s);
+    const k1t = svg('text', { x: X(k1) + 6, y: Y(750), class: 'ax-t' }, s);
+    k1t.textContent = '1 % des clients';
+    const ks = DM.x.slice();
+    const line = (w) => ks.map((k, i) => (i ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(cumAt(w, k)).toFixed(1)).join('');
+    const area = line('m') + ks.slice().reverse().map(k => 'L' + X(k).toFixed(1) + ' ' + Y(cumAt('r', k)).toFixed(1)).join('') + 'Z';
+    svg('path', { d: area, class: 'gain' }, s);
+    const lh = svg('path', { d: line('h'), class: 'l-h' }, s);
+    const lr = svg('path', { d: line('r'), class: 'l-r draw' }, s);
+    const lm = svg('path', { d: line('m'), class: 'l-m draw' }, s);
+    [lr, lm].forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength ? p.getTotalLength() : 1200)));
+    const lab = (txt, y, cls, fill) => { const t = svg('text', { x: W - R, y, 'text-anchor': 'end', class: 'lbl ' + cls, fill }, s); t.textContent = txt; };
+    lab('Chasseur de pertes', Y(cumAt('m', XMAX)) - 14, '', '#F2A93B');
+    lab('Meilleure règle simple', Y(cumAt('r', XMAX)) - 12, '', '#F4EDE1');
+    lab('Hasard', Y(cumAt('h', XMAX)) + 22, '', '#AEB7CE');
+    const cur = svg('line', { y1: T + 6, y2: H - B, class: 'cur' }, s);
+    const pm = svg('circle', { r: 7, class: 'pt-m' }, s);
+    const pr = svg('circle', { r: 5.5, class: 'pt-r' }, s);
+    const ph = svg('circle', { r: 5, class: 'pt-h' }, s);
+    box.appendChild(s);
+    const ratio = (a, b) => { const r = a / b; return '×' + (Math.abs(r - Math.round(r)) < 0.05 ? f0.format(Math.round(r)) : f1.format(r)); };
+    let kNow = 1000;
+    const set = (k) => {
+      k = Math.max(100, Math.min(XMAX, Math.round(k / 10) * 10));
+      kNow = k;
+      const m = cumAt('m', k), r = cumAt('r', k), h = cumAt('h', k);
+      cur.setAttribute('x1', X(k)); cur.setAttribute('x2', X(k));
+      pm.setAttribute('cx', X(k)); pm.setAttribute('cy', Y(m));
+      pr.setAttribute('cx', X(k)); pr.setAttribute('cy', Y(r));
+      ph.setAttribute('cx', X(k)); ph.setAttribute('cy', Y(h));
+      $('#ro-k').textContent = `Pour ${f0.format(k)} contrôles · ${pct(k / D.N)} des clients`;
+      $('#ro-m').textContent = f0.format(Math.round(m));
+      $('#ro-r').textContent = f0.format(Math.round(r));
+      $('#ro-h').textContent = f0.format(Math.round(h));
+      $('#ro-x').textContent = ratio(m, r);
+      $('#ro-xh').textContent = ratio(m, h);
+      s.setAttribute('aria-valuenow', k);
+      s.setAttribute('aria-valuetext', `${f0.format(k)} contrôles : ${Math.round(m)} fraudes avec le modèle, ${Math.round(r)} avec la meilleure règle, ${Math.round(h)} au hasard`);
+    };
+    const fromEvent = (e) => {
+      const r = s.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * W;
+      return ((x - L) / (W - L - R)) * XMAX;
+    };
+    s.addEventListener('pointermove', (e) => set(fromEvent(e)));
+    s.addEventListener('pointerdown', (e) => set(fromEvent(e)));
+    s.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 500 : 100;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(kNow + step); e.preventDefault(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(kNow - step); e.preventDefault(); }
+      if (e.key === 'Home') { set(100); e.preventDefault(); }
+      if (e.key === 'End') { set(XMAX); e.preventDefault(); }
+    });
+    set(1000);
+  })();
+
+  /* ------------------------------------------------ 5. calcul pour un réseau */
+  (() => {
+    const sc = $('#s-clients'), st = $('#s-teams'), sp = $('#s-prej');
+    const clientsOf = (v) => Math.round((100000 * Math.pow(15, v / 100)) / 10000) * 10000;
+    const mdh = (x) => {
+      const v = x / 1e6;
+      if (Math.abs(v) >= 100) return f0.format(v);
+      if (Math.abs(v) >= 1) return f1.format(v);
+      return f2.format(v);
+    };
+    const run = () => {
+      const clients = clientsOf(+sc.value), t = +st.value, prej = +sp.value;
+      const ctrl = Math.min(clients, t * 2000);
+      const q = ctrl / clients, kk = q * D.N;
+      const fm = Math.round(ctrl * cumAt('m', kk) / kk);
+      const fr = Math.round(ctrl * cumAt('r', kk) / kk);
+      const fh = Math.round(ctrl * D.taux);
+      const plus = fm - fr;
+      const det = plus * prej, half = det / 2, com = half * 0.15, net = half - com;
+      $('#o-clients').textContent = f0.format(clients);
+      $('#o-teams').textContent = t;
+      $('#o-prej').textContent = f0.format(prej) + NB + 'DH';
+      $('#sim-cov').innerHTML = `<b>${f0.format(ctrl)} contrôles par an</b>, soit ${pct(q)} des clients` + (q > 0.2 ? ' <span style="opacity:.8">(au-delà de 20 %, estimation prudente)</span>' : '');
+      $('#v-m').textContent = f0.format(fm);
+      $('#v-r').textContent = f0.format(fr);
+      $('#v-h').textContent = f0.format(fh);
+      $('#b-m').style.width = '100%';
+      $('#b-r').style.width = (fr / fm * 100) + '%';
+      $('#b-h').style.width = (fh / fm * 100) + '%';
+      $('#v-plus').textContent = '+' + f0.format(plus);
+      $('#w-det').textContent = mdh(det) + NB + 'MDH';
+      $('#w-half').textContent = '−' + mdh(half);
+      $('#w-com').textContent = '−' + mdh(com);
+      $('#w-net').textContent = '≈ ' + mdh(net) + NB + 'MDH';
+      [sc, st, sp].forEach(setFill);
+    };
+    [sc, st, sp].forEach(i => i.addEventListener('input', run));
+    run();
+  })();
+
+  /* ------------------------------------------------ 6. seuil de 100 DH */
+  (() => {
+    const sb = $('#s-bill');
+    const run = () => {
+      const v = +sb.value;
+      const free = v <= 100;
+      $('#o-bill').textContent = v + NB + 'DH';
+      $('#v-foyer').textContent = (free ? 0 : v) + NB + 'DH';
+      $('#v-etat').textContent = (free ? v : 0) + NB + 'DH';
+      $('#b-etat').classList.toggle('hot', free);
+      let msg;
+      if (free) msg = `<b>Le foyer ne paie plus rien.</b> L’État règle ${v} DH à sa place. Si les kWh manquants viennent d’un compteur trafiqué, c’est l’État qui paie la fraude.`;
+      else if (v <= 112) msg = `<b>La zone de tentation.</b> Il suffirait de faire disparaître ${v - 100} DH de consommation pour ne plus rien payer du tout. Notre moteur surveille les factures qui se tassent juste sous un seuil.`;
+      else msg = 'Au-dessus du seuil, le foyer paie toute sa facture. Glissez vers 100 DH pour voir ce qui se passe.';
+      $('#seuil-msg').innerHTML = msg;
+    };
+    sb.addEventListener('input', run);
+    run();
+  })();
+
+  /* ------------------------------------------------ 7. carte de positionnement */
+  (() => {
+    const box = $('#quad');
+    const W = 560, H = 470, cx = 262, cy = 250;
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Carte de positionnement : Chasseur de pertes est seul sur le quadrant des pertes commerciales détectées à partir des factures seules, sans compteur ni matériel.' });
+    svg('rect', { x: cx + 10, y: 30, width: W - cx - 14, height: cy - 42, rx: 18, fill: 'rgba(242,169,59,.06)', stroke: 'rgba(242,169,59,.4)', 'stroke-dasharray': '4 6' }, s);
+    svg('line', { x1: 4, x2: W - 4, y1: cy, y2: cy, class: 'q-ax' }, s);
+    svg('line', { x1: cx, x2: cx, y1: 22, y2: H - 24, class: 'q-ax' }, s);
+    const t = (x, y, txt, cls, anchor = 'start') => { const e = svg('text', { x, y, class: cls, 'text-anchor': anchor }, s); e.textContent = txt; return e; };
+    t(cx, 12, 'PERTES COMMERCIALES ↑', 'q-t', 'middle');
+    t(cx, H - 4, 'PERTES PHYSIQUES ↓', 'q-t', 'middle');
+    t(4, cy - 12, '← COMPTEURS OU MATÉRIEL', 'q-t');
+    t(W - 4, cy + 24, 'FACTURES SEULES →', 'q-t', 'end');
+    const big = window.innerWidth <= 600, LH = big ? 21 : 18, SH = big ? 18 : 16;
+    const item = (x, y, lines, subs) => {
+      svg('circle', { cx: x, cy: y - 5, r: 7, class: 'q-dot' }, s);
+      lines.forEach((l, i) => t(x + 16, y + i * LH, l, 'q-it'));
+      subs.forEach((l, i) => t(x + 16, y + lines.length * LH + 2 + i * SH, l, 'q-sub'));
+    };
+    item(14, 62, ['Logiciels de protection', 'des revenus'], ['Pensés pour les', 'compteurs intelligents']);
+    item(14, 168, ['Boîtiers posés', 'sur le réseau'], ['Du matériel à installer']);
+    item(14, 330, ['Détection des fuites'], ['Grandes conduites d’eau']);
+    const ux = cx + (W - cx) / 2 + 2, uy = 112;
+    const hal = svg('circle', { cx: ux, cy: uy, r: 40, class: 'q-halo' }, s);
+    if (!reduce) svg('animate', { attributeName: 'r', values: '30;46;30', dur: '3s', repeatCount: 'indefinite' }, hal);
+    svg('use', { href: '#mark', x: ux - 18, y: uy - 18, width: 36, height: 36 }, s);
+    const u1 = t(ux, uy + 68, 'Chasseur de pertes', 'q-it', 'middle');
+    u1.setAttribute('fill', '#F2A93B'); u1.style.fontSize = (big ? 23 : 21) + 'px'; u1.style.fontWeight = 800; u1.style.fontFamily = 'Bricolage Grotesque, sans-serif';
+    t(ux, uy + 92, 'Les factures actuelles,', 'q-sub', 'middle');
+    t(ux, uy + 92 + SH, 'les pertes commerciales', 'q-sub', 'middle');
+    box.appendChild(s);
+  })();
+
+  /* ------------------------------------------------ 8. carte du Maroc */
+  (() => {
+    const M = window.CDP_MAP; if (!M) return;
+    const box = $('#map'), tip = $('#map-tip');
+    const s = svg('svg', { viewBox: `0 0 ${M.W} ${M.H}`, role: 'img', 'aria-label': 'Carte des 12 régions du Maroc, chacune desservie par une SRM. Les premières régions approchées sont en safran.' });
+    const first = { 'MA-04': 1, 'MA-07': 2, 'MA-09': 3 };
+    const second = { 'MA-06': true };
+    M.regions.forEach(r => {
+      const p = svg('path', { d: r.d, class: first[r.id] ? 't1' : (second[r.id] ? 't2' : '') }, s);
+      const name = r.name + (first[r.id] ? ' · approchée en premier' : second[r.id] ? ' · en parallèle' : '');
+      const show = (e) => {
+        const b = box.getBoundingClientRect();
+        tip.textContent = name;
+        tip.style.left = (e.clientX - b.left) + 'px';
+        tip.style.top = (e.clientY - b.top) + 'px';
+        tip.classList.add('on');
+      };
+      p.addEventListener('pointermove', show);
+      p.addEventListener('pointerleave', () => tip.classList.remove('on'));
+    });
+    M.regions.forEach(r => {
+      if (!first[r.id]) return;
+      svg('circle', { cx: r.c[0], cy: r.c[1], r: 11, class: 'mpin' }, s);
+      const t = svg('text', { x: r.c[0], y: r.c[1] + 4.5, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#F2A93B', 'font-family': 'JetBrains Mono, monospace' }, s);
+      t.textContent = first[r.id];
+    });
+    box.insertBefore(s, tip);
+    const cap = document.createElement('p');
+    cap.className = 'mono muted';
+    cap.style.marginTop = '14px';
+    cap.textContent = '12 régions · 12 SRM · © OpenStreetMap';
+    box.appendChild(cap);
+  })();
+
+  /* ------------------------------------------------ 11. vidéo */
+  (() => {
+    const v = $('#video'), btn = $('#play'), pl = $('#player');
+    v.removeAttribute('controls');
+    btn.addEventListener('click', () => {
+      pl.classList.add('playing');
+      v.setAttribute('controls', '');
+      const tr = v.textTracks && v.textTracks[0];
+      if (tr) tr.mode = 'showing';
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+      v.focus();
+    });
+    v.addEventListener('play', () => { pl.classList.add('playing'); v.setAttribute('controls', ''); });
+  })();
+
+  /* ------------------------------------------------ contact */
+  $$('.pcard[data-u]').forEach(a => {
+    const addr = a.dataset.u + '@' + a.dataset.d;
+    a.href = 'mailto:' + addr + '?subject=' + encodeURIComponent('Chasseur de pertes');
+    const em = $('.em', a); if (em) em.textContent = addr;
+    a.setAttribute('aria-label', 'Écrire à ' + $('b', a).textContent + ', ' + addr);
+  });
+
+  /* ------------------------------------------------ pied de page */
+  (() => {
+    const p = $('#foot-path'); if (!p) return;
+    let d = 'M0 52';
+    for (let x = 0; x < 1600; x += 80) d += ` L${x + 12} 40 L${x + 12} 24 L${x + 28} 24 L${x + 40} 12 L${x + 52} 24 L${x + 68} 24 L${x + 68} 40 L${x + 80} 52`;
+    p.setAttribute('d', d);
+  })();
+  const openSrc = (e) => { const det = $('#sources'); if (det) det.open = true; };
+  $$('a[href="#sources"]').forEach(a => a.addEventListener('click', openSrc));
+  if (location.hash === '#sources') openSrc();
+})();

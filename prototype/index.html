@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chasseur de pertes : console de contrôle</title>
+<meta name="claude:search" content="Application de démonstration pour le service de contrôle d’un distributeur d’eau et d’électricité : tableau de bord du mois, liste des clients à contrôler en priorité avec les raisons du score, fiche client avec saisie du résultat, tournées des équipes, secteurs, contrôle des factures avant envoi et simulateur de pilote avec groupe témoin. Barre latérale sombre, accents ambre, rouge pour les fraudes. Aussi appelé outil de lutte contre la fraude, protection des revenus, pertes non techniques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d151c);--ink:light-dark(#13212c,#e9eff3);--mut:light-dark(#56636e,#9aaab6);--line:light-dark(#e1e6ea,#25323d);--panel:light-dark(#f4f6f8,#121d26);--side:#13212c;--side2:#1e3140;--amber:light-dark(#c47a0c,#d08e26);--amberbg:light-dark(#fbefd9,#2b2111);--blue:light-dark(#2f6db5,#5e95e0);--bluebg:light-dark(#e6eef8,#152536);--red:light-dark(#c8322b,#ee5a52);--redbg:light-dark(#fbe6e4,#351816);--grey:light-dark(#9aa5ae,#6e7b86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",system-ui,sans-serif}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance;max-width:28ch}
+h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:700}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 10px}
+a{color:inherit}
+.scroll,pre{overflow-x:auto}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#e9eff3;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.brand{font:700 22px/1.1 "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+.brand small{display:block;font:500 13px Inter,sans-serif;color:#a9b4bc;margin-top:3px}
+nav{display:grid;gap:2px}
+nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;color:#d4dde3;padding:10px 12px;border-radius:8px;font-weight:500;min-height:44px}
+nav a:hover{background:var(--side2)}
+nav a[aria-current=page]{background:#e9a23b;color:#13212c;font-weight:700}
+nav a .cnt{font-size:13px;font-weight:600;opacity:.85}
+.side label{font-size:13px;color:#a9b4bc;display:block;margin-bottom:4px}
+.side select{width:100%;font:16px Inter,sans-serif;padding:9px;border-radius:8px;border:1px solid #2e4456;background:var(--side2);color:#e9eff3;min-height:44px}
+.side .src{font-size:13px;color:#a9b4bc;margin-top:auto;line-height:1.45}
+.side .src b{color:#e9eff3}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1320px;width:100%}
+.view[hidden]{display:none}
+.lead{color:var(--mut);max-width:72ch;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border-top:3px solid var(--ink);padding-top:10px}
+.kpi.hl{border-top-color:var(--amber)}
+.kpi .num{font-size:clamp(30px,3.4vw,42px);font-weight:700;line-height:1;white-space:nowrap}
+.kpi.hl .num{color:var(--amber)}
+.kpi .l{font-weight:600;margin-top:6px}
+.kpi .s{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:start}
+.grid2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:1000px){.grid2,.grid2e,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card+.card{margin-top:0}
+.stack-gap>*+*{margin-top:22px}
+.note{font-size:13px;color:var(--mut)}
+.fig{position:relative;height:320px}
+.fig.sm{height:220px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--mut)}
+svg .lab{font-weight:600;fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.14);display:none;white-space:nowrap;z-index:3}
+.tip b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;font-size:15px}
+.row .v{min-width:3.5em}
+.row:has(>span:empty){grid-template-columns:minmax(0,1fr) auto}.row>span:empty{display:none}
+td.d{white-space:nowrap}
+.tour{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-8px 0 22px}.tour b{font-weight:600;margin-right:4px}
+.row .bar{height:18px;border-radius:0 4px 4px 0;background:var(--amber);min-width:2px}
+.row .bar.b{background:var(--blue)}.row .bar.g{background:var(--grey)}.row .bar.r{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.row button:focus-visible{outline:2px solid var(--amber)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;grid-row:2}.row>span:empty{display:none}}
+button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:9px 14px;border-radius:9px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,tr:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg)}
+button.pri:hover{opacity:.9}
+button.ghost{border-color:var(--line)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fld{display:grid;gap:4px}
+.fld label{font-size:14px;font-weight:600}
+input,select,textarea{font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input[type=range]{padding:0;border:0;accent-color:var(--amber);background:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.filters .fld{flex:1 1 150px;max-width:240px}
+.filters .fld.q{flex:2 1 200px;max-width:300px}
+.step{display:grid;grid-template-columns:auto 3.2em auto;align-items:center;gap:6px}
+.step button{min-width:44px;padding:0;font-size:20px;line-height:1}
+.step output{font:700 22px "Space Grotesk",sans-serif;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--panel)}
+.cid{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ind{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ind i{display:inline-block;height:8px;border-radius:4px;background:var(--amber)}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:12px;border:1px solid var(--line);white-space:nowrap;line-height:1.5}
+.tag.fraude{border-color:var(--red);color:var(--red);background:var(--redbg);font-weight:600}
+.tag.anomalie{border-color:var(--blue);color:var(--blue);background:var(--bluebg)}
+.tag.rien{color:var(--mut)}
+.tag.absent{border-style:dashed;color:var(--mut)}
+.tag.todo{color:var(--mut);border-color:transparent;padding-left:0}
+.tag.am{border-color:var(--amber);color:var(--amber);background:var(--amberbg)}
+.pager{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.progress{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex}
+.progress i{display:block;height:100%}
+.hero{background:var(--side);color:#e9eff3;border-radius:14px;padding:22px clamp(16px,2.4vw,28px);margin-bottom:22px}
+.hero h1{color:#fff}
+.hero .lead{color:#c3ccd3}
+.hero .kpi{border-top-color:#6b7f8e}
+.hero .kpi.hl{border-top-color:#e9a23b}
+.hero .kpi.hl .num{color:#f0b14e}
+.hero .kpi .s{color:#a9b4bc}
+.hero .set{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:14px;color:#c3ccd3}
+.hero .step button{background:var(--side2);color:#fff;border-color:#2e4456}
+.hero .step output{color:#fff}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.day{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.day h3{font-size:15px;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.day .meta{font-size:13px;color:var(--mut);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px Inter,sans-serif;min-height:34px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip.fraude{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.chip.anomalie{border-color:var(--blue);background:var(--bluebg)}
+.chip.rien,.chip.absent{opacity:.55}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.agence{border:2px solid var(--ink);border-radius:12px;padding:10px}
+.agence h3{font-size:15px;margin-bottom:8px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border-radius:8px;padding:8px;min-height:64px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);border:1px solid var(--line)}
+.tile b{font:700 15px "Space Grotesk",sans-serif}
+.tile span{font-size:12.5px}
+.tile:focus-visible{outline:3px solid var(--amber)}
+.tile.on{outline:3px solid var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow div{border-top:4px solid var(--ink);padding-top:8px;font-size:14px}
+.flow div b{display:block;font:700 16px "Space Grotesk",sans-serif;margin-bottom:2px}
+.flow div.srm{border-top-color:var(--amber)}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.offer{grid-template-columns:minmax(0,1fr)}}
+.offer div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.offer b{display:block;font:700 17px "Space Grotesk",sans-serif}
+.big{font:700 clamp(34px,4vw,48px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.big.a{color:var(--amber)}
+ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.chk li{padding-left:28px;position:relative}
+ul.chk li::before{content:"";position:absolute;left:2px;top:4px;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}
+ul.dot{margin:0;padding-left:20px}
+ul.dot li{margin-bottom:6px}
+.why{display:grid;gap:10px;margin:8px 0 14px}
+.why div{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center}
+.why .w{height:8px;border-radius:4px;background:var(--amber)}
+.drawer-bg{position:fixed;inset:0;background:rgba(10,18,25,.45);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--bg);z-index:21;overflow-y:auto;padding:20px 22px 40px;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.drawer[hidden],.drawer-bg[hidden]{display:none}
+.drawer .x{position:sticky;top:0;float:right;z-index:2}
+.drawer h2{font-size:28px;margin-bottom:2px}
+.drawer section{margin-top:18px}
+.ok{color:var(--amber);font-weight:600}
+.banner{display:none;background:var(--amberbg);border:1px solid var(--amber);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.loading{padding:60px 0;color:var(--mut)}
+.loading .progress{max-width:420px;margin-top:10px}
+.loading .progress i{background:var(--amber)}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+mark{background:var(--amberbg);color:inherit;padding:0 2px;border-radius:3px}
+tr.hl td{background:var(--amberbg);font-weight:600}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;padding:14px 16px;gap:10px}
+ nav{display:flex;overflow-x:auto;gap:4px;scroll-snap-type:x proximity}
+ nav a{flex:none;white-space:nowrap}
+ nav a .cnt{display:none}
+ .side .src{display:none}
+ .side .prof{display:flex;gap:8px;align-items:center}.side .prof label{margin:0;flex:none}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.progress i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="7" fill="#e9a23b"/><path d="M19 6 10 19h7l-2 9 9-13h-7z" fill="#13212c"/></svg><div>Chasseur de pertes<small>Console du service contrôle</small></div></div>
+  <nav id="nav" aria-label="Sections">
+    <a href="#tableau">Tableau de bord</a>
+    <a href="#controles">Contrôles à faire <span class="cnt" id="n-ctl"></span></a>
+    <a href="#tournees">Tournées</a>
+    <a href="#secteurs">Secteurs</a>
+    <a href="#facturation">Factures à vérifier <span class="cnt" id="n-fac"></span></a>
+    <a href="#pilote">Pilote et gain</a>
+    <a href="#donnees">Données et sécurité</a>
+  </nav>
+  <div class="prof"><label for="profil">Connecté en tant que</label>
+    <select id="profil"><option value="chef">Chef de service</option><option value="e1">Contrôleur, équipe 1</option><option value="e2">Contrôleur, équipe 2</option><option value="e3">Contrôleur, équipe 3</option></select></div>
+  <p class="src"><b>Démonstration.</b> Données réelles et anonymisées de la STEG (Tunisie), concours Zindi : 93 411 clients, factures de 2005 à 2012. Ce ne sont pas des données marocaines. Les résultats saisis restent dans ce navigateur.</p>
+</aside>
+<main id="main">
+  <div class="loading" id="loading"><h1>Chasseur de pertes</h1><p>Chargement des clients notés et des factures…</p><div class="progress"><i id="loadbar" style="width:0%"></i></div><p class="note" id="loadtxt"></p></div>
+
+  <section class="view" id="v-tableau" hidden></section>
+  <section class="view" id="v-controles" hidden></section>
+  <section class="view" id="v-tournees" hidden></section>
+  <section class="view" id="v-secteurs" hidden></section>
+  <section class="view" id="v-facturation" hidden></section>
+  <section class="view" id="v-pilote" hidden></section>
+  <section class="view" id="v-donnees" hidden></section>
+</main>
+</div>
+<div class="drawer-bg" id="dbg" hidden></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden><button class="x ghost" id="dclose" aria-label="Fermer la fiche">Fermer</button><div id="dbody"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=0)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(x,d=0)=>nf(x*100,d)+' %';
+const mdh=(x,d=1)=>nf(x/1e6,d)+' MDH';
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DH_FRAUDE=21700;
+const PROFILS={chef:'Chef de service',e1:'Contrôleur, équipe 1',e2:'Contrôleur, équipe 2',e3:'Contrôleur, équipe 3'};
+const RLAB={fraude:'Fraude confirmée',anomalie:'Anomalie sans fraude',rien:'Rien à signaler',absent:'Absent ou accès refusé'};
+const MOTIF={'Niveau de consommation':'Niveau de consommation atypique','Baisse récente de consommation':'Baisse récente de consommation','Second compteur (gaz ou eau)':'Incohérence avec le second compteur','Écart avec les voisins du même quartier':'Très en dessous des voisins','Relevés irréguliers':'Relevés irréguliers','Factures à zéro':'Factures à zéro','Factures très basses':'Factures quasi nulles','Consommation irrégulière':'Consommation irrégulière','Factures juste sous un seuil de tranche':'Juste sous un seuil','Usage des tranches hautes':'Tranches hautes'};
+const VERIF={'Niveau de consommation':'Niveau de consommation atypique pour sa catégorie : chercher un branchement en amont du compteur (shunt) ou un neutre détourné.','Baisse récente de consommation':'Comparer l’occupation et les équipements du local à la consommation actuelle, qui a chuté.','Second compteur (gaz ou eau)':'Le second compteur montre un local occupé normalement : vérifier que le compteur d’électricité enregistre tout.','Écart avec les voisins du même quartier':'Consommation très inférieure aux locaux comparables du quartier : vérifier les scellés et le sens de rotation.','Relevés irréguliers':'Vérifier l’accès au compteur et la raison des relevés manqués.','Factures à zéro':'Vérifier que le compteur tourne (disque ou afficheur) avec une charge connue.','Factures très basses':'Vérifier que le compteur tourne (disque ou afficheur) avec une charge connue.','Consommation irrégulière':'Relire l’historique des index : estimations, rattrapages, changements de compteur.','Factures juste sous un seuil de tranche':'Vérifier l’index réel : les factures restent juste sous un seuil de tranche.','Usage des tranches hautes':'Vérifier le calibre et le tarif souscrit.'};
+const TYP={recul:{l:'Index en recul',d:'Le nouvel index est plus petit que l’ancien : erreur de lecture ou de saisie, ou compteur changé sans mise à jour.',a:'Bloquer la facture et vérifier le compteur'},calc:{l:'Calcul incohérent',d:'La consommation facturée ne correspond pas à l’écart entre les deux index.',a:'Recalculer avant l’envoi'},rattrapage:{l:'Rattrapage après une facture à zéro',d:'Une facture à zéro, puis une forte hausse : relevé absent ou estimé, puis tout rattrapé d’un coup.',a:'Étaler le rattrapage et prévenir le client'},pic:{l:'Pic anormal',d:'Plus de 3 fois la consommation habituelle du client, et au moins 150 kWh par mois de plus.',a:'Vérifier l’index avant l’envoi (photo du compteur)'},estime:{l:'Même consommation trois fois',d:'Trois factures de suite avec exactement la même consommation : relevé probablement estimé.',a:'Programmer une relève réelle'}};
+const V2={auc:.691,aucR:.569,c2010:{p1:.230,auc:.656}};
+
+let META,CL,FA,N,BYID={};
+const S=Object.assign({equipes:3,parJour:8,jours:21,profil:'chef'},st.get('cdp.reglages.v1',{}));
+let RES=st.get('cdp.resultats.v1',{}),FRES=st.get('cdp.factu.v1',{}),JOURNAL=st.get('cdp.journal.v1',[]);
+const PIL=Object.assign({clients:100000,equipes:3,parEquipe:2000,dh:DH_FRAUDE,encaisse:50,commission:15,mois:3,part:50,actuel:''},st.get('cdp.pilote.v1',{}));
+const F={q:'',sec:'',cat:'',motif:'',statut:'',scope:'mois',page:0};
+let cur='tableau',secSel='',facType='',facPage=0,reveal={};
+const saveS=()=>st.set('cdp.reglages.v1',S);
+function log(a){JOURNAL.unshift({t:Date.now(),p:S.profil,a});JOURNAL=JOURNAL.slice(0,300);st.set('cdp.journal.v1',JOURNAL);}
+
+/* courbes du POC : fraudes cumulées pour k contrôles sur la base de démonstration */
+function cumAt(which,kk){const K=META.courbes.k,a=META.courbes[which];if(kk<=0)return 0;if(kk>=K[K.length-1])return a[a.length-1]*kk/K[K.length-1];let i=1;while(K[i]<kk)i++;return a[i-1]+(a[i]-a[i-1])*(kk-K[i-1])/(K[i]-K[i-1]);}
+function precAt(which,q){if(which==='h')return META.taux;const K=META.courbes.k;const kk=Math.min(Math.max(q*N,K[1]),K[K.length-1]);return cumAt(which,kk)/kk;}
+const budget=()=>Math.min(CL.length,S.equipes*S.parJour*S.jours);
+const mois=()=>CL.slice(0,budget());
+function teamOf(c){return PLAN.byId[c.id]||null}
+
+/* ---------- graphiques ---------- */
+const NS='http://www.w3.org/2000/svg';
+function tidy(t){return t}
+function niceMax(v){const p=10**Math.floor(Math.log10(v||1));for(const m of[1,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p}
+function lineChart(box,o){
+  const svg=box.querySelector('svg'),tip=box.querySelector('.tip');const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  const m={l:46,r:o.rpad??118,t:16,b:34};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const x=v=>m.l+(v-o.x0)/(o.x1-o.x0)*iw,y=v=>m.t+ih-(v/o.ymax)*ih;
+  let h='';const yt=5;
+  for(let i=0;i<=yt;i++){const v=o.ymax*i/yt;h+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${esc(o.yf(v))}</text>`}
+  o.xt.forEach(v=>{h+=`<text x="${x(v)}" y="${m.t+ih+20}" text-anchor="middle">${esc(o.xf(v))}</text>`});
+  h+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)"/>`;
+  if(o.marker!=null){h+=`<line x1="${x(o.marker)}" x2="${x(o.marker)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-dasharray="3 4"/><text x="${x(o.marker)+6}" y="${m.t+12}" class="lab">${esc(o.markerLabel||'')}</text>`}
+  const ends=[];
+  o.series.forEach(s=>{let d='',pen=false;s.pts.forEach(([a,b])=>{if(b==null){pen=false;return}d+=(pen?'L':'M')+x(a).toFixed(1)+','+y(b).toFixed(1);pen=true});
+    h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last=[...s.pts].reverse().find(p=>p[1]!=null);if(last&&s.name)ends.push({y:y(last[1]),x:x(last[0]),s});
+    if(s.dots)s.pts.forEach(([a,b])=>{if(b!=null)h+=`<circle cx="${x(a)}" cy="${y(b)}" r="4" fill="${s.c}" stroke="var(--panel)" stroke-width="2"/>`});
+  });
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<17)ends[i].y=ends[i-1].y+17;
+  ends.forEach(e=>{h+=`<text x="${e.x+8}" y="${e.y+4}" class="lab">${esc(e.s.name)}</text>`});
+  if(o.markerPts)o.markerPts.forEach(p=>{h+=`<circle cx="${x(o.marker)}" cy="${y(p.v)}" r="5" fill="${p.c}" stroke="var(--panel)" stroke-width="2"/>`});
+  h+=`<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mut)" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  svg.innerHTML=h;
+  const hit=svg.querySelector('.hit'),cr=svg.querySelector('.cross');
+  const move=ev=>{const r=svg.getBoundingClientRect();const px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;let v=o.x0+(px-m.l)/iw*(o.x1-o.x0);v=Math.max(o.x0,Math.min(o.x1,v));if(o.snap)v=o.snap(v);
+    cr.setAttribute('x1',x(v));cr.setAttribute('x2',x(v));cr.setAttribute('visibility','visible');tip.innerHTML=o.tip(v);tip.style.display='block';
+    const tw=tip.offsetWidth;let left=x(v)+12;if(left+tw>W)left=x(v)-tw-12;tip.style.left=Math.max(0,left)+'px';tip.style.top=(m.t+4)+'px'};
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';cr.setAttribute('visibility','hidden')});
+}
+const ROS=[];
+function chart(id,fn){const box=document.getElementById(id);if(!box)return;fn(box);const ro=new ResizeObserver(()=>fn(box));ro.observe(box);ROS.push(ro)}
+function clearCharts(){while(ROS.length)ROS.pop().disconnect()}
+const figHTML=(id,cls='')=>`<div class="fig ${cls}" id="${id}"><svg role="img"></svg><div class="tip"></div></div>`;
+
+function gainChart(box,B,xmaxOverride){
+  const xmax=xmaxOverride||Math.max(1500,Math.ceil(B*2.4/100)*100);
+  const K=META.courbes.k;const ks=K.filter(k=>k<=xmax);if(ks[ks.length-1]<xmax)ks.push(xmax);
+  const ymax=niceMax(cumAt('m',xmax)*1.05);
+  const nt=box.clientWidth<520?3:5;const step=niceMax(xmax/nt)/(niceMax(xmax/nt)>=xmax/nt*1.6?2:1);const xt=[];for(let v=0;v<=xmax;v+=step)xt.push(Math.round(v));
+  lineChart(box,{x0:0,x1:xmax,ymax,xt,xf:v=>nf(v),yf:v=>nf(v),marker:B,markerLabel:nf(B)+' contrôles ce mois-ci',
+    series:[{name:'Au hasard',c:'var(--grey)',dash:1,pts:ks.map(k=>[k,k*META.taux])},{name:'Règle actuelle',c:'var(--blue)',pts:ks.map(k=>[k,cumAt('r',k)])},{name:'Chasseur de pertes',c:'var(--amber)',w:3,pts:ks.map(k=>[k,cumAt('m',k)])}],
+    markerPts:[{v:cumAt('m',B),c:'var(--amber)'},{v:cumAt('r',B),c:'var(--blue)'},{v:B*META.taux,c:'var(--grey)'}],
+    snap:v=>Math.round(v/10)*10,
+    tip:v=>`<b>${nf(v)} contrôles</b><br>Chasseur de pertes : ${nf(cumAt('m',v))} fraudes<br>Règle actuelle : ${nf(cumAt('r',v))}<br>Au hasard : ${nf(v*META.taux)}`});
+}
+
+/* ---------- tournées ---------- */
+let PLAN={days:[],byId:{}};
+function plan(){
+  const list=mois(),P=S.parJour,T=S.equipes;
+  const bestAg={},bySec={};list.forEach(c=>{(bySec[c.sec]??=[]).push(c);bestAg[c.ag]=Math.min(bestAg[c.ag]??1e9,c.r)});
+  const secs=Object.keys(bySec).sort((a,b)=>{const A=bySec[a][0],Bq=bySec[b][0];return(bestAg[A.ag]-bestAg[Bq.ag])||(A.ag-Bq.ag)||(A.r-Bq.r)});
+  const flat=secs.flatMap(s=>bySec[s]);const days=[],byId={};
+  for(let i=0;i*P<flat.length;i++){const cl=flat.slice(i*P,i*P+P);const d={team:(i%T)+1,day:Math.floor(i/T)+1,cl,secs:[...new Set(cl.map(c=>c.sec))],ag:[...new Set(cl.map(c=>c.ag))]};days.push(d);cl.forEach(c=>byId[c.id]={team:d.team,day:d.day})}
+  PLAN={days,byId};
+}
+
+/* ---------- vues ---------- */
+function statusTag(c){const r=RES[c.id];return r?`<span class="tag ${r.r}">${esc(RLAB[r.r])}</span>`:'<span class="tag todo">À faire</span>'}
+function counts(list){let done=0,fr=0,dh=0;list.forEach(c=>{const r=RES[c.id];if(r){done++;if(r.r==='fraude'){fr++;dh+=+r.dh||0}}});return{done,fr,dh}}
+function stepper(id,val,lab){return `<div class="fld"><span style="font-size:13px">${lab}</span><div class="step"><button data-step="${id}" data-d="-1" aria-label="Moins">−</button><output id="o-${id}">${val}</output><button data-step="${id}" data-d="1" aria-label="Plus">+</button></div></div>`}
+
+function renderTableau(){
+  const B=budget(),list=mois();const fm=list.reduce((a,c)=>a+c.y,0),fr=cumAt('r',B),fh=B*META.taux;
+  const k=counts(list);const ratio=fm/fr;
+  const motifs={};list.forEach(c=>{const g=c.rs[0]?.[1]||'Autre';motifs[g]=(motifs[g]||0)+1});
+  const mo=Object.entries(motifs).sort((a,b)=>b[1]-a[1]);const mmax=mo[0][1];
+  const secs={};list.forEach(c=>secs[c.sec]=(secs[c.sec]||0)+1);const so=Object.entries(secs).sort((a,b)=>b[1]-a[1]).slice(0,6);const smax=so[0][1];
+  const nfac=Object.values(FA.par_type).reduce((a,b)=>a+b,0);
+  $('#v-tableau').innerHTML=`
+  <div class="hero">
+    <h1>Ce mois-ci, ${nf(B)} contrôles devraient trouver ${nf(fm)} fraudes, contre ${nf(fr)} avec la règle actuelle</h1>
+    <p class="lead">La liste du mois classe les ${nf(N)} clients de la zone du plus suspect au moins suspect, à partir des seules factures. Chaque contrôle proposé vient avec ses raisons, vérifiables sur place.</p>
+    <div class="set">${stepper('equipes',S.equipes,'Équipes')}${stepper('parJour',S.parJour,'Contrôles par équipe et par jour')}${stepper('jours',S.jours,'Jours de terrain dans le mois')}</div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">${nf(B)}</div><div class="l">contrôles prévus</div><div class="s">${S.equipes} équipes × ${S.parJour} par jour × ${S.jours} jours${B<S.equipes*S.parJour*S.jours?' (plafonné à la liste de démo)':''}</div></div>
+      <div class="kpi hl"><div class="num">${nf(fm)}</div><div class="l">fraudes attendues</div><div class="s">${pc(fm/B)} des contrôles, mesuré sur le POC</div></div>
+      <div class="kpi hl"><div class="num">×${nf(ratio,1)}</div><div class="l">par rapport à la règle actuelle</div><div class="s">règle : les plus gros consommateurs d’abord, ${nf(fr)} fraudes ; hasard : ${nf(fh)}</div></div>
+      <div class="kpi"><div class="num">${mdh(fm*DH_FRAUDE)}</div><div class="l">de préjudice à redresser</div><div class="s">à ${nf(DH_FRAUDE)} DH par fraude (moyenne SRM Rabat-Salé-Kénitra 2026)</div></div>
+    </div>
+  </div>
+  <div class="tour"><b>Démo en quatre clics :</b><button class="ghost" data-go="controles">1. La liste du mois</button><button class="ghost" data-open="C-D66DD20">2. La fiche d’un fraudeur repéré</button><button class="ghost" id="replay2">3. Rejouer le mois</button><button class="ghost" data-go="pilote">4. Le gain et le pilote</button></div>
+  <div class="grid2">
+    <div class="card"><h2>Fraudes trouvées selon le nombre de contrôles</h2><p class="note">Le modèle note chaque client sans l’avoir vu à l’entraînement (validation croisée à 5 plis). Survolez la courbe pour lire les valeurs.</p>${figHTML('g-gain')}
+      <div class="legend"><span><i style="background:var(--amber);height:4px"></i>Chasseur de pertes</span><span><i style="background:var(--blue)"></i>Règle actuelle</span><span><i style="background:repeating-linear-gradient(90deg,var(--grey) 0 6px,transparent 6px 10px)"></i>Au hasard</span></div></div>
+    <div class="card"><h2>Avancement de la campagne</h2>
+      <p><span class="big">${nf(k.done)}</span> <span class="note">résultats saisis sur ${nf(B)}</span></p>
+      <div class="progress" aria-hidden="true"><i style="width:${k.fr/B*100}%;background:var(--red)"></i><i style="width:${(k.done-k.fr)/B*100}%;background:var(--grey)"></i></div>
+      <div class="rows" style="margin-top:14px">
+        <div class="row"><span>Fraudes confirmées</span><span></span><span class="v"><b>${nf(k.fr)}</b></span></div>
+        <div class="row"><span>Taux de réussite</span><span></span><span class="v"><b>${k.done?pc(k.fr/k.done):'–'}</b></span></div>
+        <div class="row"><span>Taux attendu / règle actuelle</span><span></span><span class="v">${pc(fm/B)} / ${pc(fr/B)}</span></div>
+        <div class="row"><span>Montant redressé</span><span></span><span class="v"><b>${k.dh?mdh(k.dh,2):'–'}</b></span></div>
+      </div>
+      <p class="note" style="margin-top:12px">Chaque résultat saisi par un contrôleur sert à réentraîner le modèle le mois suivant.</p>
+      <div class="btns"><button class="pri" id="replay">Rejouer le mois avec les vrais résultats</button><button class="ghost" id="reset">Effacer les résultats</button></div>
+      <p class="note" style="margin-top:8px">« Rejouer » remplit chaque fiche avec ce que le contrôle a réellement donné dans les données STEG.</p>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><h2>Pourquoi ces clients</h2><p class="note">Raison principale, sur les ${nf(B)} contrôles du mois</p><div class="rows">${mo.map(([g,n])=>`<div class="row"><button data-motif="${esc(g)}">${esc(MOTIF[g]||g)}</button><div class="bar" style="width:${n/mmax*100}%"></div><span class="v">${nf(n)}</span></div>`).join('')}</div></div>
+    <div class="card"><h2>Où aller en premier</h2><p class="note">Secteurs qui reçoivent le plus de contrôles ce mois-ci</p><div class="rows">${so.map(([s,n])=>`<div class="row"><button data-sec="${esc(s)}">Secteur ${esc(s)}</button><div class="bar b" style="width:${n/smax*100}%"></div><span class="v">${nf(n)}</span></div>`).join('')}</div></div>
+    <div class="card"><h2>Factures à vérifier avant l’envoi</h2><p><span class="big a">${nf(nfac)}</span></p><p>factures de 2012 sur ${nf(FA.factures)} présentent une anomalie de relevé ou de calcul, dont ${nf(FA.par_type.recul)} avec un index en recul.</p><p class="note">Le même moteur protège les clients des factures fausses, qui nourrissent les réclamations.</p><a class="btn" href="#facturation" style="display:inline-flex;align-items:center;text-decoration:none">Ouvrir la file</a></div>
+  </div>`;
+  chart('g-gain',b=>gainChart(b,B));
+}
+
+function filtered(){
+  let l=F.scope==='mois'?mois():CL;
+  if(S.profil!=='chef'&&F.scope==='mois'){const t=+S.profil.slice(1);l=l.filter(c=>PLAN.byId[c.id]?.team===t)}
+  const q=F.q.trim().toUpperCase();
+  return l.filter(c=>(!q||c.id.includes(q))&&(!F.sec||c.sec==F.sec)&&(!F.cat||c.cat===F.cat)&&(!F.motif||c.rs[0]?.[1]===F.motif)&&(!F.statut||(F.statut==='todo'?!RES[c.id]:RES[c.id]?.r===F.statut)));
+}
+function renderControles(){
+  const l=filtered(),per=25,pages=Math.max(1,Math.ceil(l.length/per));F.page=Math.min(F.page,pages-1);
+  const rows=l.slice(F.page*per,F.page*per+per);
+  const secs=[...new Set(CL.map(c=>c.sec))].sort((a,b)=>a-b),mot=[...new Set(CL.map(c=>c.rs[0]?.[1]).filter(Boolean))];
+  const smax=CL[0].s;const team=S.profil!=='chef'?` de l’équipe ${S.profil.slice(1)}`:'';
+  $('#v-controles').innerHTML=`
+  <h1>${nf(l.length)} contrôles${F.scope==='mois'?' ce mois-ci'+team:' dans la liste élargie'}, du plus suspect au moins suspect</h1>
+  <p class="lead">Cliquez sur une ligne pour ouvrir la fiche : raisons, historique des relevés, points à vérifier et saisie du résultat.</p>
+  <div class="filters">
+    <div class="fld q"><label for="f-q">Rechercher un client</label><input id="f-q" placeholder="ex. C-D66DD20" value="${esc(F.q)}"></div>
+    <div class="fld"><label for="f-scope">Liste</label><select id="f-scope"><option value="mois">Contrôles du mois (${nf(budget())})</option><option value="tout">Liste élargie (${nf(CL.length)})</option></select></div>
+    <div class="fld"><label for="f-sec">Secteur</label><select id="f-sec"><option value="">Tous</option>${secs.map(s=>`<option value="${s}">Secteur ${s}</option>`).join('')}</select></div>
+    <div class="fld"><label for="f-motif">Raison principale</label><select id="f-motif"><option value="">Toutes</option>${mot.map(m=>`<option value="${esc(m)}">${esc(MOTIF[m]||m)}</option>`).join('')}</select></div>
+    <div class="fld"><label for="f-cat">Catégorie</label><select id="f-cat"><option value="">Toutes</option><option>Résidentiel</option><option>Résidentiel+</option><option>Professionnel</option></select></div>
+    <div class="fld"><label for="f-st">Statut</label><select id="f-st"><option value="">Tous</option><option value="todo">À faire</option>${Object.entries(RLAB).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+  </div>
+  <div class="card" style="padding:6px 8px 12px">
+  <div class="scroll"><table class="stack"><thead><tr><th class="n">Rang</th><th>Client</th><th>Indice de suspicion</th><th>Agence · secteur</th><th>Raison principale</th><th class="n">kWh/mois (voisins)</th><th>Résultat</th></tr></thead><tbody>
+  ${rows.map(c=>`<tr class="click" tabindex="0" data-id="${esc(c.id)}"><td class="n">${c.r}</td><td class="cid">${esc(c.id)}<div class="note">${esc(c.cat)}</div></td><td><span class="ind"><i style="width:${Math.round(c.s/smax*60)}px"></i>${Math.round(c.s*100)}</span></td><td>${c.ag} · ${c.sec}</td><td>${esc(c.rs[0]?.[0]||'')}</td><td class="n">${c.c??'–'} <span class="note">(${c.v??'–'})</span></td><td>${statusTag(c)}</td></tr>`).join('')||'<tr><td colspan="7">Aucun client ne correspond à ces filtres.</td></tr>'}
+  </tbody></table></div>
+  <div class="pager"><button class="ghost" id="pp" ${F.page?'':'disabled'}>Précédent</button><span class="note">Page ${F.page+1} sur ${pages}</span><button class="ghost" id="pn" ${F.page<pages-1?'':'disabled'}>Suivant</button><span style="flex:1"></span><button class="ghost" id="copycsv">Copier la liste (CSV)</button><span class="note" id="copied" aria-live="polite"></span></div>
+  </div>
+  <p class="note" style="margin-top:10px">L’indice va de 0 à 100. Dans les 1 200 premiers de la liste, environ un client sur quatre est un fraudeur constaté. Le nom et l’adresse s’affichent depuis le système de la SRM et ne sont pas stockés par l’outil.</p>`;
+  $('#f-scope').value=F.scope;$('#f-sec').value=F.sec;$('#f-motif').value=F.motif;$('#f-cat').value=F.cat;$('#f-st').value=F.statut;
+}
+
+function renderTournees(){
+  const T=S.equipes;const mine=S.profil!=='chef'?+S.profil.slice(1):0;const sel=mine||(+st.get('cdp.equipe.v1',0)||0);
+  const days=PLAN.days.filter(d=>!sel||d.team===sel);
+  const nd=Math.max(...PLAN.days.map(d=>d.day));
+  $('#v-tournees').innerHTML=`
+  <h1>${nf(budget())} contrôles répartis en ${PLAN.days.length} journées de ${S.parJour}, sur ${nd} jours pour ${T} équipes</h1>
+  <p class="lead">Les contrôles du mois sont regroupés par agence et par secteur, pour que chaque équipe passe sa journée dans un même quartier. Les plus suspects passent en premier.</p>
+  <div class="btns" style="margin-bottom:14px" role="group" aria-label="Équipe">${mine?`<span class="tag am">Vue de l’équipe ${mine}</span>`:[0,...Array.from({length:T},(_,i)=>i+1)].map(t=>`<button data-team="${t}" aria-pressed="${sel===t}">${t?'Équipe '+t:'Toutes les équipes'}</button>`).join('')}<span style="flex:1"></span><button class="ghost" id="copytour">Copier la feuille de route</button><span class="note" id="copied2" aria-live="polite"></span></div>
+  <div class="days">${days.map(d=>{const k=counts(d.cl);return `<div class="day"><h3><span>Jour ${d.day} · équipe ${d.team}</span><span class="note">${k.done}/${d.cl.length}</span></h3><div class="meta">Agence ${d.ag.join(', ')} · secteur ${d.secs.join(', ')}${k.fr?` · <b style="color:var(--red)">${k.fr} fraude${k.fr>1?'s':''}</b>`:''}</div><div class="chips">${d.cl.map(c=>`<button class="chip ${RES[c.id]?.r||''}" data-id="${esc(c.id)}" title="Rang ${c.r}">${esc(c.id)}</button>`).join('')}</div></div>`}).join('')}</div>`;
+}
+
+function renderSecteurs(){
+  const list=mois();const inM={};list.forEach(c=>inM[c.sec]=(inM[c.sec]||0)+1);
+  const secs=META.secteurs.filter(s=>s.n>=50).map(s=>({...s,m:inM[s.sec]||0,dens:(inM[s.sec]||0)/s.n*1000}));
+  const ags=[...new Set(secs.map(s=>s.ag))].sort();const dmax=Math.max(...secs.map(s=>s.dens));
+  const top=[...secs].filter(s=>s.n>=1000).sort((a,b)=>b.dens-a.dens)[0];
+  const shade=v=>`color-mix(in oklab, var(--amber) ${Math.round(8+v/dmax*72)}%, var(--bg))`;
+  const sel=secSel?secs.find(s=>s.sec==secSel):null;
+  const sl=sel?list.filter(c=>c.sec==sel.sec):[];
+  $('#v-secteurs').innerHTML=`
+  <h1>Le secteur ${top.sec} concentre le plus de suspects : ${nf(top.dens,1)} contrôles pour 1 000 clients ce mois-ci</h1>
+  <p class="lead">Plan schématique des ${secs.length} secteurs, regroupés par agence. Plus la case est foncée, plus le secteur reçoit de contrôles par rapport à son nombre de clients. Les données de démonstration n’ont pas de coordonnées GPS : dans une SRM, la même vue s’affiche sur la carte de ses quartiers.</p>
+  <div class="tiles">${ags.map(a=>`<div class="agence"><h3>Agence ${a}</h3><div class="tgrid">${secs.filter(s=>s.ag===a).sort((x,y)=>y.dens-x.dens).map(s=>`<button class="tile ${secSel==s.sec?'on':''}" data-tile="${s.sec}" style="background:${shade(s.dens)}" aria-label="Secteur ${s.sec}, ${s.m} contrôles pour ${s.n} clients"><b>${s.sec}</b><span>${s.m} contrôles<br>${nf(s.n)} clients</span></button>`).join('')}</div></div>`).join('')}</div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h2>${sel?`Secteur ${sel.sec} : ${sel.m} contrôles ce mois-ci`:'Choisissez un secteur'}</h2>${sel?`<p class="note">${nf(sel.n)} clients · agence ${sel.ag} · fraudes constatées dans l’historique : ${pc(sel.f/sel.n,1)} des clients</p><div class="chips">${sl.map(c=>`<button class="chip ${RES[c.id]?.r||''}" data-id="${esc(c.id)}">${esc(c.id)} · rang ${c.r}</button>`).join('')||'<span class="note">Aucun contrôle ce mois-ci.</span>'}</div><div class="btns" style="margin-top:12px"><button class="ghost" data-golist="${sel.sec}">Voir dans la liste</button></div>`:'<p class="note">Cliquez sur une case du plan pour voir ses contrôles du mois.</p>'}</div>
+    <div class="card"><h2>Équité</h2><p>Le secteur et l’agence ne sont <b>pas</b> des variables du modèle. Un client est signalé pour ses propres factures, jamais pour le quartier où il habite. Le quartier sert seulement à comparer un client à ses voisins.</p><p class="note">Un secteur foncé veut dire que beaucoup de ses clients ont, individuellement, des factures suspectes.</p></div>
+  </div>
+  <details><summary>Voir le tableau des secteurs</summary><div class="scroll"><table><thead><tr><th>Secteur</th><th>Agence</th><th class="n">Clients</th><th class="n">Contrôles du mois</th><th class="n">Pour 1 000 clients</th><th class="n">Fraudes constatées (historique)</th></tr></thead><tbody>${[...secs].sort((a,b)=>b.dens-a.dens).map(s=>`<tr><td>${s.sec}</td><td>${s.ag}</td><td class="n">${nf(s.n)}</td><td class="n">${s.m}</td><td class="n">${nf(s.dens,1)}</td><td class="n">${pc(s.f/s.n,1)}</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+
+function facKey(r){return r.id+'|'+r.d+'|'+r.t}
+function renderFacturation(){
+  const tot=Object.values(FA.par_type).reduce((a,b)=>a+b,0);const order=['recul','calc','rattrapage','pic','estime'];
+  const mx=Math.max(...order.map(t=>FA.par_type[t]));const rec=FA.file.filter(r=>r.t==='recul').sort((a,b)=>b.k-a.k)[0];
+  const all=FA.file.filter(r=>!facType||r.t===facType),per=20,pages=Math.max(1,Math.ceil(all.length/per));facPage=Math.min(facPage,pages-1);const rows=all.slice(facPage*per,facPage*per+per);
+  const done=FA.file.filter(r=>FRES[facKey(r)]).length;
+  const sz=FA.seuil;const ratio=sz.sous/sz.attendu;
+  $('#v-facturation').innerHTML=`
+  <h1>${nf(tot)} factures sur ${nf(FA.factures)} à vérifier avant l’envoi, soit ${pc(tot/FA.factures,1)}</h1>
+  <p class="lead">Avant chaque envoi, l’outil relit les index et les consommations. Il bloque les factures qui seront contestées : erreurs de lecture, relevés estimés puis rattrapés d’un coup, calculs faux. Ce sont les causes de la colère des clients en 2025. Exemple réel ci-dessous : un index passé de ${nf(rec.o)} à ${nf(rec.n)}, facturé <b>${nf(rec.k)} kWh</b>.</p>
+  <div class="grid2">
+    <div class="card"><h2>Anomalies détectées sur les factures d’électricité de 2012</h2><div class="rows">${order.map(t=>`<div class="row"><button data-ftype="${t}">${TYP[t].l}</button><div class="bar ${t==='pic'||t==='estime'?'b':'r'}" style="width:${Math.max(.6,FA.par_type[t]/mx*100)}%"></div><span class="v">${nf(FA.par_type[t])}</span></div>`).join('')}</div>
+      <p class="note" style="margin-top:12px">${nf(FA.factures)} factures de ${nf(FA.clients)} clients. Rouge : erreur certaine de lecture ou de calcul. Bleu : à vérifier, la hausse peut être réelle.</p></div>
+    <div class="card"><h2>Veille du seuil de gratuité</h2><p class="note">Factures de 4 mois, tarif résidentiel : consommation mensuelle autour du seuil de tranche STEG de 200 kWh</p>${figHTML('g-seuil','sm')}
+      <p style="margin-top:8px">Juste sous le seuil : <b>${nf(sz.sous)}</b> factures, pour ${nf(sz.attendu)} attendues, soit un rapport de ${nf(ratio,2)}. Aucun tassement sous le seuil dans ces données : c’est le point de référence.</p>
+      <p class="note">Au Maroc, dès janvier 2027, l’État paie les factures jusqu’à 100 DH par mois. Le même indicateur mesurera, secteur par secteur, si des factures se tassent juste sous ce seuil.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px;padding:14px 10px">
+    <div class="btns" style="margin:0 6px 10px" role="group" aria-label="Type d’anomalie"><button data-ftype="" aria-pressed="${!facType}">Toutes</button>${order.map(t=>`<button data-ftype="${t}" aria-pressed="${facType===t}">${TYP[t].l}</button>`).join('')}<span style="flex:1"></span><span class="note">${done} traitée${done>1?'s':''} sur ${FA.file.length} dans la file</span></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Client</th><th>Anomalie</th><th class="n">Ancien → nouvel index</th><th class="n">kWh facturés</th><th class="n">Habituel /mois</th><th>Action proposée</th></tr></thead><tbody>
+    ${rows.map(r=>{const a=FRES[facKey(r)];return `<tr class="click" tabindex="0" data-fac="${esc(facKey(r))}"><td class="d">${esc(r.d)}</td><td class="cid">${esc(r.id)}</td><td><span class="tag ${r.t==='pic'||r.t==='estime'?'anomalie':'fraude'}">${esc(TYP[r.t].l)}</span></td><td class="n">${nf(r.o)} → ${nf(r.n)}</td><td class="n">${nf(r.k)}</td><td class="n">${r.md==null?'–':nf(r.md)}</td><td>${a?`<span class="tag am">${esc(a)}</span>`:esc(TYP[r.t].a)}</td></tr>`}).join('')}
+    </tbody></table></div>
+    <div class="pager" style="margin:12px 6px 0"><button class="ghost" id="fp" ${facPage?'':'disabled'}>Précédent</button><span class="note">Page ${facPage+1} sur ${pages}</span><button class="ghost" id="fn" ${facPage<pages-1?'':'disabled'}>Suivant</button></div>
+    <p class="note" style="margin:10px 6px 0">La file montre les cas au plus fort enjeu de chaque type (${FA.file.length} sur ${nf(tot)}). Cliquez pour voir l’historique des index.</p>
+  </div>`;
+  chart('g-seuil',box=>{
+    const svg=box.querySelector('svg'),tip=box.querySelector('.tip');const W=box.clientWidth,H=box.clientHeight;if(!W)return;const m={l:46,r:10,t:10,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+    const b=sz.bins,n=sz.n,ymax=niceMax(Math.max(...n));const x0=b[0],x1=b[b.length-1];const x=v=>m.l+(v-x0)/(x1-x0)*iw,y=v=>m.t+ih-v/ymax*ih;let h='';
+    for(let i=0;i<=4;i++){const v=ymax*i/4;h+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${nf(v/1000)}k</text>`}
+    n.forEach((v,i)=>{const xa=x(b[i])+1,w=Math.max(1,x(b[i+1])-x(b[i])-2);const near=b[i]>=190&&b[i]<200;h+=`<rect data-i="${i}" x="${xa}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="2" fill="${near?'var(--amber)':'var(--blue)'}" opacity="${near?1:.55}"/>`});
+    [100,150,200,250,300].forEach(v=>h+=`<text x="${x(v)}" y="${m.t+ih+20}" text-anchor="middle">${v} kWh</text>`);
+    h+=`<line x1="${x(200)}" x2="${x(200)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-dasharray="3 4"/><text x="${x(200)+6}" y="${m.t+12}" class="lab">seuil</text>`;
+    svg.innerHTML=h;svg.querySelectorAll('rect[data-i]').forEach(r=>{r.addEventListener('pointerenter',()=>{const i=+r.dataset.i;tip.innerHTML=`<b>${b[i]} à ${b[i+1]} kWh/mois</b><br>${nf(n[i])} factures`;tip.style.display='block';const L=Math.min(W-150,+r.getAttribute('x'));tip.style.left=L+'px';tip.style.top='6px'});r.addEventListener('pointerleave',()=>tip.style.display='none')});
+  });
+}
+
+function renderPilote(){
+  const p=PIL,K=p.equipes*p.parEquipe,q=Math.min(.2,K/p.clients);const capped=K/p.clients>.2;
+  const pm=precAt('m',q),pr=precAt('r',q),ph=META.taux;
+  const Fm=K*pm,Fr=K*pr,Fh=K*ph,extra=Fm-Fr,dhx=extra*p.dh,enc=dhx*p.encaisse/100,com=enc*p.commission/100,net=enc-com;
+  const target=q*pm;let q2=null;{const Kc=META.courbes.k,r=META.courbes.r;for(let i=1;i<Kc.length;i++)if(r[i]/N>=target){const a=r[i-1]/N,b=r[i]/N;q2=(Kc[i-1]+(Kc[i]-Kc[i-1])*(target-a)/(b-a))/N;break}}
+  const teams2=q2?q2*p.clients/p.parEquipe:null;const all=p.clients/p.parEquipe;
+  /* pilote avec groupe témoin */
+  const perMonth=K/12,n1=perMonth*p.part/100,n0=perMonth-n1;const p1=precAt('m',Math.min(.2,n1*p.mois/p.clients));const p0=p.actuel!==''?(+p.actuel)/100:pr;
+  const za=1.96,zb=0.8416,pb=(p1+p0)/2;const nreq=p1>p0?Math.ceil(((za*Math.sqrt(2*pb*(1-pb))+zb*Math.sqrt(p1*(1-p1)+p0*(1-p0)))**2)/((p1-p0)**2)):Infinity;
+  const moisReq=nreq/Math.max(1,Math.min(n1,n0));const sem=Math.ceil(moisReq*4.33);
+  const extraPil=Math.max(0,(p1-p0))*n1*p.mois;const comPil=extraPil*p.dh*p.encaisse/100*p.commission/100;
+  const fmax=Math.max(Fm,Fr,Fh);
+  const inp=(id,lab,val,unit,min,max,stepv)=>`<div class="fld"><label for="p-${id}">${lab}</label><input id="p-${id}" data-pil="${id}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${stepv}" value="${esc(val)}">${unit?`<span class="note">${unit}</span>`:''}</div>`;
+  const M=META.modele;const bud=[[.005,'0,5 %'],[.01,'1 %'],[.02,'2 %'],[.05,'5 %'],[.1,'10 %']];
+  $('#v-pilote').innerHTML=`
+  <h1>Avec ${p.equipes} équipes, l’outil trouve ${nf(extra)} fraudes de plus par an : la SRM garde environ ${mdh(net)} net</h1>
+  <p class="lead">Simulateur pour une SRM. Les taux de réussite viennent des courbes du POC, appliqués à la part de clients contrôlés chaque année. Chiffres illustratifs, à recalculer avec les données de la SRM pendant le test gratuit.</p>
+  <div class="grid2">
+    <div class="card stack-gap">
+      <div class="grid2e">${inp('clients','Clients de la zone',p.clients,'',1000,3000000,1000)}${inp('equipes','Équipes de contrôle',p.equipes,'',1,60,1)}${inp('parEquipe','Contrôles par équipe et par an',p.parEquipe,'environ 8 par jour',200,5000,100)}${inp('dh','Préjudice moyen par fraude',p.dh,'DH, moyenne SRM Rabat-Salé-Kénitra',1000,200000,100)}${inp('encaisse','Part effectivement encaissée',p.encaisse,'%',5,100,5)}${inp('commission','Notre commission sur le gain',p.commission,'%',0,50,1)}</div>
+      <div><h2>Fraudes trouvées par an, pour ${nf(K)} contrôles</h2><div class="rows">
+        <div class="row"><span>Chasseur de pertes</span><div class="bar" style="width:${Fm/fmax*100}%"></div><span class="v"><b>${nf(Fm)}</b></span></div>
+        <div class="row"><span>Règle actuelle</span><div class="bar b" style="width:${Fr/fmax*100}%"></div><span class="v">${nf(Fr)}</span></div>
+        <div class="row"><span>Au hasard</span><div class="bar g" style="width:${Fh/fmax*100}%"></div><span class="v">${nf(Fh)}</span></div></div>
+        <p class="note" style="margin-top:8px">${pc(q,1)} des clients contrôlés chaque année. Taux de réussite : ${pc(pm,1)} avec l’outil, ${pc(pr,1)} avec la règle, ${pc(ph,1)} au hasard.${capped?' Au-delà de 20 % des clients contrôlés, le taux est figé à sa valeur à 20 %.':''}</p></div>
+    </div>
+    <div class="card stack-gap">
+      <div><span class="big a">+${nf(extra)}</span><p>fraudes de plus par an que la règle actuelle</p></div>
+      <div class="rows">
+        <div class="row"><span>Préjudice détecté en plus</span><span></span><span class="v"><b>${mdh(dhx)}</b></span></div>
+        <div class="row"><span>Encaissé (${p.encaisse} %)</span><span></span><span class="v">${mdh(enc)}</span></div>
+        <div class="row"><span>Notre commission (${p.commission} %)</span><span></span><span class="v">${mdh(com,2)}</span></div>
+        <div class="row"><span><b>La SRM garde, net</b></span><span></span><span class="v"><b>${mdh(net)}</b></span></div>
+      </div>
+      <p>Pour trouver autant de fraudes avec la règle actuelle, il faudrait <b>${teams2?nf(teams2,1):'plus de '+nf(.2*p.clients/p.parEquipe,0)} équipes</b> au lieu de ${p.equipes}. Contrôler tous les clients une fois par an en demanderait ${nf(all)}.</p>
+      <p class="note">Hypothèses : taux de fraude du jeu tunisien (${pc(META.taux,1)}), préjudice moyen de 26 MDH pour 1 199 fraudes (SRM Rabat-Salé-Kénitra, janvier à mai 2026).</p>
+    </div>
+  </div>
+  <h2 style="margin-top:28px">Le pilote avec groupe témoin</h2>
+  <div class="grid2">
+    <div class="card stack-gap">
+      <p>Chaque mois, une partie des contrôles suit la liste de l’outil, l’autre suit la méthode actuelle de la SRM. On compare les fraudes trouvées par contrôle, avec des critères signés avant le début.</p>
+      <div class="grid2e">${inp('mois','Durée du pilote',p.mois,'mois',1,12,1)}${inp('part','Part des contrôles qui suivent l’outil',p.part,'%',10,90,5)}${inp('actuel','Taux de réussite actuel de la SRM',p.actuel,`%, vide = règle simple (${nf(pr*100,1)} %)`,0,100,.5)}</div>
+      <div class="rows">
+        <div class="row"><span>Groupe outil : ${nf(n1)} contrôles/mois</span><div class="bar" style="width:${p1/Math.max(p1,p0)*100}%"></div><span class="v"><b>${pc(p1)}</b></span></div>
+        <div class="row"><span>Groupe témoin : ${nf(n0)} contrôles/mois</span><div class="bar b" style="width:${p0/Math.max(p1,p0)*100}%"></div><span class="v">${pc(p0)}</span></div>
+      </div>
+    </div>
+    <div class="card stack-gap">
+      <div><span class="big">${isFinite(sem)?sem+' semaines':'–'}</span><p>${isFinite(sem)?`suffisent pour que la différence soit statistiquement nette (${nf(nreq)} contrôles par groupe, risque d’erreur de 5 %, puissance de 80 %). Un pilote de ${p.mois} mois la mesure ${sem<=p.mois*4.33?'largement':'à peine : allongez-le'}.`:'Le groupe outil ne fait pas mieux que le groupe témoin avec ces hypothèses.'}</p></div>
+      <p>Pendant le pilote, la SRM ne paie que sur le gain mesuré : ${nf(extraPil)} fraudes de plus que le groupe témoin, soit une commission d’environ <b>${nf(comPil/1000)} kDH</b>. Si l’outil ne fait pas mieux, elle ne paie rien.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:28px">L’offre</h2>
+  <div class="offer"><div><b>1. Test gratuit</b>Sur les contrôles passés de la SRM, installé chez elle. Résultat en quelques semaines.</div><div><b>2. Pilote de 3 à 6 mois</b>Avec groupe témoin, payé seulement sur les montants récupérés en plus.</div><div><b>3. Abonnement</b>Par compte suivi, une fois le gain prouvé. Mise à jour mensuelle de la liste.</div></div>
+  <h2 style="margin-top:28px">La preuve, mesurée sur ${nf(N)} clients</h2>
+  <div class="card"><div class="scroll"><table><thead><tr><th>Part des clients contrôlés</th><th class="n">Contrôles</th><th class="n">Chasseur de pertes</th><th class="n">Règle actuelle</th><th class="n">Hasard</th></tr></thead><tbody>${bud.map(([b,l])=>{const k=M['controles_'+b];return `<tr><td>${l}</td><td class="n">${nf(k)}</td><td class="n"><b>${pc(M['precision_'+b],1)}</b></td><td class="n">${pc(cumAt('r',k)/k,1)}</td><td class="n">${pc(META.taux,1)}</td></tr>`}).join('')}</tbody></table></div>
+  <ul class="dot" style="margin-top:12px"><li>Chaque client est noté par un modèle qui ne l’a jamais vu (validation croisée à 5 plis). AUC ${nf(V2.auc,2)} contre ${nf(V2.aucR,2)} pour la règle.</li><li>Le modèle ne voit que les factures jusqu’au 31 décembre 2012, sans les colonnes remplies lors des contrôles. Avec une coupure fin 2010, le taux à 1 % reste de ${pc(V2.c2010.p1)}.</li><li>Les étiquettes ne comptent que les fraudes constatées : une partie des « faux positifs » sont sans doute des fraudes jamais contrôlées.</li></ul></div>`;
+}
+
+function renderDonnees(){
+  $('#v-donnees').innerHTML=`
+  <h1>Les données de facturation ne quittent pas la SRM, et chaque consultation est tracée</h1>
+  <p class="lead">Les factures sont des données personnelles (loi 09-08, contrôlée par la CNDP). La SRM reste responsable du traitement ; nous sommes son sous-traitant.</p>
+  <div class="flow">
+    <div class="srm"><b>Facturation de la SRM</b>Index, factures, résultats des contrôles passés.</div>
+    <div class="srm"><b>Pseudonymisation</b>Faite chez la SRM : noms et adresses remplacés par un code.</div>
+    <div class="srm"><b>Moteur de score</b>Hébergé chez la SRM ou dans un cloud au Maroc.</div>
+    <div><b>Liste et fiches</b>Accès par profil : chaque contrôleur ne voit que sa tournée.</div>
+    <div><b>Retours du terrain</b>Les résultats saisis réentraînent le modèle chaque mois.</div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h2>Engagements</h2><ul class="chk">
+      <li>Aucune donnée ne sort du Maroc : hébergement chez la SRM ou dans un cloud au Maroc.</li>
+      <li>Déclaration ou autorisation CNDP portée par la SRM, responsable du traitement.</li>
+      <li>Entraînement sur des données pseudonymisées ; l’adresse n’apparaît que dans le système de la SRM.</li>
+      <li>Accès limités par profil et journalisés (voir le journal ci-contre).</li>
+      <li>Audit de sécurité avant le pilote ; respect de la loi 05-20 sur la cybersécurité.</li>
+      <li>L’outil propose, un humain décide : aucune sanction automatique.</li>
+      <li>Ni le quartier ni le secteur ne servent de variable au modèle.</li></ul>
+      <p class="note" style="margin-top:12px">Budget prévu : 15 000 DH d’accompagnement CNDP et loi 05-20.</p></div>
+    <div class="card"><h2>Journal d’accès de cette session</h2><p class="note">Profil actuel : ${esc(PROFILS[S.profil])}. Dans le produit, le journal est conservé côté SRM et ne peut pas être modifié.</p>
+      <div class="scroll" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Heure</th><th>Profil</th><th>Action</th></tr></thead><tbody>${JOURNAL.slice(0,80).map(j=>`<tr><td class="n">${new Date(j.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})}</td><td>${esc(PROFILS[j.p]||j.p)}</td><td>${esc(j.a)}</td></tr>`).join('')||'<tr><td colspan="3">Aucune action pour l’instant. Ouvrez une fiche client pour voir le journal se remplir.</td></tr>'}</tbody></table></div>
+      <div class="btns" style="margin-top:10px"><button class="ghost" id="copylog">Copier le journal</button><button class="ghost" id="clearlog">Vider le journal</button><span class="note" id="copied3" aria-live="polite"></span></div></div>
+  </div>`;
+}
+
+/* ---------- fiche client ---------- */
+let lastFocus=null;
+function openDrawer(html){lastFocus=document.activeElement;$('#dbody').innerHTML=html;$('#drawer').hidden=false;$('#dbg').hidden=false;$('#drawer').scrollTop=0;$('#dclose').focus()}
+function closeDrawer(){clearDrawerCharts();$('#drawer').hidden=true;$('#dbg').hidden=true;if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+let DRO=null;function clearDrawerCharts(){if(DRO){DRO.disconnect();DRO=null}}
+function billsOf(c){const m={};c.b.e.forEach(([d,mo,k])=>{(m[d]??={d,mo:0,e:0,g:null});m[d].mo=Math.max(m[d].mo,mo);m[d].e+=k});c.b.g.forEach(([d,mo,k])=>{(m[d]??={d,mo,e:null,g:0});if(m[d].g==null)m[d].g=0;m[d].g+=k});return Object.values(m).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8)}
+function openClient(id){
+  const c=BYID[id];if(!c)return;log('Fiche ouverte : '+c.id);const r=RES[c.id]||{};const wmax=Math.max(...c.rs.map(x=>x[2]),.01);
+  const pl=PLAN.byId[c.id];const vk=c.ag+'|'+c.cat,vs=META.voisins[vk]||[];
+  const verif=[...new Set(c.rs.map(x=>VERIF[x[1]]).filter(Boolean))];
+  const bills=billsOf(c);
+  openDrawer(`
+  <p class="note" style="margin:0">Rang ${c.r} sur ${nf(N)}${pl?` · tournée : jour ${pl.day}, équipe ${pl.team}`:' · hors contrôles du mois'}</p>
+  <h2 id="dtitle">${esc(c.id)}</h2>
+  <p>${esc(c.cat)} · agence ${c.ag} · secteur ${c.sec}${c.an?` · client depuis ${c.an}`:''} · indice de suspicion <b>${Math.round(c.s*100)}</b>/100</p>
+  <p class="note">Nom et adresse : affichés depuis le système de la SRM, non stockés par l’outil.</p>
+  <section><h3>Pourquoi ce client</h3><div class="why">${c.rs.map(x=>`<div><span>${esc(x[0])}</span><span class="w" style="width:${Math.round(x[2]/wmax*70)}px" title="poids dans le score"></span></div>`).join('')}</div><p class="note">La barre montre le poids de chaque raison dans le score du client.</p></section>
+  <section><h3>Consommation d’électricité, kWh par mois</h3>${figHTML('g-client','sm')}<div class="legend"><span><i style="background:var(--red);height:4px"></i>Ce client</span><span><i style="background:repeating-linear-gradient(90deg,var(--grey) 0 6px,transparent 6px 10px)"></i>Médiane des voisins (même agence, même catégorie)</span></div></section>
+  <section><h3>Derniers relevés avant la liste</h3><div class="scroll"><table><thead><tr><th>Date</th><th class="n">Mois</th><th class="n">Électricité kWh</th><th class="n">kWh/mois</th><th class="n">${c.gz?'Gaz':'Second compteur'}</th></tr></thead><tbody>${bills.map(b=>`<tr><td>${esc(b.d)}</td><td class="n">${b.mo}</td><td class="n">${b.e==null?'–':nf(b.e)}</td><td class="n">${b.e==null?'–':nf(b.e/b.mo)}</td><td class="n">${b.g==null?'–':nf(b.g)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section><h3>À vérifier sur place</h3><ul class="chk">${verif.map(v=>`<li>${esc(v)}</li>`).join('')}<li>Photographier le compteur, l’index et les scellés avant toute intervention.</li></ul></section>
+  <section class="card"><h3>Résultat du contrôle</h3>
+    <div class="btns" role="group" aria-label="Résultat">${Object.entries(RLAB).map(([k,v])=>`<button data-res="${k}" aria-pressed="${r.r===k}">${v}</button>`).join('')}</div>
+    <div class="grid2e" style="margin-top:12px"><div class="fld"><label for="r-dh">Montant redressé (DH)</label><input id="r-dh" type="number" inputmode="numeric" min="0" step="100" value="${esc(r.dh??DH_FRAUDE)}"></div><div class="fld"><label for="r-note">Constat</label><input id="r-note" value="${esc(r.note||'')}" placeholder="ex. scellé arraché, shunt"></div></div>
+    <div class="btns" style="margin-top:12px"><button class="pri" id="r-save" data-id="${esc(c.id)}">Enregistrer le résultat</button>${r.r?'<button class="ghost" id="r-del">Effacer</button>':''}<span class="ok" id="r-ok" aria-live="polite">${r.r?`Enregistré${r.src==='steg'?' (rejoué depuis les données STEG)':''}`:''}</span></div>
+  </section>
+  <section><button class="ghost" id="reveal" data-id="${esc(c.id)}">${reveal[c.id]?'Masquer':'Démo : voir'} ce qu’a donné le vrai contrôle</button>${reveal[c.id]?`<p style="margin-top:10px">${c.y?'<span class="tag fraude">Fraude constatée dans les données STEG</span>':'<span class="tag rien">Pas de fraude constatée dans les données STEG</span>'}</p>`:''}</section>`);
+  $('#drawer').dataset.id=c.id;$('#drawer').dataset.sel=r.r||'';
+  const box=document.getElementById('g-client');const yrs=META.annees;const ymax=niceMax(Math.max(...c.se.filter(v=>v!=null),...vs.filter(v=>v!=null),10)*1.1);
+  const draw=()=>lineChart(box,{x0:yrs[0],x1:yrs[yrs.length-1],ymax,xt:yrs.filter((_,i)=>i%(box.clientWidth<420?2:1)===0),xf:v=>v,yf:v=>nf(v),rpad:16,
+    series:[{name:'',c:'var(--grey)',dash:1,pts:yrs.map((a,i)=>[a,vs[i]??null])},{name:'',c:'var(--red)',w:3,dots:1,pts:yrs.map((a,i)=>[a,c.se[i]])}],
+    snap:v=>Math.round(v),tip:v=>{const i=yrs.indexOf(v);return `<b>${v}</b><br>Ce client : ${c.se[i]==null?'pas de facture':nf(c.se[i])+' kWh/mois'}<br>Voisins : ${vs[i]==null?'–':nf(vs[i])+' kWh/mois'}`}});
+  draw();clearDrawerCharts();DRO=new ResizeObserver(draw);DRO.observe(box);
+}
+function openFacture(key){
+  const r=FA.file.find(x=>facKey(x)===key);if(!r)return;log('Facture consultée : '+r.id+' du '+r.d);const a=FRES[key];
+  openDrawer(`<p class="note" style="margin:0">Facture du ${esc(r.d)} · ${r.mo} mois</p><h2 id="dtitle">${esc(r.id)}</h2>
+  <p><span class="tag ${r.t==='pic'||r.t==='estime'?'anomalie':'fraude'}">${esc(TYP[r.t].l)}</span></p><p>${esc(TYP[r.t].d)}</p>
+  <div class="rows" style="margin:12px 0"><div class="row"><span>Ancien → nouvel index</span><span></span><span class="v">${nf(r.o)} → ${nf(r.n)}</span></div><div class="row"><span>Écart d’index</span><span></span><span class="v">${nf(r.dl)} kWh</span></div><div class="row"><span>Consommation facturée</span><span></span><span class="v"><b>${nf(r.k)} kWh</b></span></div><div class="row"><span>Habituel, par mois</span><span></span><span class="v">${r.md==null?'–':nf(r.md)+' kWh'}</span></div></div>
+  <section><h3>Historique des index de ce compteur</h3><div class="scroll"><table><thead><tr><th>Date</th><th class="n">Ancien</th><th class="n">Nouvel</th><th class="n">kWh facturés</th><th class="n">Mois</th></tr></thead><tbody>${r.h.map((h,i)=>`<tr class="${i===r.h.length-1?'hl':''}"><td>${esc(h[0])}</td><td class="n">${nf(h[1])}</td><td class="n">${nf(h[2])}</td><td class="n">${nf(h[3])}</td><td class="n">${h[4]}</td></tr>`).join('')}</tbody></table></div><p class="note">Ligne surlignée : la facture bloquée.</p></section>
+  <section class="card"><h3>Décision avant l’envoi</h3><p class="note">Action proposée : ${esc(TYP[r.t].a)}</p><div class="btns">${['Corriger avant l’envoi','Programmer une relève réelle','Valider telle quelle'].map(x=>`<button data-fact="${esc(x)}" aria-pressed="${a===x}">${x}</button>`).join('')}</div><p class="ok" id="f-ok" aria-live="polite">${a?'Décision enregistrée':''}</p></section>`);
+  $('#drawer').dataset.fac=key;
+}
+
+/* ---------- navigation ---------- */
+const VIEWS=['tableau','controles','tournees','secteurs','facturation','pilote','donnees'];
+const RENDER={tableau:renderTableau,controles:renderControles,tournees:renderTournees,secteurs:renderSecteurs,facturation:renderFacturation,pilote:renderPilote,donnees:renderDonnees};
+function render(){clearCharts();RENDER[cur]();$('#n-ctl').textContent=nf(budget());$('#n-fac').textContent=nf(Object.values(FA.par_type).reduce((a,b)=>a+b,0))}
+function route(){const h=location.hash.slice(1);cur=VIEWS.includes(h)?h:'tableau';VIEWS.forEach(v=>$('#v-'+v).hidden=v!==cur);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render();}
+function go(v){if(location.hash==='#'+v)route();else location.hash=v;window.scrollTo(0,0)}
+async function copy(txt,el){try{await navigator.clipboard.writeText(txt);if(el)el.textContent='Copié'}catch(e){if(el)el.textContent='Copie refusée par le navigateur'}setTimeout(()=>{if(el)el.textContent=''},2500)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,tr.click,.tile');if(!t)return;
+  if(t.dataset.step){const k=t.dataset.step,lim={equipes:[1,6],parJour:[4,10],jours:[15,23]}[k];S[k]=Math.max(lim[0],Math.min(lim[1],S[k]+ +t.dataset.d));saveS();plan();render();return}
+  if(t.id==='replay'){mois().forEach(c=>{RES[c.id]={r:c.y?'fraude':'rien',dh:c.y?DH_FRAUDE:0,note:'',t:Date.now(),src:'steg'}});st.set('cdp.resultats.v1',RES);log('Campagne rejouée avec les résultats STEG ('+budget()+' contrôles)');render();return}
+  if(t.id==='reset'){RES={};st.set('cdp.resultats.v1',RES);log('Résultats effacés');render();return}
+  if(t.dataset.motif!=null&&cur==='tableau'){Object.assign(F,{motif:t.dataset.motif,sec:'',cat:'',statut:'',q:'',scope:'mois',page:0});go('controles');return}
+  if(t.dataset.sec!=null&&cur==='tableau'){Object.assign(F,{sec:t.dataset.sec,motif:'',cat:'',statut:'',q:'',scope:'mois',page:0});go('controles');return}
+  if(t.dataset.golist){Object.assign(F,{sec:t.dataset.golist,motif:'',cat:'',statut:'',q:'',scope:'mois',page:0});go('controles');return}
+  if(t.dataset.tile){secSel=secSel==t.dataset.tile?'':t.dataset.tile;renderSecteurs();return}
+  if(t.dataset.team!=null){st.set('cdp.equipe.v1',+t.dataset.team);renderTournees();return}
+  if(t.dataset.ftype!=null){facType=t.dataset.ftype;facPage=0;renderFacturation();return}
+  if(t.id==='fp'){facPage--;renderFacturation();return}
+  if(t.id==='fn'){facPage++;renderFacturation();return}
+  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.dataset.open){openClient(t.dataset.open);return}
+  if(t.id==='replay2'){document.getElementById('replay').click();document.getElementById('replay').scrollIntoView({block:'center'});return}
+  if(t.dataset.fac){openFacture(t.dataset.fac);return}
+  if(t.dataset.fact){const k=$('#drawer').dataset.fac;FRES[k]=t.dataset.fact;st.set('cdp.factu.v1',FRES);log('Décision facture : '+t.dataset.fact+' ('+k.split('|')[0]+')');document.querySelectorAll('[data-fact]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#f-ok').textContent='Décision enregistrée';if(cur==='facturation')renderFacturation();return}
+  if(t.dataset.id&&!t.dataset.res&&t.id!=='r-save'&&t.id!=='reveal'){openClient(t.dataset.id);return}
+  if(t.id==='pp'){F.page--;renderControles();return}
+  if(t.id==='pn'){F.page++;renderControles();return}
+  if(t.id==='copycsv'){const l=filtered();copy(['rang;client;indice;agence;secteur;categorie;raisons;kwh_mois;voisins_kwh_mois;resultat',...l.map(c=>[c.r,c.id,Math.round(c.s*100),c.ag,c.sec,c.cat,c.rs.map(x=>x[0]).join(' | '),c.c??'',c.v??'',RES[c.id]?RLAB[RES[c.id].r]:''].join(';'))].join('\n'),$('#copied'));log('Liste copiée ('+l.length+' lignes)');return}
+  if(t.id==='copytour'){const sel=S.profil!=='chef'?+S.profil.slice(1):(+st.get('cdp.equipe.v1',0)||0);copy(PLAN.days.filter(d=>!sel||d.team===sel).map(d=>`Jour ${d.day}, équipe ${d.team}, agence ${d.ag.join(', ')}, secteur ${d.secs.join(', ')}\n`+d.cl.map(c=>`  ${c.id} (rang ${c.r}) : ${c.rs[0]?.[0]||''}`).join('\n')).join('\n\n'),$('#copied2'));log('Feuille de route copiée');return}
+  if(t.id==='copylog'){copy(JOURNAL.map(j=>new Date(j.t).toLocaleString('fr-FR')+' ; '+(PROFILS[j.p]||j.p)+' ; '+j.a).join('\n'),$('#copied3'));return}
+  if(t.id==='clearlog'){JOURNAL=[];st.set('cdp.journal.v1',JOURNAL);log('Journal vidé');renderDonnees();return}
+  if(t.dataset.res){$('#drawer').dataset.sel=t.dataset.res;document.querySelectorAll('[data-res]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#r-dh').value=t.dataset.res==='fraude'?($('#r-dh').value&&+$('#r-dh').value>0?$('#r-dh').value:DH_FRAUDE):0;return}
+  if(t.id==='r-save'){const id=t.dataset.id,sel=$('#drawer').dataset.sel;if(!sel){$('#r-ok').textContent='Choisissez d’abord un résultat';return}RES[id]={r:sel,dh:sel==='fraude'?+$('#r-dh').value||0:0,note:$('#r-note').value.slice(0,200),t:Date.now(),src:'saisie'};st.set('cdp.resultats.v1',RES);log('Résultat saisi : '+id+', '+RLAB[sel]);$('#r-ok').textContent='Enregistré';if(cur!=='donnees')render();return}
+  if(t.id==='r-del'){const id=$('#drawer').dataset.id;delete RES[id];st.set('cdp.resultats.v1',RES);log('Résultat effacé : '+id);render();openClient(id);return}
+  if(t.id==='reveal'){const id=t.dataset.id;reveal[id]=!reveal[id];if(reveal[id])log('Démo : résultat réel affiché pour '+id);openClient(id);return}
+  if(t.closest('tr.click')&&t.dataset.id){openClient(t.dataset.id)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drawer').hidden){closeDrawer();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr.click')){e.preventDefault();e.target.dataset.fac?openFacture(e.target.dataset.fac):openClient(e.target.dataset.id)}});
+$('#dclose').addEventListener('click',closeDrawer);$('#dbg').addEventListener('click',closeDrawer);
+let qT=null;
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='f-q'){clearTimeout(qT);qT=setTimeout(()=>{F.q=t.value;F.page=0;renderControles();const i=$('#f-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250);return}
+  if(t.dataset.pil){const v=t.value;if(t.dataset.pil==='actuel'){PIL.actuel=v===''?'':Math.max(0,Math.min(100,+v))}else{if(v===''||isNaN(+v))return;const mn=+t.min,mx=+t.max;PIL[t.dataset.pil]=Math.max(mn,Math.min(mx,+v))}st.set('cdp.pilote.v1',PIL);clearTimeout(qT);qT=setTimeout(()=>{const id=t.id,pos=t.selectionStart;renderPilote();const i=document.getElementById(id);if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},400)}
+});
+document.addEventListener('change',e=>{const t=e.target;const map={'f-scope':'scope','f-sec':'sec','f-motif':'motif','f-cat':'cat','f-st':'statut'};if(map[t.id]){F[map[t.id]]=t.value;F.page=0;renderControles();document.getElementById(t.id)?.focus();return}
+  if(t.id==='profil'){S.profil=t.value;saveS();log('Changement de profil : '+PROFILS[t.value]);F.page=0;render()}});
+window.addEventListener('hashchange',route);
+
+/* ---------- chargement ---------- */
+async function getJSON(url,onp){const r=await fetch(url);if(!r.ok)throw new Error(url+' : '+r.status);const rd=r.body.getReader();const parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp(got)}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(all))}
+(async()=>{
+  const sizes={meta:6714,cl:909013,fa:78141},got={meta:0,cl:0,fa:0};const tot=sizes.meta+sizes.cl+sizes.fa;
+  const upd=()=>{const g=got.meta+got.cl+got.fa;$('#loadbar').style.width=Math.min(100,g/tot*100)+'%';$('#loadtxt').textContent=nf(g/1024)+' Ko reçus sur environ '+nf(tot/1024)+' Ko'};
+  try{
+    [META,CL,FA]=await Promise.all([getJSON('data/meta.json',g=>{got.meta=g;upd()}),getJSON('data/clients.json',g=>{got.cl=g;upd()}),getJSON('data/facturation.json',g=>{got.fa=g;upd()})]);
+  }catch(err){$('#loadtxt').textContent='Impossible de charger les données : '+err.message;return}
+  N=META.n;CL.forEach(c=>BYID[c.id]=c);$('#profil').value=S.profil;plan();$('#loading').remove();
+  if(!JOURNAL.length)log('Connexion : '+PROFILS[S.profil]);
+  route();
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chasseur de pertes · Retrouver l’énergie et l’eau qui ne sont jamais facturées</title>
+<meta name="description" content="Chasseur de pertes aide les distributeurs d’eau et d’électricité du Maroc à choisir quels clients contrôler en premier, à partir des factures qu’ils ont déjà, sans compteur intelligent. Deux fois plus de fraudes trouvées avec les mêmes équipes.">
+<meta name="theme-color" content="#0F1830">
+<link rel="canonical" href="https://chasseurdepertes.github.io/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Chasseur de pertes">
+<meta property="og:title" content="Chasseur de pertes · Retrouver l’énergie qui n’arrive jamais sur une facture">
+<meta property="og:description" content="Pour les distributeurs d’eau et d’électricité sans compteurs intelligents : une liste de contrôles classée chaque mois, avec ses raisons en clair. Deux fois plus de fraudes trouvées, avec les mêmes équipes.">
+<meta property="og:url" content="https://chasseurdepertes.github.io/">
+<meta property="og:image" content="https://chasseurdepertes.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&display=swap&text=%D8%B5%D9%8A%D9%91%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Chasseur de pertes",
+  "alternateName": "صيّاد الخسائر",
+  "url": "https://chasseurdepertes.github.io/",
+  "logo": "https://chasseurdepertes.github.io/assets/img/apple-touch-icon.png",
+  "description": "Détection des pertes commerciales (fraude, erreurs de comptage et de facturation) pour les distributeurs d’eau et d’électricité, à partir des factures, sans compteur intelligent.",
+  "foundingDate": "2026-09-15",
+  "areaServed": "MA",
+  "founder": [
+    {"@type": "Person", "name": "Amine Nachit", "jobTitle": "Directeur technique"},
+    {"@type": "Person", "name": "Moussaab Oualijane", "jobTitle": "Gérant"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="khatam" viewBox="0 0 100 100"><path d="M100 50L85.3 35.3L85.3 14.7L64.7 14.7L50 0L35.3 14.7L14.7 14.7L14.7 35.3L0 50L14.7 64.7L14.7 85.3L35.3 85.3L50 100L64.7 85.3L85.3 85.3L85.3 64.7Z"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100"><path d="M96 50L82.5 36.5L82.5 17.5L63.5 17.5L50 4L36.5 17.5L17.5 17.5L17.5 36.5L4 50L17.5 63.5L17.5 82.5L36.5 82.5L50 96L63.5 82.5L82.5 82.5L82.5 63.5Z" fill="none" stroke="#F2A93B" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="19" fill="none" stroke="#F2A93B" stroke-width="4" opacity=".7"/><circle cx="50" cy="50" r="8.5" fill="#F2A93B"/></symbol>
+    <pattern id="zel" width="150" height="150" patternUnits="userSpaceOnUse">
+      <path d="M150 75L128 53L128 22L97 22L75 0L53 22L22 22L22 53L0 75L22 97L22 128L53 128L75 150L97 128L128 128L128 97Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="4" fill="currentColor"/><circle cx="150" cy="0" r="4" fill="currentColor"/><circle cx="0" cy="150" r="4" fill="currentColor"/><circle cx="150" cy="150" r="4" fill="currentColor"/>
+      <circle cx="75" cy="75" r="3" fill="currentColor" opacity=".7"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Chasseur de pertes, retour en haut"><svg aria-hidden="true"><use href="#mark"/></svg>Chasseur de pertes</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#probleme">Le problème</a></li>
+      <li><a href="#solution">La solution</a></li>
+      <li><a href="#preuve">La preuve</a></li>
+      <li><a href="#offre">L’offre</a></li>
+      <li><a href="#equipe">L’équipe</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-safran" href="prototype/" target="_blank" rel="noopener">Le prototype ↗</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Sections de la page">
+  <ol>
+    <li><a href="#top"><span>Accueil</span></a></li>
+    <li><a href="#probleme"><span>Le problème</span></a></li>
+    <li><a href="#goulot"><span>Le goulot</span></a></li>
+    <li><a href="#solution"><span>La solution</span></a></li>
+    <li><a href="#preuve"><span>La preuve</span></a></li>
+    <li><a href="#calcul"><span>Le calcul</span></a></li>
+    <li><a href="#maintenant"><span>Pourquoi maintenant</span></a></li>
+    <li><a href="#difference"><span>Notre place</span></a></li>
+    <li><a href="#offre"><span>L’offre</span></a></li>
+    <li><a href="#feuille-de-route"><span>Feuille de route</span></a></li>
+    <li><a href="#equipe"><span>L’équipe</span></a></li>
+    <li><a href="#voir"><span>Voir et essayer</span></a></li>
+    <li><a href="#contact"><span>Contact</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- =========================================================== HÉROS -->
+<section class="hero t-nuit" id="top" data-theme="dark">
+  <div class="zellige" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#zel)"/></svg></div>
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="tag rv"><span class="w"></span>Eau et électricité · Maroc</p>
+      <h1 class="rv d1">Chasseur <span class="l2">de pertes</span></h1>
+      <p class="hero-ar rv d2" lang="ar" dir="rtl">صيّاد الخسائر</p>
+      <p class="lede rv d2">Nous aidons les distributeurs d’eau et d’électricité à retrouver ce qui n’arrive jamais sur une facture. Avec les factures qu’ils ont déjà&nbsp;: sans compteur intelligent, sans matériel à poser.</p>
+      <div class="cta-row rv d3">
+        <a class="btn btn-safran" href="prototype/" target="_blank" rel="noopener">Essayer le prototype <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="#voir"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l9-5.5z" fill="currentColor"/></svg>Voir la vidéo · 2 min</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-line" aria-hidden="true">
+    <svg id="net" viewBox="0 0 1600 300" preserveAspectRatio="xMinYMid slice"></svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-foot">
+      <p class="ticker" id="ticker-wrap">Depuis que vous êtes sur cette page, environ <b id="ticker">0 DH</b> d’électricité ont échappé à la facturation au Maroc.<sup>*</sup><br><span class="small" style="color:var(--brume)">* Environ 2 milliards de DH de pertes non techniques par an, soit près de 63 DH par seconde. Estimation publique, sources en bas de page.</span></p>
+      <a class="scroll-cue" href="#probleme"><i></i>Le problème</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 1. PROBLÈME -->
+<section class="sec t-chaux" id="probleme" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>Le problème</p>
+      <h2 class="rv d1">Près de 15 % de l’électricité n’est jamais facturée.</h2>
+      <p class="lede rv d2">Les sociétés régionales multiservices (SRM) ont signé des objectifs de rendement. Elles en sont loin&nbsp;: sur 100 kWh distribués, près de 15 n’arrivent jamais sur une facture. Pour l’eau, c’est près d’un tiers.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="kwh rv">
+        <div class="kwh-top">
+          <div class="seg" role="group" aria-label="Choisir le réseau">
+            <button type="button" data-net="elec" aria-pressed="true">Électricité</button>
+            <button type="button" data-net="eau" aria-pressed="false">Eau</button>
+          </div>
+          <p class="mono muted" id="kwh-unit">1 case = 1 kWh sur 100 distribués</p>
+        </div>
+        <div class="cells" id="cells" role="img" aria-label="Sur 100 kWh distribués, 85 sont facturés et 15 ne le sont jamais. L’objectif est 93."></div>
+        <div class="kwh-legend">
+          <span><i style="background:var(--encre)"></i>Facturé</span>
+          <span><i style="background:var(--terre)"></i>Jamais facturé</span>
+          <span><i style="box-shadow:inset 0 0 0 2.5px var(--safran-t)"></i>Écart à l’objectif du contrat</span>
+        </div>
+        <div class="kwh-read">
+          <div><div class="v num" id="r-bill">85,34 %</div><div class="k">facturés en moyenne (2025)</div></div>
+          <div><div class="v num" id="r-goal">93 %</div><div class="k">objectif du contrat type</div></div>
+          <div><div class="v num acc" id="r-gap">7,7 pts</div><div class="k">à rattraper</div></div>
+        </div>
+      </div>
+      <div class="stat-stack">
+        <div class="rv d1">
+          <div class="big-stat num">1 199</div>
+          <p style="font-size:19px;margin-top:14px;max-width:30ch"><b>fraudes trouvées</b> par la SRM Rabat-Salé-Kénitra de janvier à mai 2026, pour plus de 26 MDH de préjudice.</p>
+        </div>
+        <div class="card rv d2">
+          <p><b>Environ 2 milliards de DH par an.</b> C’est l’ordre de grandeur des pertes non techniques d’électricité au Maroc, soit environ 2 TWh.</p>
+        </div>
+        <p class="note rv d3">L’écart de rendement mêle pertes techniques et pertes commerciales. Notre cible, ce sont les pertes commerciales&nbsp;: la fraude, les compteurs qui sous-comptent et les erreurs de facturation.</p>
+      </div>
+    </div>
+    <p class="src">Sources&nbsp;: contrat type des SRM (Bulletin officiel, mai 2024)&nbsp;; rendements 2025 (Le Matin)&nbsp;; SRM Rabat-Salé-Kénitra (TelQuel, juin 2026)&nbsp;; pertes non techniques (EcoActu). <a href="#sources">Toutes les sources</a></p>
+  </div>
+</section>
+
+<!-- =========================================================== 2. GOULOT -->
+<section class="sec t-nuit" id="goulot" data-theme="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>Le goulot</p>
+      <h2 class="wide rv d1">Une équipe contrôle 8 clients par jour. Il faut choisir lesquels.</h2>
+    </div>
+    <div class="goulot">
+      <div class="rv">
+        <div class="dots" id="dots" role="img" aria-label="1 000 points représentent 100 000 clients. Avec 3 équipes, 60 points sont contrôlés dans l’année, soit 6 %."></div>
+        <div class="dots-cap"><span class="mono">100 000 clients · 1 point = 100 clients</span><span class="mono" style="color:var(--safran)" id="dots-n">60 points contrôlés</span></div>
+        <div class="goulot-ctl range">
+          <div class="range-top"><label for="teams">Équipes de contrôle</label><output id="teams-out" for="teams">3 équipes</output></div>
+          <input type="range" id="teams" min="1" max="50" step="1" value="3">
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact rv d1"><div class="v num" id="cov">6 %</div><p>des clients contrôlés dans l’année, avec <span id="cov-t">3 équipes</span>, soit <span id="cov-c">6 000 contrôles</span>.</p></div>
+        <div class="fact rv d2"><div class="v num">50</div><p>équipes seraient nécessaires pour voir chaque client une fois par an.</p></div>
+        <div class="rv d3"><p style="color:var(--brume)">Aujourd’hui, le ciblage se fait à l’expérience, ou avec des règles simples&nbsp;: les plus gros consommateurs, les plus fortes baisses.</p><p class="question">Toute la question est&nbsp;: lesquels&nbsp;?</p></div>
+      </div>
+    </div>
+    <p class="src">Hypothèse&nbsp;: environ 2 000 contrôles par équipe et par an, soit 8 par jour ouvré.</p>
+  </div>
+</section>
+
+<!-- =========================================================== 3. SOLUTION -->
+<section class="sec t-sable" id="solution" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>La solution</p>
+      <h2 class="wide rv d1">Chaque mois, une liste classée. Pour chaque client, ses raisons en clair.</h2>
+    </div>
+    <div class="sol">
+      <div>
+        <ol class="steps">
+          <li class="rv"><span class="n">01</span><h3>Les factures actuelles</h3><p>L’outil lit l’historique de facturation que le distributeur a déjà. Ni compteur intelligent, ni matériel à poser, ni nouvelle donnée à collecter.</p></li>
+          <li class="rv d1"><span class="n">02</span><h3>Un score par client</h3><p>Tous les clients sont classés, du plus suspect au moins suspect, par gain attendu. Le service contrôle part du haut de la liste.</p></li>
+          <li class="rv d2"><span class="n">03</span><h3>Une fiche lisible</h3><p>Des raisons vérifiables sur place&nbsp;: baisse brutale, écart aux voisins, second compteur incohérent, consommation tassée juste sous un seuil.</p></li>
+          <li class="rv d3"><span class="n">04</span><h3>Le retour du terrain</h3><p>Le contrôleur saisit le résultat en un clic, et le modèle apprend le mois suivant. 10 % de contrôles gardés au hasard maintiennent la mesure honnête.</p><span class="loop"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Retour à l’étape 02, chaque mois</span></li>
+        </ol>
+        <div class="chips rv">
+          <span class="chip on"><i></i>Fraude électricité · prouvée par le POC</span>
+          <span class="chip">Qualité de facturation</span>
+          <span class="chip">Eau</span>
+          <span class="chip">Seuils marocains&nbsp;: 150 kWh, 12 m³, 100 DH</span>
+        </div>
+      </div>
+      <div class="fiche-wrap rv d1">
+        <article class="fiche" id="fiche" aria-label="Exemple de fiche client">
+          <span class="stamp">Exemple réel</span>
+          <div class="fiche-top">
+            <div>
+              <p class="rank">Rang 3 sur 93 411 · tournée jour 1, équipe 1</p>
+              <p class="cid">C-D66DD20</p>
+              <p class="meta">Résidentiel · client depuis 1990</p>
+            </div>
+            <div class="score" aria-label="Indice de suspicion 68 sur 100">
+              <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(18,26,46,.08)" stroke-width="7"/><circle id="score-arc" cx="42" cy="42" r="36" fill="none" stroke="#F2A93B" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1) .2s"/></svg>
+              <div class="sv">68<small>/ 100</small></div>
+            </div>
+          </div>
+          <h4>Pourquoi ce client</h4>
+          <ul class="why">
+            <li><span>Gaz stable (−5 %) mais électricité −71 % sur les 3 dernières années</span><span class="bar"><i style="--w:100%"></i></span></li>
+            <li><span>Consommation des 3 dernières années 71 % plus basse qu’avant</span><span class="bar"><i style="--w:88%"></i></span></li>
+            <li><span>Consomme 94 % de moins que les voisins du même quartier</span><span class="bar"><i style="--w:80%"></i></span></li>
+          </ul>
+          <h4>Électricité, kWh par mois</h4>
+          <div class="fiche-chart" id="fiche-chart"></div>
+          <div class="fiche-legend"><span><svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#D0603A" stroke-width="3"/></svg>Ce client</span><span><svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#4A5068" stroke-width="2" stroke-dasharray="4 3"/></svg>Médiane des voisins (même agence, même catégorie)</span></div>
+          <div class="fiche-foot"><span class="mono" style="color:var(--encre2)">Résultat du contrôle</span><span class="verdict">Fraude avérée</span></div>
+        </article>
+        <p class="fiche-cap">Une vraie fiche du prototype, sur les données publiques de la STEG, le distributeur tunisien d’électricité et de gaz&nbsp;: d’où le gaz comme point de comparaison. Au Maroc, ce sera l’eau, que les SRM facturent aussi. Le même moteur repère les erreurs de facturation, au bénéfice des clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 4. PREUVE -->
+<section class="sec t-nuit" id="preuve" data-theme="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>La preuve · 93 411 clients réels</p>
+      <h2 class="wide rv d1">Deux fois plus de fraudes trouvées, avec les mêmes équipes.</h2>
+      <p class="lede rv d2">Nous avons testé le modèle sur les factures réelles de 93 411 clients d’un distributeur public, au format proche de celui d’une SRM&nbsp;: relevés manuels, tranches, second compteur. Déplacez le curseur sur la courbe.</p>
+    </div>
+    <div class="proof">
+      <div class="chart rv" id="gain-chart"></div>
+      <div class="readout rv d1" aria-live="polite">
+        <p class="ro-k" id="ro-k">Pour 1 000 contrôles</p>
+        <div class="ro-row m"><span class="v num" id="ro-m">250</span><p>fraudes trouvées par Chasseur de pertes</p></div>
+        <div class="ro-row r"><span class="v num" id="ro-r">125</span><p>avec la meilleure règle simple&nbsp;: les plus gros consommateurs d’abord</p></div>
+        <div class="ro-row h"><span class="v num" id="ro-h">67</span><p>au hasard</p></div>
+        <div style="display:flex;align-items:center;gap:18px"><span class="x2" id="ro-x">×2</span><p style="color:var(--brume);font-size:15px;max-width:22ch">face à la meilleure règle, et <b style="color:var(--chaux)" id="ro-xh">×3,7</b> face au hasard</p></div>
+      </div>
+    </div>
+    <div class="trust">
+      <div class="card rv">
+        <h3>Pourquoi on peut y croire</h3>
+        <ul>
+          <li><b>Sans fuite d’information.</b> Le modèle ne voit que les factures antérieures à la date de coupure, jamais ce qui a été noté pendant l’inspection.</li>
+          <li><b>Jamais testé sur ce qu’il a appris.</b> Chaque client est noté par un modèle qui ne l’a jamais vu (validation croisée à 5 plis).</li>
+          <li><b>Robuste.</b> Avec une autre date de coupure, 23 % de fraudeurs dans le premier pourcent au lieu de 25 %.</li>
+        </ul>
+      </div>
+      <div class="card rv d1">
+        <h3>Équitable et explicable</h3>
+        <ul>
+          <li><b>Aucun quartier ciblé pour ce qu’il est.</b> La région et le quartier ne sont pas des variables du modèle&nbsp;: ils servent seulement à comparer un client à ses voisins.</li>
+          <li><b>Chaque alerte a ses raisons</b>, calculées à partir de la contribution de chaque variable au score.</li>
+          <li><b>L’outil propose, un humain décide.</b></li>
+        </ul>
+      </div>
+      <div class="card honest rv d2">
+        <h3>Ce que nous disons honnêtement</h3>
+        <ul>
+          <li><b>Ce sont des données tunisiennes</b> (STEG, publiques). Seul un test sur les données d’une SRM donnera le vrai chiffre marocain.</li>
+          <li><b>C’est probablement un plancher.</b> Une partie des «&nbsp;faux positifs&nbsp;» sont des fraudes jamais contrôlées, et le POC n’utilise ni les postes de quartier ni les seuils marocains.</li>
+          <li><b>Ailleurs</b>, Endesa trouve une fraude par inspection sur deux, et Enel a augmenté de 70 % l’énergie récupérée par inspection, surtout avec des compteurs intelligents.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 5. CALCUL -->
+<section class="sec t-chaux" id="calcul" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>Le calcul · votre réseau</p>
+      <h2 class="wide rv d1">Combien de fraudes en plus, avec vos équipes actuelles&nbsp;?</h2>
+      <p class="lede rv d2">Réglez la taille du réseau et le nombre d’équipes. Le calcul applique la courbe du POC à la part de clients que vous pouvez contrôler dans l’année.</p>
+    </div>
+    <div class="sim rv">
+      <div class="sim-in">
+        <div class="range">
+          <div class="range-top"><label for="s-clients">Clients suivis</label><output id="o-clients" for="s-clients">100 000</output></div>
+          <input type="range" id="s-clients" min="0" max="100" step="1" value="0" aria-describedby="h-clients">
+          <p class="hint" id="h-clients">De 100 000 (un pilote) à 1,5 million (une grande SRM)</p>
+        </div>
+        <div class="range">
+          <div class="range-top"><label for="s-teams">Équipes de contrôle</label><output id="o-teams" for="s-teams">3</output></div>
+          <input type="range" id="s-teams" min="1" max="40" step="1" value="3" aria-describedby="h-teams">
+          <p class="hint" id="h-teams">Environ 2 000 contrôles par équipe et par an</p>
+        </div>
+        <div class="range">
+          <div class="range-top"><label for="s-prej">Préjudice moyen par fraude</label><output id="o-prej" for="s-prej">21 700 DH</output></div>
+          <input type="range" id="s-prej" min="5000" max="50000" step="100" value="21700" aria-describedby="h-prej">
+          <p class="hint" id="h-prej">21 700 DH&nbsp;: moyenne publiée par la SRM Rabat-Salé-Kénitra (26 MDH pour 1 199 fraudes)</p>
+        </div>
+      </div>
+      <div class="sim-out" aria-live="polite">
+        <p class="cov" id="sim-cov"><b>6 000 contrôles par an</b>, soit 6 % des clients</p>
+        <div class="bars">
+          <div class="bar-row m"><span class="t">Chasseur de pertes</span><span class="b"><i id="b-m"></i></span><span class="v num" id="v-m">1 061</span></div>
+          <div class="bar-row r"><span class="t">Meilleure règle simple</span><span class="b"><i id="b-r"></i></span><span class="v num" id="v-r">641</span></div>
+          <div class="bar-row h"><span class="t">Hasard</span><span class="b"><i id="b-h"></i></span><span class="v num" id="v-h">404</span></div>
+        </div>
+        <div class="plus"><span class="v num" id="v-plus">+420</span><p>fraudes trouvées en plus par an,<br>avec les mêmes équipes</p></div>
+        <div class="wf">
+          <div><div class="v num" id="w-det">9,1 MDH</div><div class="k">de préjudice détecté en plus</div></div>
+          <div class="neg"><div class="v num" id="w-half">−4,6</div><div class="k">la moitié, non encaissée</div></div>
+          <div class="neg"><div class="v num" id="w-com">−0,7</div><div class="k">notre commission (15 %)</div></div>
+          <div class="net"><div class="v num" id="w-net">≈ 3,9 MDH</div><div class="k">gardés par la SRM, net</div></div>
+        </div>
+        <p class="sim-note">Calcul sur la courbe complète du POC (données STEG, 6,7 % de fraudeurs). Hypothèses&nbsp;: la moitié du préjudice encaissée, commission de 15 % pendant le pilote. Chiffres illustratifs, recalculés sur vos propres contrôles pendant le test gratuit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 6. POURQUOI MAINTENANT -->
+<section class="sec t-safran" id="maintenant" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>Pourquoi maintenant</p>
+      <h2 class="wide rv d1">L’État a fixé l’objectif. Il manque l’outil.</h2>
+    </div>
+    <div class="tl-scroll rv" tabindex="0" aria-label="Frise chronologique, défilement horizontal">
+      <div class="tl-inner">
+        <div class="window" aria-hidden="true"><span><b>NOTRE FENÊTRE</b></span></div>
+        <ol class="tl">
+          <li><span class="d">Mai 2024</span><p>Contrat type des SRM&nbsp;: 93 % de rendement en électricité, 80 % en eau.</p></li>
+          <li><span class="d">Juin 2025</span><p>Colère contre les factures&nbsp;: relevés estimés et erreurs de lecture.</p></li>
+          <li><span class="d">Fin 2025</span><p>Les 12 SRM opérationnelles, à 85,34 % et 68,49 % de rendement.</p></li>
+          <li><span class="d">Sept. 2026</span><p>Stratégie Maroc IA 2030.</p></li>
+          <li class="now"><span class="d">Oct. 2026</span><p>Programme du gouvernement&nbsp;: l’État paiera les factures d’électricité jusqu’à 100 DH.</p></li>
+          <li class="fut"><span class="d">Janv. 2027</span><p>Prise en charge prévue pour environ 6 millions d’abonnés.</p></li>
+          <li class="fut"><span class="d">2027 → 2030</span><p>Généralisation des compteurs intelligents. D’ici là, les factures sont la seule donnée.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="now-grid">
+      <div class="seuil rv">
+        <p class="mono">L’effet pervers du seuil</p>
+        <h3>Sous 100 DH, toute la facture devient gratuite.</h3>
+        <div class="range">
+          <div class="range-top"><label for="s-bill">Facture d’électricité du mois</label><output id="o-bill" for="s-bill">104 DH</output></div>
+          <div class="gauge" style="--t:50%"><div class="track"></div><div class="thr"><span>SEUIL 100 DH</span></div><input type="range" id="s-bill" min="80" max="120" step="1" value="104" aria-label="Montant de la facture en dirhams"></div>
+        </div>
+        <div class="bill">
+          <div id="b-foyer"><div class="v num" id="v-foyer">104 DH</div><div class="k">payés par le foyer</div></div>
+          <div id="b-etat"><div class="v num" id="v-etat">0 DH</div><div class="k">payés par l’État</div></div>
+        </div>
+        <p class="seuil-msg" id="seuil-msg">Glissez sous 100 DH&nbsp;: quelques kWh de moins sur le compteur, et toute la facture disparaît.</p>
+      </div>
+      <div class="side-stats">
+        <div class="card rv d1"><div class="v num">≈ 6 M</div><p>d’abonnés concernés par la prise en charge des factures de moins de 100 DH, soit près de 60 % des clients.</p></div>
+        <div class="card rv d2"><div class="v num">134,44 Md DH</div><p>d’investissements prévus par les SRM de 2026 à 2030.</p></div>
+        <div class="card rv d3"><div class="v num">23,55 DH</div><p>le m³ d’eau dessalée au plus cher. Chaque m³ perdu doit être produit à nouveau.</p></div>
+      </div>
+    </div>
+    <p class="src" style="color:#3d2a0a">Programme de prise en charge&nbsp;: les textes d’application ne sont pas encore publiés. Sources&nbsp;: Le Matin, Wafir, TelQuel, Médias24. <a href="#sources">Toutes les sources</a></p>
+  </div>
+</section>
+
+<!-- =========================================================== 7. DIFFÉRENCE -->
+<section class="sec t-nuit" id="difference" data-theme="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>Notre place</p>
+      <h2 class="wide rv d1">Une place libre&nbsp;: les pertes commerciales, vues depuis les factures.</h2>
+      <p class="lede rv d2">Les grands logiciels de protection des revenus sont pensés pour des réseaux équipés de compteurs intelligents, avec des licences lourdes. Notre niche&nbsp;: les distributeurs qui n’ont que leurs factures.</p>
+    </div>
+    <div class="diff">
+      <div class="quad rv" id="quad"></div>
+      <div>
+        <div class="inno">
+          <div class="card rv"><span class="n">01</span><h3>Sans compteur intelligent</h3><p>Il lit les relevés que les SRM ont déjà. Les outils du marché attendent des compteurs prévus entre 2027 et 2030.</p></div>
+          <div class="card rv d1"><span class="n">02</span><h3>Chaque alerte expliquée</h3><p>Des raisons en clair, vérifiables sur place par le contrôleur.</p></div>
+          <div class="card rv"><span class="n">03</span><h3>Il apprend du terrain</h3><p>Chaque contrôle saisi le réentraîne le mois suivant.</p></div>
+          <div class="card rv d1"><span class="n">04</span><h3>Des signaux marocains</h3><p>Seuils de 150 kWh, 12 m³ et 100 DH, bilan des postes de quartier, bâtiments sans contrat vus par satellite.</p></div>
+          <div class="card rv"><span class="n">05</span><h3>De l’alerte au recouvrement</h3><p>Score, fiche, tournée, résultat, régularisation&nbsp;: tout le métier du contrôle.</p></div>
+          <div class="card rv d1"><span class="n">06</span><h3>Hébergé au Maroc</h3><p>Chez le distributeur ou dans un cloud marocain. Les données ne sortent pas.</p></div>
+        </div>
+        <div class="moat rv"><span class="mono">Ce qui ne se copie pas</span><p>Les résultats de contrôles marocains accumulés, et l’intégration à la facturation de chaque SRM.</p></div>
+      </div>
+    </div>
+    <div class="human rv">
+      <q>Les équipes de contrôle sont nos <em>utilisatrices</em>, pas nos concurrentes.</q>
+      <p class="muted" style="max-width:36ch">Nous n’avons trouvé aucun acteur marocain qui détecte les pertes commerciales à partir des factures (recherche non exhaustive).</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 8. OFFRE -->
+<section class="sec t-chaux" id="offre" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>L’offre</p>
+      <h2 class="wide rv d1">Le distributeur ne paie que ce que l’outil rapporte.</h2>
+    </div>
+    <div class="offer">
+      <div class="card rv">
+        <div class="step"><b>1</b><span class="dur">2 à 3 mois</span></div>
+        <h3>Test gratuit</h3>
+        <p class="price">0 DH</p>
+        <p>Installé chez la SRM et réentraîné sur ses contrôles passés. On mesure combien de fraudes il aurait trouvées face à sa méthode actuelle. Les données ne sortent pas.</p>
+      </div>
+      <div class="card rv d1">
+        <div class="step"><b>2</b><span class="dur">3 à 6 mois</span></div>
+        <h3>Pilote payé au résultat</h3>
+        <p class="price">15 % du gain</p>
+        <p>La moitié des contrôles vient de l’outil, l’autre de la méthode habituelle&nbsp;: un groupe témoin. Nous ne touchons que 15 % des montants récupérés en plus. Les critères de réussite sont signés avant de commencer.</p>
+      </div>
+      <div class="card rv d2">
+        <div class="step"><b>3</b><span class="dur">Une fois le gain prouvé</span></div>
+        <h3>Abonnement</h3>
+        <p class="price">5 DH <span style="font-size:18px;letter-spacing:0">par compte suivi et par an</span></p>
+        <p>Environ dix fois moins que ce qu’il rapporte. Des modules en plus&nbsp;: eau, qualité de facturation, application du contrôleur.</p>
+      </div>
+    </div>
+    <div class="norisk rv"><span>Aucun matériel</span><span>Aucun risque pour le distributeur</span><span>Un gain mesuré contre un groupe témoin</span><span>Données hébergées au Maroc</span></div>
+
+    <div class="market">
+      <div class="map rv" id="map"><div class="map-tip" id="map-tip"></div></div>
+      <div>
+        <p class="tag rv"><span class="w"></span>Pour qui</p>
+        <h3 class="rv d1" style="font-size:clamp(28px,3vw,40px);margin-bottom:26px;letter-spacing:-0.03em">Les 12 SRM d’abord, puis au-delà.</h3>
+        <ul class="seg-list">
+          <li class="rv"><span class="w">Dès 2027</span><div><h3>Les 12 SRM du Maroc</h3><p>Électricité d’abord, puis eau et qualité de facturation. Environ 11,7 millions d’abonnés à l’électricité. En safran sur la carte&nbsp;: les premières régions approchées.</p></div></li>
+          <li class="rv d1"><span class="w">Dès 2027</span><div><h3>Les fabricants de compteurs</h3><p>Notre moteur en module d’analyse, sous licence, dans leurs offres aux SRM.</p></div></li>
+          <li class="rv d2"><span class="w">À tester</span><div><h3>L’État, qui paie les factures de moins de 100 DH</h3><p>Repérer les factures anormalement tassées sous le seuil.</p></div></li>
+          <li class="rv d3"><span class="w">Dès 2029</span><div><h3>La STEG et l’Afrique francophone</h3><p>Missions financées par les bailleurs, puis abonnements. Au Sénégal et au Cameroun, la fraude électrique se chiffre en dizaines de milliards de FCFA par an.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 9. FEUILLE DE ROUTE -->
+<section class="sec t-nuit" id="feuille-de-route" data-theme="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>La feuille de route</p>
+      <h2 class="wide rv d1">Du moteur de détection à l’ERP du contrôle.</h2>
+      <p class="lede rv d2">Nous ne vendons pas un algorithme, mais l’outil de travail du service contrôle. Nous commençons par la fraude électrique, parce que le gain se mesure en quelques mois.</p>
+    </div>
+    <div class="arch">
+      <div class="col rv"><span class="mono">Les données</span><h3>Ce que la SRM a</h3><ul>
+        <li><i></i><span>Factures et relevés</span></li>
+        <li><i></i><span>Résultats des contrôles</span></li>
+        <li class="todo"><i></i><span>Postes de quartier</span><em>2027</em></li>
+        <li class="todo"><i></i><span>Bâtiments par satellite</span><em>2027</em></li>
+        <li class="todo"><i></i><span>Logiciel de facturation</span><em>2027</em></li>
+        <li class="todo"><i></i><span>Compteurs intelligents</span><em>demain</em></li>
+      </ul></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="col rv d1"><span class="mono">Le moteur IA</span><h3>Ce que l’IA calcule</h3><ul>
+        <li><i></i><span>Score de fraude expliqué</span></li>
+        <li><i></i><span>Anomalies de facturation</span></li>
+        <li><i></i><span>Seuils 150 kWh, 12 m³, 100 DH</span></li>
+        <li class="todo"><i></i><span>Bilan par poste</span><em>2027</em></li>
+        <li class="todo"><i></i><span>Eau&nbsp;: sous-comptage</span><em>2028</em></li>
+        <li class="todo"><i></i><span>Bâtiments sans contrat</span><em>2028</em></li>
+      </ul></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="col erp rv d2"><span class="mono">L’ERP du contrôle</span><h3>L’outil des équipes</h3><ul>
+        <li><i></i><span>Liste classée et fiches</span></li>
+        <li><i></i><span>Tournées par équipe</span></li>
+        <li><i></i><span>Simulateur de pilote</span></li>
+        <li class="todo"><i></i><span>Application mobile</span><em>2027</em></li>
+        <li class="todo"><i></i><span>Itinéraires optimisés</span><em>2027</em></li>
+        <li class="todo"><i></i><span>Recouvrement des fraudes</span><em>2028</em></li>
+        <li class="todo"><i></i><span>Pilotage du rendement</span><em>2028</em></li>
+      </ul></div>
+    </div>
+    <p class="arch-loop rv"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13a8 8 0 1 1-2.3-5.6M21 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chaque résultat de contrôle réentraîne le modèle, chaque mois.</p>
+    <div class="legend"><span><i></i>Déjà dans le prototype</span><span><i class="o"></i>À construire, avec l’année prévue</span></div>
+
+    <div class="horizon">
+      <ol>
+        <li class="rv"><div class="y"><small>Aujourd’hui</small>2026</div><h3>Le moteur et la console</h3><p>POC sur 93 411 clients réels. Prototype en ligne. Société en cours de constitution.</p></li>
+        <li class="rv d1"><div class="y"><small>Objectif</small>2027</div><h3>Une première SRM</h3><p>Test gratuit sur ses contrôles passés, puis pilote avec groupe témoin. Application mobile du contrôleur.</p></li>
+        <li class="rv d2"><div class="y"><small>Objectif</small>2028</div><h3>Le premier abonnement</h3><p>Eau, qualité de facturation et recouvrement chez le même client.</p></li>
+        <li class="rv d3"><div class="y"><small>Objectif</small>2029</div><h3>Au-delà des SRM</h3><p>Licence pour les fabricants de compteurs. Première mission à l’export.</p></li>
+        <li class="rv d4"><div class="y"><small>Objectif</small>2031</div><h3>6 SRM, 3 M de comptes</h3><p>L’ERP complet des pertes, et l’Afrique francophone.</p></li>
+      </ol>
+      <p class="src">Ce sont des objectifs, pas des promesses&nbsp;: tout dépend d’une première SRM qui passe du pilote à l’abonnement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 10. ÉQUIPE -->
+<section class="sec t-sable" id="equipe" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>L’équipe</p>
+      <h2 class="wide rv d1">Deux spécialistes des données et de la fraude.</h2>
+    </div>
+    <div class="team">
+      <article class="card person rv">
+        <div class="badge"><svg aria-hidden="true"><use href="#khatam" fill="#0F1830"/></svg><b>A</b></div>
+        <div><h3>Amine Nachit</h3><p class="role">Directeur technique</p></div>
+        <p>Ingénieur données et intelligence artificielle. Conçoit des systèmes intelligents pour un leader français de la distribution d’énergie.</p>
+        <p class="in-proj"><b>Dans le projet&nbsp;:</b> le modèle, le produit et les données.</p>
+      </article>
+      <article class="card person rv d1">
+        <div class="badge"><svg aria-hidden="true"><use href="#khatam" fill="#0F1830"/></svg><b>M</b></div>
+        <div><h3>Moussaab Oualijane</h3><p class="role">Gérant</p></div>
+        <p>Ingénieur en modélisation et architecte de modèles, avec une expérience en détection de fraude.</p>
+        <p class="in-proj"><b>Dans le projet&nbsp;:</b> la relation avec les SRM et les partenaires.</p>
+      </article>
+      <article class="card person adv rv d2">
+        <div class="badge"><svg aria-hidden="true"><use href="#khatam" fill="#F2A93B"/></svg><b>+</b></div>
+        <div><h3>Un conseiller</h3><p class="role">Expertise terrain</p></div>
+        <p>Ancien cadre de la distribution d’eau et d’électricité.</p>
+        <p class="in-proj"><b>Dans le projet&nbsp;:</b> accompagnement, expertise métier et connaissance du terrain.</p>
+      </article>
+    </div>
+    <div class="eq rv">
+      <span class="chip">L’IA appliquée à l’énergie</span><span class="op">+</span><span class="chip">La détection de fraude</span><span class="op">=</span><span class="chip on">Chasseur de pertes</span>
+    </div>
+    <dl class="facts-co rv">
+      <div><dt>Société</dt><dd>SARL en cours de constitution, au Maroc</dd></div>
+      <div><dt>Démarrage du projet</dt><dd>15 septembre 2026</dd></div>
+      <div><dt>Stade</dt><dd>Preuve de concept et prototype en ligne</dd></div>
+      <div><dt>Prochaine étape</dt><dd>Un test gratuit avec une première SRM</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- =========================================================== 11. VOIR -->
+<section class="sec t-nuit" id="voir" data-theme="dark">
+  <div class="zellige" aria-hidden="true" style="-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)"><svg><rect width="100%" height="100%" fill="url(#zel)"/></svg></div>
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>Voir et essayer</p>
+      <h2 class="wide rv d1">Deux minutes pour comprendre. Un prototype pour vérifier.</h2>
+    </div>
+    <div class="voir">
+      <div class="rv">
+        <div class="player" id="player">
+          <video id="video" preload="none" playsinline controls poster="assets/img/poster.jpg">
+            <source src="assets/video/chasseur-de-pertes-2min.mp4" type="video/mp4">
+            <track kind="subtitles" srclang="fr" label="Français" src="assets/video/chasseur-de-pertes-2min.fr.vtt">
+          </video>
+          <button class="play" id="play" type="button" aria-label="Lire la vidéo de présentation, 2 minutes 13">
+            <span class="pb"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4.5v25l21-12.5z" fill="#121A2E"/></svg></span>
+            <span class="pl"><small>Vidéo · 2 min 13 · sous-titrée</small>Chasseur de pertes en deux minutes</span>
+          </button>
+        </div>
+        <p class="voir-alt">La vidéo ne se lance pas&nbsp;? <a class="lnk" href="https://drive.google.com/file/d/1SpGi5t6HvqrSCjE9U-njm3cpLgfzmHXO/view?usp=sharing" target="_blank" rel="noopener">La regarder sur Google Drive ↗</a></p>
+      </div>
+      <div class="proto rv d1">
+        <div><p class="mono">Le prototype · en ligne</p><h3 style="margin-top:8px">La console du service contrôle</h3></div>
+        <a class="browser" href="prototype/" target="_blank" rel="noopener" aria-label="Ouvrir le prototype dans un nouvel onglet">
+          <div class="bar"><i></i><i></i><i></i><span>chasseurdepertes.github.io/prototype</span></div>
+          <img src="assets/img/prototype.webp" alt="Tableau de bord du prototype : la liste des contrôles du mois et les fraudes attendues" width="1200" height="723" loading="lazy">
+        </a>
+        <div><p>Le chef de service règle ses équipes et voit combien de fraudes son mois de contrôles devrait trouver. Fiches, tournées, saisie des résultats, simulateur de pilote. Sans installation.</p>
+        <a class="btn btn-encre" style="margin-top:18px" href="prototype/" target="_blank" rel="noopener">Ouvrir le prototype <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 12. CONTACT -->
+<section class="sec t-safran" id="contact" data-theme="light">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="tag rv"><span class="w"></span>Contact</p>
+        <h2 class="rv d1">Commençons par un test gratuit sur vos contrôles passés.</h2>
+        <p class="lede rv d2">Vous dirigez un service contrôle, une SRM ou un réseau de distribution, vous fabriquez des compteurs, ou vous accompagnez des startups&nbsp;? Écrivez-nous, nous répondons vite.</p>
+      </div>
+      <div class="people rv d2">
+        <a class="pcard" data-u="aminenachit100" data-d="gmail.com" href="#contact"><div><b>Amine Nachit</b><span>Directeur technique · <span class="em">aminenachit100 [at] gmail.com</span></span></div><span class="arr" aria-hidden="true">→</span></a>
+        <a class="pcard" data-u="moussaaboualijane" data-d="gmail.com" href="#contact"><div><b>Moussaab Oualijane</b><span>Gérant · <span class="em">moussaaboualijane [at] gmail.com</span></span></div><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================== PIED DE PAGE -->
+<footer class="site-foot" id="pied">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Chasseur de pertes</a>
+        <p>Nous aidons les distributeurs d’eau et d’électricité sans compteurs intelligents à trouver leurs pertes, avec les factures qu’ils ont déjà.</p>
+      </div>
+      <div>
+        <h4>Découvrir</h4>
+        <ul>
+          <li><a href="prototype/" target="_blank" rel="noopener">Le prototype en ligne ↗</a></li>
+          <li><a href="#voir">La vidéo de 2 minutes</a></li>
+          <li><a href="#calcul">Le calcul pour votre réseau</a></li>
+          <li><a href="#sources" id="open-sources">Les sources des chiffres</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>La société</h4>
+        <ul>
+          <li><a href="#equipe">L’équipe</a></li>
+          <li><a href="#offre">L’offre</a></li>
+          <li><a href="#feuille-de-route">La feuille de route</a></li>
+          <li><a href="#contact">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <details class="sources" id="sources">
+      <summary>Sources des chiffres <span>22 sources, consultées entre le 8 et le 11 décembre 2026</span></summary>
+      <div class="src-cols">
+        <div><h5>MAROC · LES SRM ET L’ÉTAT</h5><ol>
+          <li><a href="https://fr.le360.ma/economie/objectifs-investissements-financement-le-detail-des-missions-assignees-aux-societes-regionales_MRSNYBBJFZAOHEDAZIACUQHRTQ/" target="_blank" rel="noopener">Objectifs du contrat type des SRM</a> · Le360, mai 2024</li>
+          <li><a href="https://lematin.ma/economie/eau-electricite-les-srm-mobilisent-1344mmdh-dinvestissements-dici-2030/373217" target="_blank" rel="noopener">Rendements et investissements des SRM</a> · Le Matin, oct. 2026</li>
+          <li><a href="https://telquel.ma/instant-t/2026/06/03/rabat-sale-kenitra-1-199-cas-de-fraude-sur-le-reseau-electrique-detectes-par-la-srm_1992303/" target="_blank" rel="noopener">1 199 fraudes à la SRM Rabat-Salé-Kénitra</a> · TelQuel, juin 2026</li>
+          <li><a href="https://ecoactu.ma/pertes-non-techniques-electricite-2023/" target="_blank" rel="noopener">Pertes non techniques d’électricité</a> · EcoActu</li>
+          <li><a href="https://telquel.ma/instant-t/2025/06/02/factures-deau-et-delectricite-laftit-defend-les-srm-face-a-la-grogne-citoyenne_1935998/" target="_blank" rel="noopener">Le ministre de l’Intérieur et les factures</a> · TelQuel, juin 2025</li>
+          <li><a href="https://lematin.ma/nation/aide-pour-les-factures-delectricite-jusqua-100-dh-des-menages-eligibles/371171" target="_blank" rel="noopener">Factures jusqu’à 100 DH&nbsp;: le programme</a> · Le Matin, oct. 2026</li>
+          <li><a href="https://wafir.ma/fr/guide/electricite-facture-100-dh-prise-en-charge-2027" target="_blank" rel="noopener">Factures jusqu’à 100 DH en 2027</a> · Wafir, nov. 2026</li>
+          <li><a href="https://telquel.ma/instant-t/2026/09/09/maroc-ia-2030-100-milliards-de-dh-50-000-emplois-et-200-000-talents-au-programme_2006438/" target="_blank" rel="noopener">Maroc IA 2030</a> · TelQuel, sept. 2026</li>
+          <li><a href="https://fr.le360.ma/economie/25-milliards-de-dirhams-pour-les-startups-ahmed-rahhou-deroule-sa-feuille-de-route_AJQ277GYT5ET7FSL7JGPXOS2RI/" target="_blank" rel="noopener">2,5 Md DH pour les startups</a> · Le360, nov. 2026</li>
+          <li><a href="https://h24info.ma/?p=970013" target="_blank" rel="noopener">Réforme tarifaire de l’ANRE</a> · H24info, déc. 2025</li>
+          <li><a href="https://lematin.ma/economie/reseau-electrique-intelligent-le-maroc-attend-le-basculement-operationnel/363413" target="_blank" rel="noopener">Compteurs intelligents, 2027 à 2030</a> · Le Matin, sept. 2026</li>
+          <li><a href="https://medias24.com/2026/01/29/la-cour-des-comptes-alerte-leau-dessalee-reste-trop-chere-au-maroc-1619057/" target="_blank" rel="noopener">Coût du dessalement, Cour des comptes</a> · Médias24, janv. 2026</li>
+          <li><a href="https://fr.hespress.com/498263-srm-le-cese-alerte-sur-les-defis-de-la-viabilite-financiere.html" target="_blank" rel="noopener">Le CESE sur la viabilité des SRM</a> · Hespress, nov. 2026</li>
+        </ol></div>
+        <div><h5>AILLEURS</h5><ol start="14">
+          <li><a href="https://www.endesa.com/en/press/press-room/news/customers/artificial-intelligence-inspections-against-electrical-fraud" target="_blank" rel="noopener">Endesa&nbsp;: l’IA dans les inspections</a> · Endesa, 2021</li>
+          <li><a href="https://bestpractice.ai/ai-use-cases/case-studies/energy-utilities/enel-improved-the-average-energy-recovered-per-non-technical-loss-inspection-by-70-in-italy-and-more-than-300-in-spain-using-machine-learning" target="_blank" rel="noopener">Enel et C3&nbsp;: énergie récupérée</a> · Best Practice AI</li>
+          <li><a href="https://sew.ai/node/735" target="_blank" rel="noopener">Rachat de CHOICE Technologies par SEW</a> · SEW</li>
+          <li><a href="https://senego.com/senelec-plus-de-180-millions-fcfa-recuperes-a-kaolack-80-milliards-de-pertes-annuelles-liees-a-la-fraude_1975558.html" target="_blank" rel="noopener">Senelec&nbsp;: 80 Md FCFA de fraude par an</a> · Senego, juin 2026</li>
+          <li><a href="https://ecomatin.net/cameroun-letat-lance-une-operation-coup-de-poing-contre-la-fraude-electrique-qui-coute-60-milliards-fcfa-an" target="_blank" rel="noopener">Cameroun&nbsp;: 60 Md FCFA par an</a> · Ecomatin, févr. 2026</li>
+          <li><a href="https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/mapping-mission-300-the-digital-levers-in-national-energy-compacts/" target="_blank" rel="noopener">Mission 300 et les distributeurs</a> · GSMA</li>
+          <li><a href="https://snrtnews.com/fr/article/fes-inauguration-dune-nouvelle-ligne-de-production-de-compteurs-electriques-intelligents" target="_blank" rel="noopener">Zinco et Hexing&nbsp;: compteurs à Fès</a> · SNRT News, févr. 2025</li>
+        </ol></div>
+        <div><h5>DONNÉES</h5><ol start="21">
+          <li><a href="https://zindi.africa/competitions/fraud-detection-in-electricity-and-gas-consumption-challenge" target="_blank" rel="noopener">Données de la STEG, concours Zindi</a> · Zindi</li>
+          <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Carte des régions</a> · © les contributeurs d’OpenStreetMap</li>
+        </ol>
+        <p class="small" style="color:var(--brume);margin-top:16px">Les résultats du POC viennent des données publiques de facturation de la STEG (Tunisie), publiées pour un concours de science des données. Elles servent uniquement à la démonstration&nbsp;: avant tout pilote, le modèle est réentraîné sur les contrôles du distributeur.</p></div>
+      </div>
+    </details>
+    <div class="legal">
+      <p>© 2026 Chasseur de pertes · SARL en cours de constitution, Maroc. Projet démarré le 15 septembre 2026.</p>
+      <p>Ce site ne dépose aucun cookie et ne mesure pas votre visite.</p>
+    </div>
+    <div class="foot-line" aria-hidden="true"><svg viewBox="0 0 1600 60" preserveAspectRatio="xMidYMid slice"><path id="foot-path" fill="none" stroke="#F2A93B" stroke-width="2.5" stroke-linejoin="round" opacity=".55"/></svg></div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

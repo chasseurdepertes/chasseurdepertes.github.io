@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /prototype/data/
+
+Sitemap: https://chasseurdepertes.github.io/sitemap.xml
