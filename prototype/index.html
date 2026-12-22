@@ -227,7 +227,7 @@ const nf=(x,d=0)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maxi
 const pc=(x,d=0)=>nf(x*100,d)+' %';
 const mdh=(x,d=1)=>nf(x/1e6,d)+' MDH';
 const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DH_FRAUDE=21700;
+const DH_FRAUDE=18100; /* DH HT : 26 MDH TTC pour 1 199 fraudes (21 700 DH TTC), TVA 20 % */
 const PROFILS={chef:'Chef de service',e1:'Contrôleur, équipe 1',e2:'Contrôleur, équipe 2',e3:'Contrôleur, équipe 3'};
 const RLAB={fraude:'Fraude confirmée',anomalie:'Anomalie sans fraude',rien:'Rien à signaler',absent:'Absent ou accès refusé'};
 const MOTIF={'Niveau de consommation':'Niveau de consommation atypique','Baisse récente de consommation':'Baisse récente de consommation','Second compteur (gaz ou eau)':'Incohérence avec le second compteur','Écart avec les voisins du même quartier':'Très en dessous des voisins','Relevés irréguliers':'Relevés irréguliers','Factures à zéro':'Factures à zéro','Factures très basses':'Factures quasi nulles','Consommation irrégulière':'Consommation irrégulière','Factures juste sous un seuil de tranche':'Juste sous un seuil','Usage des tranches hautes':'Tranches hautes'};
@@ -238,7 +238,7 @@ const V2={auc:.691,aucR:.569,c2010:{p1:.230,auc:.656}};
 let META,CL,FA,N,BYID={};
 const S=Object.assign({equipes:3,parJour:8,jours:21,profil:'chef'},st.get('cdp.reglages.v1',{}));
 let RES=st.get('cdp.resultats.v1',{}),FRES=st.get('cdp.factu.v1',{}),JOURNAL=st.get('cdp.journal.v1',[]);
-const PIL=Object.assign({clients:100000,equipes:3,parEquipe:2000,dh:DH_FRAUDE,encaisse:50,commission:15,mois:3,part:50,actuel:''},st.get('cdp.pilote.v1',{}));
+const PIL=Object.assign({clients:100000,equipes:3,parEquipe:2000,dh:DH_FRAUDE,encaisse:50,commission:15,mois:3,part:50,actuel:''},st.get('cdp.pilote.v2',{}));
 const F={q:'',sec:'',cat:'',motif:'',statut:'',scope:'mois',page:0};
 let cur='tableau',secSel='',facType='',facPage=0,reveal={};
 const saveS=()=>st.set('cdp.reglages.v1',S);
@@ -331,7 +331,7 @@ function renderTableau(){
       <div class="kpi"><div class="num">${nf(B)}</div><div class="l">contrôles prévus</div><div class="s">${S.equipes} équipes × ${S.parJour} par jour × ${S.jours} jours${B<S.equipes*S.parJour*S.jours?' (plafonné à la liste de démo)':''}</div></div>
       <div class="kpi hl"><div class="num">${nf(fm)}</div><div class="l">fraudes attendues</div><div class="s">${pc(fm/B)} des contrôles, mesuré sur le POC</div></div>
       <div class="kpi hl"><div class="num">×${nf(ratio,1)}</div><div class="l">par rapport à la règle actuelle</div><div class="s">règle : les plus gros consommateurs d’abord, ${nf(fr)} fraudes ; hasard : ${nf(fh)}</div></div>
-      <div class="kpi"><div class="num">${mdh(fm*DH_FRAUDE)}</div><div class="l">de préjudice à redresser</div><div class="s">à ${nf(DH_FRAUDE)} DH par fraude (moyenne SRM Rabat-Salé-Kénitra 2026)</div></div>
+      <div class="kpi"><div class="num">${mdh(fm*DH_FRAUDE)}</div><div class="l">de préjudice à redresser (HT)</div><div class="s">à ${nf(DH_FRAUDE)} DH HT par fraude (moyenne SRM Rabat-Salé-Kénitra 2026)</div></div>
     </div>
   </div>
   <div class="tour"><b>Démo en quatre clics :</b><button class="ghost" data-go="controles">1. La liste du mois</button><button class="ghost" data-open="C-D66DD20">2. La fiche d’un fraudeur repéré</button><button class="ghost" id="replay2">3. Rejouer le mois</button><button class="ghost" data-go="pilote">4. Le gain et le pilote</button></div>
@@ -477,7 +477,7 @@ function renderPilote(){
   <p class="lead">Simulateur pour une SRM. Les taux de réussite viennent des courbes du POC, appliqués à la part de clients contrôlés chaque année. Chiffres illustratifs, à recalculer avec les données de la SRM pendant le test gratuit.</p>
   <div class="grid2">
     <div class="card stack-gap">
-      <div class="grid2e">${inp('clients','Clients de la zone',p.clients,'',1000,3000000,1000)}${inp('equipes','Équipes de contrôle',p.equipes,'',1,60,1)}${inp('parEquipe','Contrôles par équipe et par an',p.parEquipe,'environ 8 par jour',200,5000,100)}${inp('dh','Préjudice moyen par fraude',p.dh,'DH, moyenne SRM Rabat-Salé-Kénitra',1000,200000,100)}${inp('encaisse','Part effectivement encaissée',p.encaisse,'%',5,100,5)}${inp('commission','Notre commission sur le gain',p.commission,'%',0,50,1)}</div>
+      <div class="grid2e">${inp('clients','Clients de la zone',p.clients,'',1000,3000000,1000)}${inp('equipes','Équipes de contrôle',p.equipes,'',1,60,1)}${inp('parEquipe','Contrôles par équipe et par an',p.parEquipe,'environ 8 par jour',200,5000,100)}${inp('dh','Préjudice moyen par fraude',p.dh,'DH HT, moyenne SRM Rabat-Salé-Kénitra',1000,200000,100)}${inp('encaisse','Part effectivement encaissée',p.encaisse,'%',5,100,5)}${inp('commission','Notre commission sur le gain',p.commission,'%',0,50,1)}</div>
       <div><h2>Fraudes trouvées par an, pour ${nf(K)} contrôles</h2><div class="rows">
         <div class="row"><span>Chasseur de pertes</span><div class="bar" style="width:${Fm/fmax*100}%"></div><span class="v"><b>${nf(Fm)}</b></span></div>
         <div class="row"><span>Règle actuelle</span><div class="bar b" style="width:${Fr/fmax*100}%"></div><span class="v">${nf(Fr)}</span></div>
@@ -487,13 +487,13 @@ function renderPilote(){
     <div class="card stack-gap">
       <div><span class="big a">+${nf(extra)}</span><p>fraudes de plus par an que la règle actuelle</p></div>
       <div class="rows">
-        <div class="row"><span>Préjudice détecté en plus</span><span></span><span class="v"><b>${mdh(dhx)}</b></span></div>
+        <div class="row"><span>Préjudice détecté en plus (HT)</span><span></span><span class="v"><b>${mdh(dhx)}</b></span></div>
         <div class="row"><span>Encaissé (${p.encaisse} %)</span><span></span><span class="v">${mdh(enc)}</span></div>
         <div class="row"><span>Notre commission (${p.commission} %)</span><span></span><span class="v">${mdh(com,2)}</span></div>
         <div class="row"><span><b>La SRM garde, net</b></span><span></span><span class="v"><b>${mdh(net)}</b></span></div>
       </div>
       <p>Pour trouver autant de fraudes avec la règle actuelle, il faudrait <b>${teams2?nf(teams2,1):'plus de '+nf(.2*p.clients/p.parEquipe,0)} équipes</b> au lieu de ${p.equipes}. Contrôler tous les clients une fois par an en demanderait ${nf(all)}.</p>
-      <p class="note">Hypothèses : taux de fraude du jeu tunisien (${pc(META.taux,1)}), préjudice moyen de 26 MDH pour 1 199 fraudes (SRM Rabat-Salé-Kénitra, janvier à mai 2026).</p>
+      <p class="note">Hypothèses : taux de fraude du jeu tunisien (${pc(META.taux,1)}), préjudice moyen de 18 100 DH HT par fraude, soit 26 MDH TTC pour 1 199 fraudes (SRM Rabat-Salé-Kénitra, janvier à mai 2026).</p>
     </div>
   </div>
   <h2 style="margin-top:28px">Le pilote avec groupe témoin</h2>
@@ -632,7 +632,7 @@ $('#dclose').addEventListener('click',closeDrawer);$('#dbg').addEventListener('c
 let qT=null;
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='f-q'){clearTimeout(qT);qT=setTimeout(()=>{F.q=t.value;F.page=0;renderControles();const i=$('#f-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250);return}
-  if(t.dataset.pil){const v=t.value;if(t.dataset.pil==='actuel'){PIL.actuel=v===''?'':Math.max(0,Math.min(100,+v))}else{if(v===''||isNaN(+v))return;const mn=+t.min,mx=+t.max;PIL[t.dataset.pil]=Math.max(mn,Math.min(mx,+v))}st.set('cdp.pilote.v1',PIL);clearTimeout(qT);qT=setTimeout(()=>{const id=t.id,pos=t.selectionStart;renderPilote();const i=document.getElementById(id);if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},400)}
+  if(t.dataset.pil){const v=t.value;if(t.dataset.pil==='actuel'){PIL.actuel=v===''?'':Math.max(0,Math.min(100,+v))}else{if(v===''||isNaN(+v))return;const mn=+t.min,mx=+t.max;PIL[t.dataset.pil]=Math.max(mn,Math.min(mx,+v))}st.set('cdp.pilote.v2',PIL);clearTimeout(qT);qT=setTimeout(()=>{const id=t.id,pos=t.selectionStart;renderPilote();const i=document.getElementById(id);if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},400)}
 });
 document.addEventListener('change',e=>{const t=e.target;const map={'f-scope':'scope','f-sec':'sec','f-motif':'motif','f-cat':'cat','f-st':'statut'};if(map[t.id]){F[map[t.id]]=t.value;F.page=0;renderControles();document.getElementById(t.id)?.focus();return}
   if(t.id==='profil'){S.profil=t.value;saveS();log('Changement de profil : '+PROFILS[t.value]);F.page=0;render()}});

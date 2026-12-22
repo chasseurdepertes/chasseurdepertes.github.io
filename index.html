@@ -152,7 +152,7 @@
       <div class="stat-stack">
         <div class="rv d1">
           <div class="big-stat num">1 199</div>
-          <p style="font-size:19px;margin-top:14px;max-width:30ch"><b>fraudes trouvées</b> par la SRM Rabat-Salé-Kénitra de janvier à mai 2026, pour plus de 26 MDH de préjudice.</p>
+          <p style="font-size:19px;margin-top:14px;max-width:30ch"><b>fraudes trouvées</b> par la SRM Rabat-Salé-Kénitra de janvier à mai 2026, pour plus de 26 MDH TTC de préjudice estimé.</p>
         </div>
         <div class="card rv d2">
           <p><b>Environ 2 milliards de DH par an.</b> C’est l’ordre de grandeur des pertes non techniques d’électricité au Maroc, soit environ 2 TWh.</p>
@@ -311,9 +311,9 @@
           <p class="hint" id="h-teams">Environ 2 000 contrôles par équipe et par an</p>
         </div>
         <div class="range">
-          <div class="range-top"><label for="s-prej">Préjudice moyen par fraude</label><output id="o-prej" for="s-prej">21 700 DH</output></div>
-          <input type="range" id="s-prej" min="5000" max="50000" step="100" value="21700" aria-describedby="h-prej">
-          <p class="hint" id="h-prej">21 700 DH&nbsp;: moyenne publiée par la SRM Rabat-Salé-Kénitra (26 MDH pour 1 199 fraudes)</p>
+          <div class="range-top"><label for="s-prej">Préjudice moyen par fraude (HT)</label><output id="o-prej" for="s-prej">18 100 DH</output></div>
+          <input type="range" id="s-prej" min="5000" max="50000" step="100" value="18100" aria-describedby="h-prej">
+          <p class="hint" id="h-prej">18 100 DH HT&nbsp;: moyenne tirée des chiffres de la SRM Rabat-Salé-Kénitra (26 MDH TTC pour 1 199 fraudes, soit 21 700 DH TTC, TVA à 20 %)</p>
         </div>
       </div>
       <div class="sim-out" aria-live="polite">
@@ -325,10 +325,10 @@
         </div>
         <div class="plus"><span class="v num" id="v-plus">+420</span><p>fraudes trouvées en plus par an,<br>avec les mêmes équipes</p></div>
         <div class="wf">
-          <div><div class="v num" id="w-det">9,1 MDH</div><div class="k">de préjudice détecté en plus</div></div>
-          <div class="neg"><div class="v num" id="w-half">−4,6</div><div class="k">la moitié, non encaissée</div></div>
-          <div class="neg"><div class="v num" id="w-com">−0,7</div><div class="k">notre commission (15 %)</div></div>
-          <div class="net"><div class="v num" id="w-net">≈ 3,9 MDH</div><div class="k">gardés par la SRM, net</div></div>
+          <div><div class="v num" id="w-det">7,6 MDH</div><div class="k">de préjudice HT détecté en plus</div></div>
+          <div class="neg"><div class="v num" id="w-half">−3,8</div><div class="k">la moitié, non encaissée</div></div>
+          <div class="neg"><div class="v num" id="w-com">−0,57</div><div class="k">notre commission (15 %)</div></div>
+          <div class="net"><div class="v num" id="w-net">≈ 3,2 MDH</div><div class="k">gardés par la SRM, net</div></div>
         </div>
         <p class="sim-note">Calcul sur la courbe complète du POC (données STEG, 6,7 % de fraudeurs). Hypothèses&nbsp;: la moitié du préjudice encaissée, commission de 15 % pendant le pilote. Chiffres illustratifs, recalculés sur vos propres contrôles pendant le test gratuit.</p>
       </div>
@@ -434,7 +434,7 @@
         <div class="step"><b>3</b><span class="dur">Une fois le gain prouvé</span></div>
         <h3>Abonnement</h3>
         <p class="price">5 DH <span style="font-size:18px;letter-spacing:0">par compte suivi et par an</span></p>
-        <p>Environ dix fois moins que ce qu’il rapporte. Des modules en plus&nbsp;: eau, qualité de facturation, application du contrôleur.</p>
+        <p>Environ huit fois moins que ce qu’il fait encaisser, selon le calcul ci-dessus. Des modules en plus&nbsp;: eau, qualité de facturation, application du contrôleur.</p>
       </div>
     </div>
     <div class="norisk rv"><span>Aucun matériel</span><span>Aucun risque pour le distributeur</span><span>Un gain mesuré contre un groupe témoin</span><span>Données hébergées au Maroc</span></div>
@@ -445,7 +445,7 @@
         <p class="tag rv"><span class="w"></span>Pour qui</p>
         <h3 class="rv d1" style="font-size:clamp(28px,3vw,40px);margin-bottom:26px;letter-spacing:-0.03em">Les 12 SRM d’abord, puis au-delà.</h3>
         <ul class="seg-list">
-          <li class="rv"><span class="w">Dès 2027</span><div><h3>Les 12 SRM du Maroc</h3><p>Électricité d’abord, puis eau et qualité de facturation. Environ 11,7 millions d’abonnés à l’électricité. En safran sur la carte&nbsp;: les premières régions approchées.</p></div></li>
+          <li class="rv"><span class="w">Dès 2027</span><div><h3>Les 12 SRM du Maroc</h3><p>Électricité d’abord, puis eau et qualité de facturation. Environ 11,7 millions d’abonnés à l’électricité. En safran sur la carte&nbsp;: les premières régions visées.</p></div></li>
           <li class="rv d1"><span class="w">Dès 2027</span><div><h3>Les fabricants de compteurs</h3><p>Notre moteur en module d’analyse, sous licence, dans leurs offres aux SRM.</p></div></li>
           <li class="rv d2"><span class="w">À tester</span><div><h3>L’État, qui paie les factures de moins de 100 DH</h3><p>Repérer les factures anormalement tassées sous le seuil.</p></div></li>
           <li class="rv d3"><span class="w">Dès 2029</span><div><h3>La STEG et l’Afrique francophone</h3><p>Missions financées par les bailleurs, puis abonnements. Au Sénégal et au Cameroun, la fraude électrique se chiffre en dizaines de milliards de FCFA par an.</p></div></li>
@@ -530,8 +530,8 @@
       </article>
       <article class="card person adv rv d2">
         <div class="badge"><svg aria-hidden="true"><use href="#khatam" fill="#F2A93B"/></svg><b>+</b></div>
-        <div><h3>Un conseiller</h3><p class="role">Expertise terrain</p></div>
-        <p>Ancien cadre de la distribution d’eau et d’électricité.</p>
+        <div><h3>Un conseiller, recherché</h3><p class="role">Expertise terrain</p></div>
+        <p>Nous cherchons un ancien cadre de la distribution d’eau ou d’électricité.</p>
         <p class="in-proj"><b>Dans le projet&nbsp;:</b> accompagnement, expertise métier et connaissance du terrain.</p>
       </article>
     </div>
@@ -541,7 +541,7 @@
     <dl class="facts-co rv">
       <div><dt>Société</dt><dd>SARL en cours de constitution, au Maroc</dd></div>
       <div><dt>Démarrage du projet</dt><dd>15 septembre 2026</dd></div>
-      <div><dt>Stade</dt><dd>Preuve de concept et prototype en ligne</dd></div>
+      <div><dt>Stade</dt><dd>Preuve de concept et MVP en ligne</dd></div>
       <div><dt>Prochaine étape</dt><dd>Un test gratuit avec une première SRM</dd></div>
     </dl>
   </div>

@@ -487,12 +487,12 @@
   (() => {
     const M = window.CDP_MAP; if (!M) return;
     const box = $('#map'), tip = $('#map-tip');
-    const s = svg('svg', { viewBox: `0 0 ${M.W} ${M.H}`, role: 'img', 'aria-label': 'Carte des 12 régions du Maroc, chacune desservie par une SRM. Les premières régions approchées sont en safran.' });
+    const s = svg('svg', { viewBox: `0 0 ${M.W} ${M.H}`, role: 'img', 'aria-label': 'Carte des 12 régions du Maroc, chacune desservie par une SRM. Les premières régions visées sont en safran.' });
     const first = { 'MA-04': 1, 'MA-07': 2, 'MA-09': 3 };
     const second = { 'MA-06': true };
     M.regions.forEach(r => {
       const p = svg('path', { d: r.d, class: first[r.id] ? 't1' : (second[r.id] ? 't2' : '') }, s);
-      const name = r.name + (first[r.id] ? ' · approchée en premier' : second[r.id] ? ' · en parallèle' : '');
+      const name = r.name + (first[r.id] ? ' · visée en premier' : second[r.id] ? ' · en parallèle' : '');
       const show = (e) => {
         const b = box.getBoundingClientRect();
         tip.textContent = name;
