@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnostic local · Chasseur de pertes</title>
+<meta name="description" content="Essayez Chasseur de pertes sur vos propres factures. Un seul fichier, qui marche sans réseau : aucune donnée ne sort de chez vous.">
+<meta name="theme-color" content="#0F1830">
+<link rel="canonical" href="https://chasseurdepertes.github.io/diagnostic/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Essayez Chasseur de pertes sur vos propres factures">
+<meta property="og:description" content="Un seul fichier, qui marche sans réseau : aucune donnée ne sort de chez vous.">
+<meta property="og:image" content="https://chasseurdepertes.github.io/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.dg-top{padding:22px 0;background:var(--nuit)}.dg-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.dg-top a.r{color:var(--brume);font-size:15px}
+.dg-h{padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px)}.dg-h .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.dg-h h1{font-size:clamp(36px,4.5vw,62px);max-width:15ch}.dg-h .lede{margin-top:22px;max-width:44ch}.dg-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.dg-h .small{margin-top:18px}
+.dg-h img{border-radius:14px;border:1px solid var(--line);width:100%;height:auto}
+.dg-s{padding:clamp(56px,7vw,96px) 0}.dg-s h2{font-size:clamp(28px,3.3vw,44px);max-width:24ch}
+.dg-l{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}.dg-l li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px;padding:20px 0;border-bottom:1px solid var(--line)}.dg-l h3{font-size:20px}
+.dg-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px)}.dg-2 h2{font-size:clamp(26px,2.6vw,36px)}.dg-2 ul{margin:22px 0 0;padding-left:20px}.dg-2 li{margin-bottom:12px}.dg-2 li::marker{color:var(--accent)}
+.sha{font:600 14px/1.5 var(--f-mono);word-break:break-all;background:var(--nuit);color:var(--safran);border-radius:10px;padding:14px 16px;margin-top:12px}.dg-2 p{margin-top:18px}
+@media(max-width:900px){.dg-h .wrap,.dg-2{grid-template-columns:minmax(0,1fr)}.dg-l li{grid-template-columns:minmax(0,1fr)}.dg-b .btn{white-space:normal}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mark" viewBox="0 0 100 100"><path d="M96 50L82.5 36.5L82.5 17.5L63.5 17.5L50 4L36.5 17.5L17.5 17.5L17.5 36.5L4 50L17.5 63.5L17.5 82.5L36.5 82.5L50 96L63.5 82.5L82.5 82.5L82.5 63.5Z" fill="none" stroke="#F2A93B" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="19" fill="none" stroke="#F2A93B" stroke-width="4" opacity=".7"/><circle cx="50" cy="50" r="8.5" fill="#F2A93B"/></symbol></defs></svg>
+<header class="dg-top"><div class="wrap"><a class="brand" href="../"><svg aria-hidden="true"><use href="#mark"/></svg>Chasseur de pertes</a><a class="r" href="../">Retour au site</a></div></header>
+<main id="main">
+<section class="dg-h t-nuit"><div class="wrap">
+  <div>
+    <h1>Essayez l’outil sur vos propres factures</h1>
+    <p class="lede">Un seul fichier, à ouvrir dans Chrome ou Edge. Il marche sans réseau&nbsp;: aucune donnée ne sort de chez vous.</p>
+    <div class="dg-b"><a class="btn btn-safran" href="chasseur-de-pertes-diagnostic.html" download>Télécharger l’outil</a><a class="btn btn-ghost" href="Mode_d_emploi.pdf">Mode d’emploi (PDF, 2 pages)</a></div>
+    <p class="small muted">270 Ko, version 1.0 du 22 décembre 2026. <a href="chasseur-de-pertes-diagnostic.html">L’ouvrir ici</a> pour l’essayer avec des clients inventés.</p>
+  </div>
+  <img src="apercu.webp" width="1280" height="800" alt="L’écran des compteurs à contrôler, avec la raison de chaque client. Données d’exemple inventées.">
+</div></section>
+<section class="dg-s t-chaux"><div class="wrap">
+  <h2>Ce que vous obtenez dépend de ce que vous chargez</h2>
+  <ul class="dg-l">
+    <li><h3>Vos factures</h3><p>Les factures à corriger au bureau&nbsp;: trous d’index, doublons, erreurs de saisie, rattrapages dans une tranche trop chère. Puis les compteurs à contrôler, avec la raison de chacun et une fiche Excel pour l’équipe ou le prestataire.</p></li>
+    <li><h3>Vos factures et vos contrôles passés</h3><p>En plus, un test à l’aveugle. L’outil apprend sur vos contrôles anciens et classe les récents sans voir leurs résultats. Vous comparez ensuite avec une règle simple et avec le hasard.</p></li>
+    <li><h3>Les fiches remplies après la tournée</h3><p>Un classement qui apprend de chaque visite, y compris de celles qui n’ont rien donné.</p></li>
+  </ul>
+</div></section>
+<section class="dg-s t-sable"><div class="wrap dg-2">
+  <div><h2>Vérifiez que rien ne sort</h2>
+    <ul><li>Coupez le réseau&nbsp;: tout marche de la même façon.</li><li>Le code est lisible, et une règle de sécurité placée en tête interdit au navigateur toute connexion.</li><li>Rien n’est enregistré. Fermer l’onglet efface les données.</li></ul>
+    <p>Empreinte SHA-256 du fichier&nbsp;:</p><div class="sha">797c6164341bfbcf88169706eaad0155c64f291ae3344b35967cbda59348d7c2</div></div>
+  <div><h2>Ce que l’outil ne prouve pas</h2>
+    <ul><li>Sans contrôles passés, il trouve des erreurs de facture et des compteurs arrêtés. Pour la fraude, ces règles seules font à peine mieux que le hasard.</li><li>Il ne contient aucun modèle appris ailleurs. Avec moins de 100 fraudes dans la période récente, il dit lui-même que le résultat est trop incertain.</li><li>Il propose, un humain décide. Aucune sanction ne peut reposer sur ce seul classement.</li></ul></div>
+</div></section>
+<section class="dg-s t-safran"><div class="wrap"><h2>Une question sur votre export&nbsp;?</h2><p class="lede" style="margin:16px 0 26px">Décrivez-nous vos colonnes, sans envoyer de données. Nous vous disons comment les préparer.</p><a class="btn btn-encre" href="../#contact">Nous écrire</a></div></section>
+</main>
+</body>
+</html>
