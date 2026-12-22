@@ -477,7 +477,7 @@ function renderPilote(){
   <p class="lead">Simulateur pour une SRM. Les taux de réussite viennent des courbes du POC, appliqués à la part de clients contrôlés chaque année. Chiffres illustratifs, à recalculer avec les données de la SRM pendant le test gratuit.</p>
   <div class="grid2">
     <div class="card stack-gap">
-      <div class="grid2e">${inp('clients','Clients de la zone',p.clients,'',1000,3000000,1000)}${inp('equipes','Équipes de contrôle',p.equipes,'',1,60,1)}${inp('parEquipe','Contrôles par équipe et par an',p.parEquipe,'environ 8 par jour',200,5000,100)}${inp('dh','Préjudice moyen par fraude',p.dh,'DH HT, moyenne SRM Rabat-Salé-Kénitra',1000,200000,100)}${inp('encaisse','Part effectivement encaissée',p.encaisse,'%',5,100,5)}${inp('commission','Notre commission sur le gain',p.commission,'%',0,50,1)}</div>
+      <div class="grid2e">${inp('clients','Clients de la zone',p.clients,'',1000,3000000,1000)}${inp('equipes','Équipes de contrôle',p.equipes,'',1,60,1)}${inp('parEquipe','Contrôles par équipe et par an',p.parEquipe,'environ 8 par jour',200,5000,100)}${inp('dh','Préjudice moyen par fraude',p.dh,'DH HT, moyenne SRM Rabat-Salé-Kénitra',1000,200000,100)}${inp('encaisse','Part effectivement encaissée',p.encaisse,'%',5,100,5)}${inp('commission','Notre rémunération sur le gain (hypothèse, à fixer ensemble)',p.commission,'%',0,50,1)}</div>
       <div><h2>Fraudes trouvées par an, pour ${nf(K)} contrôles</h2><div class="rows">
         <div class="row"><span>Chasseur de pertes</span><div class="bar" style="width:${Fm/fmax*100}%"></div><span class="v"><b>${nf(Fm)}</b></span></div>
         <div class="row"><span>Règle actuelle</span><div class="bar b" style="width:${Fr/fmax*100}%"></div><span class="v">${nf(Fr)}</span></div>
@@ -489,7 +489,7 @@ function renderPilote(){
       <div class="rows">
         <div class="row"><span>Préjudice détecté en plus (HT)</span><span></span><span class="v"><b>${mdh(dhx)}</b></span></div>
         <div class="row"><span>Encaissé (${p.encaisse} %)</span><span></span><span class="v">${mdh(enc)}</span></div>
-        <div class="row"><span>Notre commission (${p.commission} %)</span><span></span><span class="v">${mdh(com,2)}</span></div>
+        <div class="row"><span>Notre rémunération, hypothèse à ${p.commission} %</span><span></span><span class="v">${mdh(com,2)}</span></div>
         <div class="row"><span><b>La SRM garde, net</b></span><span></span><span class="v"><b>${mdh(net)}</b></span></div>
       </div>
       <p>Pour trouver autant de fraudes avec la règle actuelle, il faudrait <b>${teams2?nf(teams2,1):'plus de '+nf(.2*p.clients/p.parEquipe,0)} équipes</b> au lieu de ${p.equipes}. Contrôler tous les clients une fois par an en demanderait ${nf(all)}.</p>
@@ -508,7 +508,7 @@ function renderPilote(){
     </div>
     <div class="card stack-gap">
       <div><span class="big">${isFinite(sem)?sem+' semaines':'–'}</span><p>${isFinite(sem)?`suffisent pour que la différence soit statistiquement nette (${nf(nreq)} contrôles par groupe, risque d’erreur de 5 %, puissance de 80 %). Un pilote de ${p.mois} mois la mesure ${sem<=p.mois*4.33?'largement':'à peine : allongez-le'}.`:'Le groupe outil ne fait pas mieux que le groupe témoin avec ces hypothèses.'}</p></div>
-      <p>Pendant le pilote, la SRM ne paie que sur le gain mesuré : ${nf(extraPil)} fraudes de plus que le groupe témoin, soit une commission d’environ <b>${nf(comPil/1000)} kDH</b>. Si l’outil ne fait pas mieux, elle ne paie rien.</p>
+      <p>Pendant le pilote, la SRM ne paie que sur le gain mesuré : ${nf(extraPil)} fraudes de plus que le groupe témoin, soit, avec cette hypothèse, une rémunération d’environ <b>${nf(comPil/1000)} kDH</b>. Si l’outil ne fait pas mieux, elle ne paie rien.</p>
     </div>
   </div>
   <h2 style="margin-top:28px">L’offre</h2>
