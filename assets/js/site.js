@@ -400,7 +400,7 @@
       const fm = rond(F * pm), fr = rond(F * pr), fh = rond(F * q);
       const plus = Math.max(0, fm - fr);
       const evR = 1 - lire(cm, R.q, pr) / q, evH = 1 - lire(cm, R.q, q) / q;
-      const det = plus * prej, half = det / 2, com = half * 0.15, net = half - com;
+      const det = plus * prej, half = det / 2, abo = clients * 5, net = half - abo;   // 5 DH par compte suivi et par an
       $('#o-clients').textContent = f0.format(clients);
       $('#o-ctrl').textContent = f0.format(ctrl);
       $('#o-conn').textContent = f0.format(conn);
@@ -418,8 +418,9 @@
       $('#v-evite').innerHTML = q > 0.95 ? '' : evR > 0.03 ? `Ou autant de fraudes que cette règle avec <b>${pct(evR)} de visites en moins</b>. Face au hasard\u00a0: ${pct(evH)} de visites en moins.` : `Avec si peu de fraudes connues, une règle simple fait aussi bien. Face au hasard\u00a0: ${pct(evH)} de visites en moins.`;
       $('#w-det').textContent = mdh(det) + NB + 'MDH';
       $('#w-half').textContent = '−' + mdh(half);
-      $('#w-com').textContent = '−' + mdh(com);
-      $('#w-net').textContent = mdh(net) + NB + 'MDH';
+      $('#w-com').textContent = '−' + mdh(abo);
+      $('#w-net').textContent = (net < 0 ? '−' : '') + mdh(Math.abs(net)) + NB + 'MDH';
+      $('#w-net-k').textContent = net < 0 ? 'abonnement pas remboursé à ce niveau' : 'gardés par la SRM, environ';
       [sc, sk, sf, st, sp].forEach(setFill);
     };
     [sc, sk, sf, st, sp].forEach(i => i.addEventListener('input', run));
