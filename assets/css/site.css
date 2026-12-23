@@ -594,3 +594,4 @@ details.sources summary span { font-weight: 400; color: var(--brume); font-size:
   details.sources summary span { flex-basis: 100%; padding-left: 38px; }
   .hero-foot { padding-bottom: 22px; }
 }
+.evite { margin: 14px 0 0; font-size: 16px; max-width: 46ch; }

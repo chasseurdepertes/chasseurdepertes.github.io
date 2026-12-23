@@ -232,15 +232,15 @@
   let shown = 0;
   const drawTeams = () => {
     const t = +teams.value;
-    const n = Math.min(1000, t * 20);
+    const an = t * 8400, n = Math.min(1000, Math.round(an / 1000));   // 700 contrôles par équipe et par mois
     dots.forEach((d, i) => d.classList.toggle('on', rank[i] < n));
     const tl = t + ' équipe' + (t > 1 ? 's' : '');
     $('#teams-out').textContent = tl;
     $('#cov-t').textContent = tl;
-    $('#cov').textContent = pct(Math.min(1, t * 2000 / 100000));
-    $('#cov-c').textContent = f0.format(t * 2000) + ' contrôles';
+    $('#cov').textContent = f1.format(an / 10000) + NB + '%';
+    $('#cov-c').textContent = f0.format(an) + ' contrôles';
     $('#dots-n').textContent = f0.format(n) + ' points contrôlés';
-    dotsEl.setAttribute('aria-label', `1 000 points représentent 100 000 clients. Avec ${tl}, ${n} points sont contrôlés dans l’année.`);
+    dotsEl.setAttribute('aria-label', `1 000 points représentent 1 million de clients. Avec ${tl}, ${n} points sont contrôlés dans l’année.`);
     setFill(teams);
     shown = n;
   };
@@ -285,20 +285,6 @@
 
   /* ------------------------------------------------ courbe du POC */
   const D = window.CDP_DATA;
-  const cumAt = (which, kk) => {
-    if (which === 'h') return kk * D.taux;
-    const K = D.k, a = D[which], last = K.length - 1;
-    if (kk <= 0) return 0;
-    if (kk >= K[last]) {
-      // au-delà de la courbe mesurée : droite prudente jusqu'à « tous les clients contrôlés »
-      const t = Math.min(1, (kk - K[last]) / (D.N - K[last]));
-      return a[last] + (D.fraudes - a[last]) * t;
-    }
-    let i = 1;
-    while (K[i] < kk) i++;
-    return a[i - 1] + (a[i] - a[i - 1]) * (kk - K[i - 1]) / (K[i] - K[i - 1]);
-  };
-
   const DM = D.demo;
   const cumDemo = (which, kk) => {
     if (which === 'h') return kk * D.taux;
@@ -392,7 +378,7 @@
 
   /* ------------------------------------------------ 5. calcul pour un réseau */
   (() => {
-    const sc = $('#s-clients'), st = $('#s-teams'), sp = $('#s-prej');
+    const sc = $('#s-clients'), sk = $('#s-ctrl'), sf = $('#s-conn'), st = $('#s-taux'), sp = $('#s-prej'), R = window.CDP_MAROC;
     const clientsOf = (v) => Math.round((100000 * Math.pow(15, v / 100)) / 10000) * 10000;
     const mdh = (x) => {
       const v = x / 1e6;
@@ -400,33 +386,43 @@
       if (Math.abs(v) >= 1) return f1.format(v);
       return f2.format(v);
     };
+    const ctrlOf = (v) => { const x = 2000 * Math.pow(200, v / 100), p = x < 10000 ? 100 : x < 100000 ? 1000 : 10000; return Math.round(x / p) * p; };
+    const connOf = (v) => Math.round(60 * Math.pow(560 / 60, v / 100) / 10) * 10;
+    const lire = (xs, ys, x) => { let i = 1; while (i < xs.length - 1 && xs[i] < x) i++; return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); };
+    // courbe pour un nombre de fraudes connues situé entre deux niveaux mesurés
+    const courbe = (w, f) => { const N = R.niveaux; let i = 1; while (i < N.length - 1 && N[i].f < f) i++; const a = N[i - 1], b = N[i], t = Math.log(f / a.f) / Math.log(b.f / a.f); return a[w].map((v, j) => v + (b[w][j] - v) * t); };
+    // les moyennes n'ont pas une précision au client près : arrondi à deux chiffres significatifs
+    const rond = (x) => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, x))) - 1)); return Math.round(x / p) * p; };
     const run = () => {
-      const clients = clientsOf(+sc.value), t = +st.value, prej = +sp.value;
-      const ctrl = Math.min(clients, t * 2000);
-      const q = ctrl / clients, kk = q * D.N;
-      const fm = Math.round(ctrl * cumAt('m', kk) / kk);
-      const fr = Math.round(ctrl * cumAt('r', kk) / kk);
-      const fh = Math.round(ctrl * D.taux);
-      const plus = fm - fr;
+      const clients = clientsOf(+sc.value), conn = connOf(+sf.value), taux = +st.value / 100, prej = +sp.value;
+      const ctrl = Math.min(clients, ctrlOf(+sk.value)), q = ctrl / clients, F = clients * taux;
+      const cm = courbe('m', conn), cr = courbe('r', conn), pm = lire(R.q, cm, q), pr = lire(R.q, cr, q);
+      const fm = rond(F * pm), fr = rond(F * pr), fh = rond(F * q);
+      const plus = Math.max(0, fm - fr);
+      const evR = 1 - lire(cm, R.q, pr) / q, evH = 1 - lire(cm, R.q, q) / q;
       const det = plus * prej, half = det / 2, com = half * 0.15, net = half - com;
       $('#o-clients').textContent = f0.format(clients);
-      $('#o-teams').textContent = t;
+      $('#o-ctrl').textContent = f0.format(ctrl);
+      $('#o-conn').textContent = f0.format(conn);
+      $('#o-taux').textContent = f1.format(taux * 100) + NB + '%';
       $('#o-prej').textContent = f0.format(prej) + NB + 'DH';
-      $('#sim-cov').innerHTML = `<b>${f0.format(ctrl)} contrôles par an</b>, soit ${pct(q)} des clients` + (q > 0.2 ? ' <span style="opacity:.8">(au-delà de 20 %, estimation prudente)</span>' : '');
+      $('#sim-cov').innerHTML = `<b>${f0.format(ctrl)} contrôles par an</b>, soit ${pct(q)} des clients`;
       $('#v-m').textContent = f0.format(fm);
       $('#v-r').textContent = f0.format(fr);
       $('#v-h').textContent = f0.format(fh);
       $('#b-m').style.width = '100%';
       $('#b-r').style.width = (fr / fm * 100) + '%';
       $('#b-h').style.width = (fh / fm * 100) + '%';
-      $('#v-plus').textContent = '+' + f0.format(plus);
+      $('#v-plus').textContent = plus ? '+' + f0.format(plus) : '≈ 0';
+      $('#v-plush').textContent = '+' + f0.format(Math.max(0, fm - fh));
+      $('#v-evite').innerHTML = q > 0.95 ? '' : evR > 0.03 ? `Ou autant de fraudes que cette règle avec <b>${pct(evR)} de visites en moins</b>. Face au hasard\u00a0: ${pct(evH)} de visites en moins.` : `Avec si peu de fraudes connues, une règle simple fait aussi bien. Face au hasard\u00a0: ${pct(evH)} de visites en moins.`;
       $('#w-det').textContent = mdh(det) + NB + 'MDH';
       $('#w-half').textContent = '−' + mdh(half);
       $('#w-com').textContent = '−' + mdh(com);
-      $('#w-net').textContent = '≈ ' + mdh(net) + NB + 'MDH';
-      [sc, st, sp].forEach(setFill);
+      $('#w-net').textContent = mdh(net) + NB + 'MDH';
+      [sc, sk, sf, st, sp].forEach(setFill);
     };
-    [sc, st, sp].forEach(i => i.addEventListener('input', run));
+    [sc, sk, sf, st, sp].forEach(i => i.addEventListener('input', run));
     run();
   })();
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chasseur de pertes · Retrouver l’énergie et l’eau qui ne sont jamais facturées</title>
-<meta name="description" content="Chasseur de pertes aide les distributeurs d’eau et d’électricité du Maroc à choisir quels clients contrôler en premier, à partir des factures qu’ils ont déjà, sans compteur intelligent. Deux fois plus de fraudes trouvées avec les mêmes équipes.">
+<meta name="description" content="Chasseur de pertes aide les distributeurs d’eau et d’électricité du Maroc à choisir quels clients contrôler en premier, à partir des factures qu’ils ont déjà, sans compteur intelligent. Testé sur les factures réelles de 93 411 clients.">
 <meta name="theme-color" content="#0F1830">
 <link rel="canonical" href="https://chasseurdepertes.github.io/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Chasseur de pertes">
 <meta property="og:title" content="Chasseur de pertes · Retrouver l’énergie qui n’arrive jamais sur une facture">
-<meta property="og:description" content="Pour les distributeurs d’eau et d’électricité sans compteurs intelligents : une liste de contrôles classée chaque mois, avec ses raisons en clair. Deux fois plus de fraudes trouvées, avec les mêmes équipes.">
+<meta property="og:description" content="Pour les distributeurs d’eau et d’électricité sans compteurs intelligents : une liste de contrôles classée chaque mois, avec ses raisons en clair. Testé sur les factures réelles de 93 411 clients.">
 <meta property="og:url" content="https://chasseurdepertes.github.io/">
 <meta property="og:image" content="https://chasseurdepertes.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -169,24 +169,24 @@
   <div class="wrap">
     <div class="head">
       <p class="tag rv"><span class="w"></span>Le goulot</p>
-      <h2 class="wide rv d1">Une équipe contrôle 8 clients par jour. Il faut choisir lesquels.</h2>
+      <h2 class="wide rv d1">On ne peut pas contrôler tout le monde. Il faut choisir qui.</h2>
     </div>
     <div class="goulot">
       <div class="rv">
-        <div class="dots" id="dots" role="img" aria-label="1 000 points représentent 100 000 clients. Avec 3 équipes, 60 points sont contrôlés dans l’année, soit 6 %."></div>
-        <div class="dots-cap"><span class="mono">100 000 clients · 1 point = 100 clients</span><span class="mono" style="color:var(--safran)" id="dots-n">60 points contrôlés</span></div>
+        <div class="dots" id="dots" role="img" aria-label="1 000 points représentent 1 million de clients. Avec 5 équipes, 42 points sont contrôlés dans l’année, soit 4,2 %."></div>
+        <div class="dots-cap"><span class="mono">1 million de clients · 1 point = 1 000 clients</span><span class="mono" style="color:var(--safran)" id="dots-n">42 points contrôlés</span></div>
         <div class="goulot-ctl range">
-          <div class="range-top"><label for="teams">Équipes de contrôle</label><output id="teams-out" for="teams">3 équipes</output></div>
-          <input type="range" id="teams" min="1" max="50" step="1" value="3">
+          <div class="range-top"><label for="teams">Équipes de contrôle</label><output id="teams-out" for="teams">5 équipes</output></div>
+          <input type="range" id="teams" min="1" max="60" step="1" value="5">
         </div>
       </div>
       <div class="facts">
-        <div class="fact rv d1"><div class="v num" id="cov">6 %</div><p>des clients contrôlés dans l’année, avec <span id="cov-t">3 équipes</span>, soit <span id="cov-c">6 000 contrôles</span>.</p></div>
-        <div class="fact rv d2"><div class="v num">50</div><p>équipes seraient nécessaires pour voir chaque client une fois par an.</p></div>
+        <div class="fact rv d1"><div class="v num" id="cov">4,2 %</div><p>des clients contrôlés dans l’année, avec <span id="cov-t">5 équipes</span>, soit <span id="cov-c">42 000 contrôles</span>.</p></div>
+        <div class="fact rv d2"><div class="v num">120</div><p>équipes seraient nécessaires pour voir chaque client une fois par an.</p></div>
         <div class="rv d3"><p style="color:var(--brume)">Aujourd’hui, le ciblage se fait à l’expérience, ou avec des règles simples&nbsp;: les plus gros consommateurs, les plus fortes baisses.</p><p class="question">Toute la question est&nbsp;: lesquels&nbsp;?</p></div>
       </div>
     </div>
-    <p class="src">Hypothèse&nbsp;: environ 2 000 contrôles par équipe et par an, soit 8 par jour ouvré.</p>
+    <p class="src">Rythme&nbsp;: 700 contrôles par équipe et par mois, soit 8 400 par an. C’est celui que demande un appel d’offres public marocain de 2026 (5 équipes, 3 500 contrôles par mois).</p>
   </div>
 </section>
 
@@ -248,7 +248,7 @@
   <div class="wrap">
     <div class="head">
       <p class="tag rv"><span class="w"></span>La preuve · 93 411 clients réels</p>
-      <h2 class="wide rv d1">Deux fois plus de fraudes trouvées, avec les mêmes équipes.</h2>
+      <h2 class="wide rv d1">Pour 1 000 visites, deux fois plus de fraudes trouvées.</h2>
       <p class="lede rv d2">Nous avons testé le modèle sur les factures réelles de 93 411 clients d’un distributeur public, au format proche de celui d’une SRM&nbsp;: relevés manuels, tranches, second compteur. Déplacez le curseur sur la courbe.</p>
     </div>
     <div class="proof">
@@ -282,7 +282,7 @@
         <h3>Ce que nous disons honnêtement</h3>
         <ul>
           <li><b>Ce sont des données tunisiennes</b> (STEG, publiques). Seul un test sur les données d’une SRM donnera le vrai chiffre marocain.</li>
-          <li><b>C’est probablement un plancher.</b> Une partie des «&nbsp;faux positifs&nbsp;» sont des fraudes jamais contrôlées, et le POC n’utilise ni les postes de quartier ni les seuils marocains.</li>
+          <li><b>C’est le haut de la fourchette.</b> Ici, le modèle a appris sur environ 5 000 fraudes connues. Avec moins d’exemples, ou plus de visites, l’avance se réduit&nbsp;: le calcul ci-dessous en tient compte.</li>
           <li><b>Ailleurs</b>, Endesa trouve une fraude par inspection sur deux, et Enel a augmenté de 70 % l’énergie récupérée par inspection, surtout avec des compteurs intelligents.</li>
         </ul>
       </div>
@@ -295,8 +295,8 @@
   <div class="wrap">
     <div class="head">
       <p class="tag rv"><span class="w"></span>Le calcul · votre réseau</p>
-      <h2 class="wide rv d1">Combien de fraudes en plus, avec vos équipes actuelles&nbsp;?</h2>
-      <p class="lede rv d2">Réglez la taille du réseau et le nombre d’équipes. Le calcul applique la courbe du POC à la part de clients que vous pouvez contrôler dans l’année.</p>
+      <h2 class="wide rv d1">Combien de fraudes en plus, avec autant de contrôles&nbsp;?</h2>
+      <p class="lede rv d2">Réglez votre réseau, vos contrôles et vos fraudes déjà constatées. Plus le modèle a d’exemples de fraudes, plus son avance est nette.</p>
     </div>
     <div class="sim rv">
       <div class="sim-in">
@@ -306,9 +306,19 @@
           <p class="hint" id="h-clients">De 100 000 (un pilote) à 1,5 million (une grande SRM)</p>
         </div>
         <div class="range">
-          <div class="range-top"><label for="s-teams">Équipes de contrôle</label><output id="o-teams" for="s-teams">3</output></div>
-          <input type="range" id="s-teams" min="1" max="40" step="1" value="3" aria-describedby="h-teams">
-          <p class="hint" id="h-teams">Environ 2 000 contrôles par équipe et par an</p>
+          <div class="range-top"><label for="s-ctrl">Contrôles par an</label><output id="o-ctrl" for="s-ctrl">25 000</output></div>
+          <input type="range" id="s-ctrl" min="0" max="100" step="1" value="48" aria-describedby="h-ctrl">
+          <p class="hint" id="h-ctrl">Une équipe en fait environ 8 400 par an</p>
+        </div>
+        <div class="range">
+          <div class="range-top"><label for="s-conn">Fraudes déjà constatées</label><output id="o-conn" for="s-conn">170</output></div>
+          <input type="range" id="s-conn" min="0" max="100" step="1" value="47" aria-describedby="h-conn">
+          <p class="hint" id="h-conn">Celles que vos contrôles passés ont trouvées, avec leur date</p>
+        </div>
+        <div class="range">
+          <div class="range-top"><label for="s-taux">Fraudeurs parmi les clients</label><output id="o-taux" for="s-taux">2,4 %</output></div>
+          <input type="range" id="s-taux" min="1" max="8" step="0.1" value="2.4" aria-describedby="h-taux">
+          <p class="hint" id="h-taux">2,4 %&nbsp;: part prévue au budget d’un appel d’offres marocain de 2026. Ce n’est pas un taux mesuré.</p>
         </div>
         <div class="range">
           <div class="range-top"><label for="s-prej">Préjudice moyen par fraude (HT)</label><output id="o-prej" for="s-prej">18 100 DH</output></div>
@@ -317,20 +327,21 @@
         </div>
       </div>
       <div class="sim-out" aria-live="polite">
-        <p class="cov" id="sim-cov"><b>6 000 contrôles par an</b>, soit 6 % des clients</p>
+        <p class="cov" id="sim-cov"><b>25 000 contrôles par an</b>, soit 25 % des clients</p>
         <div class="bars">
-          <div class="bar-row m"><span class="t">Chasseur de pertes</span><span class="b"><i id="b-m"></i></span><span class="v num" id="v-m">1 061</span></div>
-          <div class="bar-row r"><span class="t">Meilleure règle simple</span><span class="b"><i id="b-r"></i></span><span class="v num" id="v-r">641</span></div>
-          <div class="bar-row h"><span class="t">Hasard</span><span class="b"><i id="b-h"></i></span><span class="v num" id="v-h">404</span></div>
+          <div class="bar-row m"><span class="t">Chasseur de pertes</span><span class="b"><i id="b-m"></i></span><span class="v num" id="v-m">880</span></div>
+          <div class="bar-row r"><span class="t">Meilleure règle simple</span><span class="b"><i id="b-r"></i></span><span class="v num" id="v-r">780</span></div>
+          <div class="bar-row h"><span class="t">Hasard</span><span class="b"><i id="b-h"></i></span><span class="v num" id="v-h">600</span></div>
         </div>
-        <div class="plus"><span class="v num" id="v-plus">+420</span><p>fraudes trouvées en plus par an,<br>avec les mêmes équipes</p></div>
+        <div class="plus"><span class="v num" id="v-plus">+100</span><p>fraudes de plus par an que la meilleure règle simple, et <b id="v-plush">+280</b> face au hasard</p></div>
+        <p class="evite" id="v-evite"></p>
         <div class="wf">
-          <div><div class="v num" id="w-det">7,6 MDH</div><div class="k">de préjudice HT détecté en plus</div></div>
-          <div class="neg"><div class="v num" id="w-half">−3,8</div><div class="k">la moitié, non encaissée</div></div>
-          <div class="neg"><div class="v num" id="w-com">−0,57</div><div class="k">notre rémunération (hypothèse)</div></div>
-          <div class="net"><div class="v num" id="w-net">≈ 3,2 MDH</div><div class="k">gardés par la SRM, net</div></div>
+          <div><div class="v num" id="w-det">1,8 MDH</div><div class="k">de préjudice HT détecté en plus de la meilleure règle</div></div>
+          <div class="neg"><div class="v num" id="w-half">−0,91</div><div class="k">la moitié, non encaissée</div></div>
+          <div class="neg"><div class="v num" id="w-com">−0,14</div><div class="k">notre rémunération (hypothèse)</div></div>
+          <div class="net"><div class="v num" id="w-net">0,77 MDH</div><div class="k">gardés par la SRM, environ</div></div>
         </div>
-        <p class="sim-note">Calcul sur la courbe complète du POC (données STEG, 6,7 % de fraudeurs). Hypothèses&nbsp;: la moitié du préjudice encaissée&nbsp;; notre rémunération pendant le pilote reste à fixer ensemble. Chiffres illustratifs, recalculés sur vos propres contrôles pendant le test gratuit.</p>
+        <p class="sim-note">Mesuré sur 72 402 clients tunisiens réels (STEG), en ramenant la part de fraudeurs à 2,4 %. Ce sont des moyennes&nbsp;: avec les réglages de départ, l’avance sur la meilleure règle va de 20 à 200 fraudes dans 9 essais sur 10. Hypothèses&nbsp;: la moitié du préjudice encaissée&nbsp;; notre rémunération pendant le pilote reste à fixer ensemble. Chiffres illustratifs, recalculés sur vos propres contrôles pendant le test gratuit.</p>
       </div>
     </div>
   </div>
