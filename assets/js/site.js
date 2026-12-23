@@ -391,8 +391,8 @@
     const lire = (xs, ys, x) => { let i = 1; while (i < xs.length - 1 && xs[i] < x) i++; return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); };
     // courbe pour un nombre de fraudes connues situé entre deux niveaux mesurés
     const courbe = (w, f) => { const N = R.niveaux; let i = 1; while (i < N.length - 1 && N[i].f < f) i++; const a = N[i - 1], b = N[i], t = Math.log(f / a.f) / Math.log(b.f / a.f); return a[w].map((v, j) => v + (b[w][j] - v) * t); };
-    // les moyennes n'ont pas une précision au client près : arrondi à deux chiffres significatifs
-    const rond = (x) => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, x))) - 1)); return Math.round(x / p) * p; };
+    // les moyennes n'ont pas une précision au client près : arrondi à la dizaine, ou à la centaine pour les grands nombres
+    const rond = (x) => { const p = x < 100 ? 1 : x < 10000 ? 10 : 100; return Math.round(x / p) * p; };
     const run = () => {
       const clients = clientsOf(+sc.value), conn = connOf(+sf.value), taux = +st.value / 100, prej = +sp.value;
       const ctrl = Math.min(clients, ctrlOf(+sk.value)), q = ctrl / clients, F = clients * taux;
