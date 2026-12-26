@@ -286,7 +286,7 @@
         <p class="small" style="color:var(--brume)">De 2022 à 2024, les releveurs ont signalé 225 compteurs fraudés, bloqués, cassés ou qui tournent à l’envers. Part retrouvée d’avance dans les 10 % de contrats classés en tête&nbsp;:</p>
         <div class="mini">
           <div class="m"><span>Chasseur de pertes</span><b class="num">25 %</b><i style="--w:100%"></i></div>
-          <div class="r"><span>Plus fortes baisses</span><b class="num">20 %</b><i style="--w:79%"></i></div>
+          <div class="r"><span>Meilleure règle simple</span><b class="num">21 %</b><i style="--w:84%"></i></div>
           <div class="h"><span>Hasard</span><b class="num">10 %</b><i style="--w:39.5%"></i></div>
         </div>
       </div>
@@ -302,7 +302,7 @@
         <h3>Ce que nous disons honnêtement</h3>
         <ul>
           <li><b>Ces factures ne disent pas qui fraude.</b> Aucun résultat d’inspection n’y figure. Les fraudes du graphique sont simulées, et une vraie fraude peut être plus discrète.</li>
-          <li><b>Sur les vrais signalements, l’avance est plus modeste&nbsp;:</b> 25 % contre 20 %, et rien de démontré quand on ne visite que 5 % des clients.</li>
+          <li><b>Sur les vrais signalements, l’avance est plus modeste&nbsp;:</b> 25 % contre 21 %. L’outil est devant chaque règle simple, mais 225 cas ne suffisent pas à le prouver face à la meilleure.</li>
           <li><b>Seul un pilote donnera votre chiffre.</b> Ces données sont publiques. Aucun distributeur n’est encore client.</li>
         </ul>
       </div>
@@ -332,9 +332,9 @@
           <p class="hint" id="h-ctrl">Une équipe en fait environ 8 400 par an</p>
         </div>
         <div class="range">
-          <div class="range-top"><label for="s-conf">Part de l’avance confirmée sur le terrain</label><output id="o-conf" for="s-conf">25 %</output></div>
-          <input type="range" id="s-conf" min="0" max="100" step="5" value="25" aria-describedby="h-conf">
-          <p class="hint" id="h-conf">25 %&nbsp;: ce que donnent les 225 vrais signalements de M’diq, quand on visite 10 % des clients</p>
+          <div class="range-top"><label for="s-conf">Part de l’avance confirmée sur le terrain</label><output id="o-conf" for="s-conf">18 %</output></div>
+          <input type="range" id="s-conf" min="0" max="100" step="1" value="18" aria-describedby="h-conf">
+          <p class="hint" id="h-conf">18 %, soit environ un cinquième&nbsp;: ce que donnent les 225 vrais signalements de M’diq, quand on visite 10 % des clients</p>
         </div>
         <div class="range">
           <div class="range-top"><label for="s-taux">Fraudeurs parmi les clients</label><output id="o-taux" for="s-taux">2,4 %</output></div>
@@ -357,13 +357,13 @@
             <div class="bar-row h"><span class="t">Hasard</span><span class="b"><i id="b-h"></i></span><span class="v num" id="v-h">240</span></div>
           </div>
         </div>
-        <div class="plus"><span class="v num" id="v-plus">+130</span><p>fraudes de plus par an que la meilleure règle simple, si <b id="v-part">25 %</b> de l’avance simulée se confirme</p></div>
+        <div class="plus"><span class="v num" id="v-plus">+95</span><p>fraudes de plus par an que la meilleure règle simple, si <b id="v-part">18 %</b> de l’avance simulée se confirme</p></div>
         <p class="evite" id="v-evite"></p>
         <div class="wf">
-          <div><div class="v num" id="w-det">2,4 MDH</div><div class="k">de préjudice HT détecté en plus</div></div>
-          <div class="neg"><div class="v num" id="w-half">−1,2</div><div class="k">la moitié, non encaissée</div></div>
+          <div><div class="v num" id="w-det">1,7 MDH</div><div class="k">de préjudice HT détecté en plus</div></div>
+          <div class="neg"><div class="v num" id="w-half">−0,86</div><div class="k">la moitié, non encaissée</div></div>
           <div class="neg"><div class="v num" id="w-com">−0,50</div><div class="k">notre abonnement, 5 DH par compte</div></div>
-          <div class="net"><div class="v num" id="w-net">0,68 MDH</div><div class="k" id="w-net-k">gardés par la SRM, environ</div></div>
+          <div class="net"><div class="v num" id="w-net">0,36 MDH</div><div class="k" id="w-net-k">gardés par la SRM, environ</div></div>
         </div>
         <p class="sim-note">Les barres viennent de fraudes simulées sur 28 849 vrais compteurs de M’diq, moyenne de 120 tirages. Hypothèses&nbsp;: la moitié du préjudice encaissée&nbsp;; abonnement pris seulement après un pilote réussi. Chiffres illustratifs, remplacés par les vôtres pendant le pilote.</p>
       </div>
