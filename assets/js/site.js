@@ -120,11 +120,11 @@
   const cT1 = svg('text', { x: 14, y: 20, fill: '#F2A93B', 'font-size': 11.5, 'letter-spacing': 1.6, 'font-weight': 700 }, callout);
   const cT2 = svg('text', { x: 14, y: 40, fill: '#F4EDE1', 'font-size': 14.5, 'font-family': 'Instrument Sans, system-ui, sans-serif', 'font-weight': 600 }, callout);
   const reasons = [
-    ['À CONTRÔLER EN PRIORITÉ', 'Électricité −71 %, gaz stable'],
-    ['ÉCART AUX VOISINS', '94 % de moins que le quartier'],
+    ['DEUX COMPTEURS, UN LOGEMENT', 'Électricité à zéro, l’eau coule'],
+    ['COMPTEUR PRESQUE ARRÊTÉ', '15 kWh par mois contre 195'],
     ['SEUIL DE 100 DH', 'Factures tassées juste sous le seuil'],
-    ['QUALITÉ DE FACTURATION', 'Relevé estimé trois fois de suite'],
-    ['SECOND COMPTEUR', 'Eau stable, électricité en chute'],
+    ['À CORRIGER AU BUREAU', 'Relevé estimé trois fois de suite'],
+    ['CONTRAT ARRÊTÉ', 'L’eau est toujours facturée'],
   ];
   let ri = 0, hi = -1;
   const visibleUnits = () => {
@@ -250,40 +250,29 @@
   setFill(teams);
   watch(dotsEl, () => setTimeout(drawTeams, reduce ? 0 : 350));
 
-  /* ------------------------------------------------ 3. fiche client */
+  /* ------------------------------------------------ 3. fiche client : les deux compteurs d'un même logement, l'un au-dessus de l'autre */
   (() => {
-    const box = $('#fiche-chart');
-    const W = 520, H = 190, L = 34, R = 22, T = 10, B = 26;
-    const years = [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012];
-    const client = [null, 47, 65, 23, 19, 10, 12, 11];
-    const vois = (window.CDP_DATA && window.CDP_DATA.voisins63) || [95, 98, 97, 98, 100, 102, 107, 115];
-    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Consommation du client de 47 à 65 kWh par mois en 2006 et 2007, puis environ 10 kWh à partir de 2010, alors que ses voisins restent autour de 100 kWh.' });
-    const X = (i) => L + (i / (years.length - 1)) * (W - L - R);
-    const Y = (v) => T + (1 - v / 150) * (H - T - B);
-    [0, 50, 100, 150].forEach(v => {
-      svg('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'rgba(18,26,46,.08)' }, s);
-      const t = svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s);
-      t.textContent = v;
-    });
-    years.forEach((y, i) => {
-      const t = svg('text', { x: X(i), y: H - 4, 'text-anchor': 'middle', 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s);
-      t.textContent = y;
-    });
-    svg('path', { d: vois.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(''), fill: 'none', stroke: '#4A5068', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, s);
-    const pts = client.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
-    const p = svg('path', { d: pts.map((q, i) => (i ? 'L' : 'M') + q[0] + ' ' + q[1]).join(''), fill: 'none', stroke: '#D0603A', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s);
-    const dotsC = pts.map(q => svg('circle', { cx: q[0], cy: q[1], r: 4, fill: '#D0603A', stroke: '#fff', 'stroke-width': 1.5, opacity: reduce ? 1 : 0, style: 'transition:opacity .4s' }, s));
-    box.appendChild(s);
-    const len = p.getTotalLength ? p.getTotalLength() : 600;
-    if (!reduce) { p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .4s'; }
-    watch($('#fiche'), () => {
-      $('#score-arc').style.strokeDashoffset = 226.2 * (1 - 0.68);
-      p.style.strokeDashoffset = 0;
-      dotsC.forEach((c, i) => setTimeout(() => c.setAttribute('opacity', 1), 500 + i * 180));
-    });
+    const box = $('#fiche-chart'), D = window.CDP_DATA.fiche, n = D.e.length, W = 520, L = 40, R = 8, X = (i) => L + (i + 0.5) / n * (W - L - R);
+    const [an0, mo0] = D.debut.split('-').map(Number), arret = D.e.findIndex((v, i) => D.e.slice(i).every(z => z === 0)), larg = (W - L - R) / n - 4;
+    const bloc = (titre, vals, max, unite, coul, H, dit) => {
+      const h = document.createElement('h4'); h.textContent = titre; box.appendChild(h);
+      const T = 8, B = 20, Y = (v) => T + (1 - v / max) * (H - T - B), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': dit });
+      [0, max / 2, max].forEach(v => {
+        svg('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v ? 'rgba(18,26,46,.09)' : 'rgba(18,26,46,.35)' }, s);
+        svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s).textContent = f0.format(v);
+      });
+      const barres = vals.map((v, i) => { const y = Y(v), r = svg('rect', { x: X(i) - larg / 2, width: larg, y: reduce ? y : Y(0), height: reduce ? Y(0) - y : 0, rx: 2, fill: coul, style: 'transition:y .7s cubic-bezier(.2,.7,.2,1),height .7s cubic-bezier(.2,.7,.2,1);transition-delay:' + i * 25 + 'ms' }, s); svg('title', {}, r).textContent = `${String((mo0 + i - 1) % 12 + 1).padStart(2, '0')}/${an0 + Math.floor((mo0 + i - 1) / 12)} : ${f0.format(v)} ${unite}`; return [r, y, Y(0) - y]; });
+      vals.forEach((v, i) => { const m = (mo0 + i - 1) % 12, a = an0 + Math.floor((mo0 + i - 1) / 12); if (m === 0) svg('text', { x: X(i) - larg / 2, y: H - 4, 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s).textContent = 'Janv. ' + a; });
+      svg('line', { x1: X(arret) - larg / 2 - 2, x2: X(arret) - larg / 2 - 2, y1: 0, y2: Y(0), stroke: '#121A2E', 'stroke-dasharray': '3 4', opacity: .5 }, s);
+      box.appendChild(s); return barres;
+    };
+    const H1 = 150, H2 = 118;
+    const b = [...bloc('Électricité, kWh par mois', D.e, 900, 'kWh', '#D0603A', H1, 'Électricité : jusqu’à 805 kWh par mois à l’été 2023, puis zéro chaque mois à partir de novembre 2023.'),
+      ...bloc('Eau du même logement, m³ par mois', D.w, 70, 'm³', '#4A5068', H2, 'Eau du même logement : entre 6 et 64 m³ chaque mois, avant et après l’arrêt du compteur d’électricité.')];
+    watch($('#fiche'), () => { $('#score-arc').style.strokeDashoffset = 226.2 * (1 - 0.9); b.forEach(([r, y, h]) => { r.setAttribute('y', y); r.setAttribute('height', h); r.style.y = y + 'px'; r.style.height = h + 'px'; }); });
   })();
 
-  /* ------------------------------------------------ courbe du POC */
+  /* ------------------------------------------------ fraudes simulées sur de vrais compteurs */
   const D = window.CDP_DATA;
   const DM = D.demo;
   const cumDemo = (which, kk) => {
@@ -297,32 +286,27 @@
   (() => {
     const box = $('#gain-chart');
     const W = 720, H = 440, L = 56, R = 24, T = 16, B = 52;
-    const XMAX = DM.x[DM.x.length - 1], YMAX = 900;
+    const XMAX = DM.x[DM.x.length - 1], YMAX = 1600;
     const cumAt = cumDemo;
     const X = (k) => L + (k / XMAX) * (W - L - R);
     const Y = (v) => T + (1 - v / YMAX) * (H - T - B);
-    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: 'slider', 'aria-label': 'Nombre de contrôles sur la courbe du POC', 'aria-valuemin': 100, 'aria-valuemax': XMAX, 'aria-valuenow': 1000 });
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: 'slider', 'aria-label': 'Nombre de contrôles, pour 100 000 clients', 'aria-valuemin': 100, 'aria-valuemax': XMAX, 'aria-valuenow': 5000 });
     const defs = svg('defs', {}, s);
     const hatch = svg('pattern', { id: 'hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
     svg('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#F2A93B', 'stroke-width': 2, 'stroke-opacity': .35 }, hatch);
-    [0, 300, 600, 900].forEach(v => {
+    [0, 400, 800, 1200, 1600].forEach(v => {
       svg('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: 'ax' }, s);
       const t = svg('text', { x: L - 10, y: Y(v) + 4, 'text-anchor': 'end', class: 'ax-t' }, s);
       t.textContent = f0.format(v);
     });
-    [0, 1000, 2000, 3000, 4000].forEach(v => {
+    [0, 2500, 5000, 7500, 10000].forEach(v => {
       const t = svg('text', { x: X(v), y: H - B + 22, 'text-anchor': 'middle', class: 'ax-t' }, s);
       t.textContent = f0.format(v);
     });
     const xl = svg('text', { x: L, y: H - 6, class: 'ax-t' }, s);
-    xl.textContent = 'Contrôles effectués, du plus suspect au moins suspect →';
+    xl.textContent = 'Contrôles, dans l’ordre de la liste →';
     const yl = svg('text', { x: L + 8, y: T + 14, class: 'ax-t' }, s);
-    yl.textContent = 'Fraudes trouvées';
-    // repère 1 % des clients
-    const k1 = Math.round(D.N * 0.01);
-    svg('line', { x1: X(k1), x2: X(k1), y1: T + 24, y2: H - B, stroke: 'rgba(244,237,225,.22)', 'stroke-dasharray': '2 5' }, s);
-    const k1t = svg('text', { x: X(k1) + 6, y: Y(750), class: 'ax-t' }, s);
-    k1t.textContent = '1 % des clients';
+    yl.textContent = 'Fraudes simulées retrouvées';
     const ks = DM.x.slice();
     const line = (w) => ks.map((k, i) => (i ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(cumAt(w, k)).toFixed(1)).join('');
     const area = line('m') + ks.slice().reverse().map(k => 'L' + X(k).toFixed(1) + ' ' + Y(cumAt('r', k)).toFixed(1)).join('') + 'Z';
@@ -333,17 +317,16 @@
     [lr, lm].forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength ? p.getTotalLength() : 1200)));
     const lab = (txt, y, cls, fill) => { const t = svg('text', { x: W - R, y, 'text-anchor': 'end', class: 'lbl ' + cls, fill }, s); t.textContent = txt; };
     lab('Chasseur de pertes', Y(cumAt('m', XMAX)) - 14, '', '#F2A93B');
-    lab('Meilleure règle simple', Y(cumAt('r', XMAX)) - 12, '', '#F4EDE1');
+    lab('Plus fortes baisses', Y(cumAt('r', XMAX)) - 12, '', '#F4EDE1');
     lab('Hasard', Y(cumAt('h', XMAX)) + 22, '', '#AEB7CE');
     const cur = svg('line', { y1: T + 6, y2: H - B, class: 'cur' }, s);
     const pm = svg('circle', { r: 7, class: 'pt-m' }, s);
     const pr = svg('circle', { r: 5.5, class: 'pt-r' }, s);
     const ph = svg('circle', { r: 5, class: 'pt-h' }, s);
     box.appendChild(s);
-    const ratio = (a, b) => { const r = a / b; return '×' + (Math.abs(r - Math.round(r)) < 0.05 ? f0.format(Math.round(r)) : f1.format(r)); };
-    let kNow = 1000;
+    let kNow = 5000;
     const set = (k) => {
-      k = Math.max(100, Math.min(XMAX, Math.round(k / 10) * 10));
+      k = Math.max(100, Math.min(XMAX, Math.round(k / 50) * 50));
       kNow = k;
       const m = cumAt('m', k), r = cumAt('r', k), h = cumAt('h', k);
       cur.setAttribute('x1', X(k)); cur.setAttribute('x2', X(k));
@@ -354,10 +337,8 @@
       $('#ro-m').textContent = f0.format(Math.round(m));
       $('#ro-r').textContent = f0.format(Math.round(r));
       $('#ro-h').textContent = f0.format(Math.round(h));
-      $('#ro-x').textContent = ratio(m, r);
-      $('#ro-xh').textContent = ratio(m, h);
       s.setAttribute('aria-valuenow', k);
-      s.setAttribute('aria-valuetext', `${f0.format(k)} contrôles : ${Math.round(m)} fraudes avec le modèle, ${Math.round(r)} avec la meilleure règle, ${Math.round(h)} au hasard`);
+      s.setAttribute('aria-valuetext', `${f0.format(k)} contrôles : ${Math.round(m)} fraudes simulées avec l’outil, ${Math.round(r)} en suivant les plus fortes baisses, ${Math.round(h)} au hasard`);
     };
     const fromEvent = (e) => {
       const r = s.getBoundingClientRect();
@@ -367,18 +348,18 @@
     s.addEventListener('pointermove', (e) => set(fromEvent(e)));
     s.addEventListener('pointerdown', (e) => set(fromEvent(e)));
     s.addEventListener('keydown', (e) => {
-      const step = e.shiftKey ? 500 : 100;
+      const step = e.shiftKey ? 1000 : 250;
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(kNow + step); e.preventDefault(); }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(kNow - step); e.preventDefault(); }
       if (e.key === 'Home') { set(100); e.preventDefault(); }
       if (e.key === 'End') { set(XMAX); e.preventDefault(); }
     });
-    set(1000);
+    set(5000);
   })();
 
   /* ------------------------------------------------ 5. calcul pour un réseau */
   (() => {
-    const sc = $('#s-clients'), sk = $('#s-ctrl'), sf = $('#s-conn'), st = $('#s-taux'), sp = $('#s-prej'), R = window.CDP_MAROC;
+    const sc = $('#s-clients'), sk = $('#s-ctrl'), sf = $('#s-conf'), st = $('#s-taux'), sp = $('#s-prej'), R = window.CDP_MAROC;
     const clientsOf = (v) => Math.round((100000 * Math.pow(15, v / 100)) / 10000) * 10000;
     const mdh = (x) => {
       const v = x / 1e6;
@@ -387,23 +368,21 @@
       return f2.format(v);
     };
     const ctrlOf = (v) => { const x = 2000 * Math.pow(200, v / 100), p = x < 10000 ? 100 : x < 100000 ? 1000 : 10000; return Math.round(x / p) * p; };
-    const connOf = (v) => Math.round(60 * Math.pow(560 / 60, v / 100) / 10) * 10;
     const lire = (xs, ys, x) => { let i = 1; while (i < xs.length - 1 && xs[i] < x) i++; return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); };
-    // courbe pour un nombre de fraudes connues situé entre deux niveaux mesurés
-    const courbe = (w, f) => { const N = R.niveaux; let i = 1; while (i < N.length - 1 && N[i].f < f) i++; const a = N[i - 1], b = N[i], t = Math.log(f / a.f) / Math.log(b.f / a.f); return a[w].map((v, j) => v + (b[w][j] - v) * t); };
+    // courbe pour une part de fraudeurs située entre deux niveaux simulés
+    const courbe = (w, t) => { const N = R.niveaux; let i = 1; while (i < N.length - 1 && N[i].t < t) i++; const a = N[i - 1], b = N[i], p = Math.log(t / a.t) / Math.log(b.t / a.t); return a[w].map((v, j) => v + (b[w][j] - v) * p); };
     // les moyennes n'ont pas une précision au client près : arrondi à la dizaine, ou à la centaine pour les grands nombres
     const rond = (x) => { const p = x < 100 ? 1 : x < 10000 ? 10 : 100; return Math.round(x / p) * p; };
     const run = () => {
-      const clients = clientsOf(+sc.value), conn = connOf(+sf.value), taux = +st.value / 100, prej = +sp.value;
+      const clients = clientsOf(+sc.value), conf = +sf.value / 100, taux = +st.value / 100, prej = +sp.value;
       const ctrl = Math.min(clients, ctrlOf(+sk.value)), q = ctrl / clients, F = clients * taux;
-      const cm = courbe('m', conn), cr = courbe('r', conn), pm = lire(R.q, cm, q), pr = lire(R.q, cr, q);
-      const fm = rond(F * pm), fr = rond(F * pr), fh = rond(F * q);
-      const plus = Math.max(0, fm - fr);
-      const evR = 1 - lire(cm, R.q, pr) / q, evH = 1 - lire(cm, R.q, q) / q;
+      const pm = lire(R.q, courbe('m', taux), q), pr = lire(R.q, courbe('r', taux), q), avance = Math.max(0, F * (pm - pr));
+      const fm = rond(F * pm), fr = rond(F * pr), fh = rond(F * q), plus = rond(avance * conf);
       const det = plus * prej, half = det / 2, abo = clients * 5, net = half - abo;   // 5 DH par compte suivi et par an
+      const besoin = Math.ceil(abo / (prej / 2)), seuil = avance ? besoin / avance : Infinity;
       $('#o-clients').textContent = f0.format(clients);
       $('#o-ctrl').textContent = f0.format(ctrl);
-      $('#o-conn').textContent = f0.format(conn);
+      $('#o-conf').textContent = $('#v-part').textContent = f0.format(conf * 100) + NB + '%';
       $('#o-taux').textContent = f1.format(taux * 100) + NB + '%';
       $('#o-prej').textContent = f0.format(prej) + NB + 'DH';
       $('#sim-cov').innerHTML = `<b>${f0.format(ctrl)} contrôles par an</b>, soit ${pct(q)} des clients`;
@@ -414,8 +393,7 @@
       $('#b-r').style.width = (fr / fm * 100) + '%';
       $('#b-h').style.width = (fh / fm * 100) + '%';
       $('#v-plus').textContent = plus ? '+' + f0.format(plus) : '≈ 0';
-      $('#v-plush').textContent = '+' + f0.format(Math.max(0, fm - fh));
-      $('#v-evite').innerHTML = q > 0.95 ? '' : evR > 0.03 ? `Ou autant de fraudes que cette règle avec <b>${pct(evR)} de visites en moins</b>. Face au hasard\u00a0: ${pct(evH)} de visites en moins.` : `Avec si peu de fraudes connues, une règle simple fait aussi bien. Face au hasard\u00a0: ${pct(evH)} de visites en moins.`;
+      $('#v-evite').innerHTML = seuil <= 1 ? `L’abonnement est remboursé à partir de <b>${f0.format(besoin)} fraudes de plus</b>, soit <b>${f0.format(Math.ceil(seuil * 100))}${NB}%</b> de l’avance simulée.` : `Avec ces réglages, l’abonnement n’est pas remboursé, même si toute l’avance se confirme.`;
       $('#w-det').textContent = mdh(det) + NB + 'MDH';
       $('#w-half').textContent = '−' + mdh(half);
       $('#w-com').textContent = '−' + mdh(abo);
@@ -512,22 +490,6 @@
     cap.style.marginTop = '14px';
     cap.textContent = '12 régions · 12 SRM · © OpenStreetMap';
     box.appendChild(cap);
-  })();
-
-  /* ------------------------------------------------ 11. vidéo */
-  (() => {
-    const v = $('#video'), btn = $('#play'), pl = $('#player');
-    v.removeAttribute('controls');
-    btn.addEventListener('click', () => {
-      pl.classList.add('playing');
-      v.setAttribute('controls', '');
-      const tr = v.textTracks && v.textTracks[0];
-      if (tr) tr.mode = 'showing';
-      const p = v.play();
-      if (p && p.catch) p.catch(() => {});
-      v.focus();
-    });
-    v.addEventListener('play', () => { pl.classList.add('playing'); v.setAttribute('controls', ''); });
   })();
 
   /* ------------------------------------------------ contact */
