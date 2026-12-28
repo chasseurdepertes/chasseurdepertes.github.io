@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&display=swap&text=%D8%B5%D9%8A%D9%91%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/satellite.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,6 +66,7 @@
       <li><a href="#solution">La solution</a></li>
       <li><a href="#preuve">La preuve</a></li>
       <li><a href="#offre">L’offre</a></li>
+      <li><a href="#satellite">Satellite</a></li>
       <li><a href="#equipe">L’équipe</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -85,6 +87,7 @@
     <li><a href="#maintenant"><span>Pourquoi maintenant</span></a></li>
     <li><a href="#difference"><span>Notre place</span></a></li>
     <li><a href="#offre"><span>L’offre</span></a></li>
+    <li><a href="#satellite"><span>Option satellite</span></a></li>
     <li><a href="#feuille-de-route"><span>Feuille de route</span></a></li>
     <li><a href="#equipe"><span>L’équipe</span></a></li>
     <li><a href="#voir"><span>Voir et essayer</span></a></li>
@@ -492,6 +495,92 @@
   </div>
 </section>
 
+<!-- =========================================================== 8 bis. OPTION SATELLITE -->
+<!-- Styles : assets/css/satellite.css. Code : assets/js/satellite.js. Données : assets/js/satellite-donnees.js (des carrés de 250 m, aucune position). -->
+<section class="sec t-nuit" id="satellite" data-theme="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>En option · vue satellite</p>
+      <h2 class="wide rv d1">Un bâtiment sans contrat n’a pas de facture. Il se voit du ciel.</h2>
+      <p class="lede rv d2">Notre outil part des factures&nbsp;: un bâtiment raccordé sans contrat lui échappe. Cette option le cherche autrement. Elle repère les bâtiments récents sur des images satellite publiques, les compare à vos points de livraison, puis organise les visites.</p>
+    </div>
+    <div class="carto rv">
+      <div class="seg s-mode" role="group" aria-label="Choisir une étape">
+        <button type="button" data-m="avant" aria-pressed="true">1. Repérer</button>
+        <button type="button" data-m="croise" aria-pressed="false">2. Comparer</button>
+        <button type="button" data-m="tour" aria-pressed="false">3. Visiter</button>
+      </div>
+      <div class="carto-g">
+        <div class="carte" id="sat-carte">
+          <p class="c-etat" id="sat-etat">Chargement des images…</p>
+          <canvas id="sat-canvas" tabindex="0" role="img" aria-label="Marrakech vue par satellite en 2017 et en 2025"></canvas>
+          <div class="c-an g" data-avant>2017</div><div class="c-an d" data-avant>2025</div>
+          <div class="c-an f" id="sat-fictif" hidden>Exemple fictif</div>
+          <div class="c-volet" id="sat-volet" data-avant role="slider" tabindex="0" aria-label="Séparation entre l’image de 2017 et celle de 2025" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M8 1L2 7l6 6M18 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="c-zoom"><button type="button" id="sat-plus" aria-label="Agrandir la carte">+</button><button type="button" id="sat-moins" aria-label="Réduire la carte">−</button></div>
+          <div class="c-bulle" id="sat-bulle" hidden></div>
+        </div>
+        <div class="carto-t">
+          <div data-p="avant">
+            <div class="gros num" data-n="total">2 408</div>
+            <p><b>bâtiments récents repérés</b>, sur <span data-n="analyses">141 938</span> analysés à Marrakech. Ils font au moins 100&nbsp;m² et n’apparaissent pas sur les images de 2017.</p>
+            <p class="small muted">Glissez la poignée pour comparer 2017 et 2025.</p>
+            <div class="lieux" role="group" aria-label="Aller à un endroit"><button type="button" class="chip" data-z="0">Un quartier neuf</button><button type="button" class="chip" data-z="1">Un golf bâti</button><button type="button" class="chip" data-z="2">Toute la ville</button></div>
+            <label class="coche"><input type="checkbox" id="sat-montrer" checked> Montrer les bâtiments repérés</label>
+            <div data-carres>
+              <p class="echelle"><span><i style="opacity:.4"></i>1 ou 2</span><span><i style="opacity:.7"></i>3 à 9</span><span><i></i>10 et plus</span></p>
+              <p class="small muted" style="margin-top:8px">Bâtiments récents par carré de 250&nbsp;m. Nous ne publions pas leur position exacte.</p>
+            </div>
+          </div>
+          <div data-p="croise" hidden>
+            <div class="gros num" data-n="avoir">241</div>
+            <p><b>bâtiments sans point de livraison à côté</b><span data-fictif>, dans cet exemple</span>. En safran, ceux à vérifier&nbsp;; en gris, ceux qui ont un point à proximité.</p>
+            <p class="exemple" data-fictif><b>Exemple fictif.</b> Les points de livraison<span data-carres> et les positions affichées</span> sont inventés. Chez vous, ce sont vos vrais points qui servent.</p>
+            <p class="small muted">Un bâtiment sans contrat apparent n’est pas une fraude. Il peut être vide, en chantier, ou alimenté par un compteur placé plus loin.</p>
+          </div>
+          <div data-p="tour" hidden>
+            <div class="seg s-liste" role="group" aria-label="Choisir la liste à visiter"><button type="button" data-q="avoir" aria-pressed="true">À vérifier</button><button type="button" data-q="mesure" aria-pressed="false">100 au hasard</button></div>
+            <p class="small muted" id="sat-note"></p>
+            <div class="range"><div class="range-top"><label for="sat-eq">Équipes</label><output id="sat-eq-o" for="sat-eq">2</output></div><input type="range" id="sat-eq" min="1" max="6" value="2"></div>
+            <div class="range"><div class="range-top"><label for="sat-vpj">Visites par équipe et par jour</label><output id="sat-vpj-o" for="sat-vpj">20</output></div><input type="range" id="sat-vpj" min="5" max="40" value="20"></div>
+            <div class="volumes" aria-live="polite"><div class="fort"><b class="num" id="sat-jours"></b><span id="sat-jours-t"></span></div><div><b class="num" id="sat-km"></b><span id="sat-km-t"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="trust">
+      <div class="card rv">
+        <h3>Ce que vous recevez</h3>
+        <ul>
+          <li><b>Une liste à vérifier</b>, avec la position, la surface et la distance au point de livraison le plus proche.</li>
+          <li><b>Des tournées</b> par équipe et par jour. Le même calcul peut organiser vos contrôles de compteurs.</li>
+          <li><b>Une fiche de visite</b> à quatre réponses&nbsp;: contrat existant, occupé sans contrat, vide ou en chantier, pas un bâtiment.</li>
+        </ul>
+      </div>
+      <div class="card rv d1">
+        <h3>Un jour de test avant tout</h3>
+        <p class="small">Nous comparons d’abord 100 points de votre fichier à leur position réelle. Au-delà de 5 mètres d’erreur, l’option s’arrête là. Voici pourquoi&nbsp;: la part des signalements justes, dans un essai fictif et favorable où un bâtiment sur dix n’a pas de contrat.</p>
+        <div class="mini">
+          <div class="m"><span>3 m d’erreur</span><b class="num">93 %</b><i style="--w:93%"></i></div>
+          <div class="m"><span>5 m d’erreur</span><b class="num">70 %</b><i style="--w:70%"></i></div>
+          <div class="r"><span>10 m d’erreur</span><b class="num">34 %</b><i style="--w:34%"></i></div>
+          <div class="h"><span>20 m d’erreur</span><b class="num">18 %</b><i style="--w:18%"></i></div>
+        </div>
+      </div>
+      <div class="card honest rv d2">
+        <h3>Les limites</h3>
+        <ul>
+          <li><b>Pas encore essayé avec une SRM.</b> Le repérage tourne sur de vraies images, mais il est automatique et se trompe parfois. Cent visites tirées au hasard mesurent son taux d’erreur chez vous.</li>
+          <li><b>Un immeuble compte pour un.</b> S’il a un contrat, les logements sans contrat à l’intérieur ne se voient pas.</li>
+          <li><b>Vos points de livraison sont des données personnelles</b>&nbsp;: ils restent chez vous et entrent dans votre formalité CNDP.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="essai rv"><a class="lnk" href="#contact">Essayer l’option sur votre ville</a></p>
+    <p class="src">Images&nbsp;: contient des données Copernicus Sentinel modifiées, 2017 et 2025 (ESA). Contours des bâtiments&nbsp;: Overture Maps Foundation, © les contributeurs d’OpenStreetMap, licence ODbL.<span data-fictif> L’agence placée sur la carte est un exemple.</span> <a href="#sources">Toutes les sources</a></p>
+  </div>
+</section>
+
 <!-- =========================================================== 9. FEUILLE DE ROUTE -->
 <section class="sec t-nuit" id="feuille-de-route" data-theme="dark">
   <div class="wrap">
@@ -505,7 +594,7 @@
         <li><i></i><span>Factures d’eau et d’électricité</span></li>
         <li><i></i><span>Résultats des contrôles</span></li>
         <li class="todo"><i></i><span>Postes de quartier</span><em>2027</em></li>
-        <li class="todo"><i></i><span>Bâtiments par satellite</span><em>2027</em></li>
+        <li class="todo opt"><i></i><span>Bâtiments par satellite</span><em>option</em></li>
         <li class="todo"><i></i><span>Logiciel de facturation</span><em>2027</em></li>
         <li class="todo"><i></i><span>Compteurs intelligents</span><em>demain</em></li>
       </ul></div>
@@ -517,7 +606,7 @@
         <li><i></i><span>Anomalies de facturation</span></li>
         <li><i></i><span>Seuils 150 kWh, 12 m³, 100 DH</span></li>
         <li class="todo"><i></i><span>Bilan par poste</span><em>2027</em></li>
-        <li class="todo"><i></i><span>Bâtiments sans contrat</span><em>2028</em></li>
+        <li class="todo opt"><i></i><span>Bâtiments sans contrat</span><em>option</em></li>
       </ul></div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="col erp rv d2"><span class="mono">L’ERP du contrôle</span><h3>L’outil des équipes</h3><ul>
@@ -532,7 +621,7 @@
       </ul></div>
     </div>
     <p class="arch-loop rv"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13a8 8 0 1 1-2.3-5.6M21 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chaque résultat de contrôle améliore la liste du mois suivant.</p>
-    <div class="legend"><span><i></i>Déjà dans le prototype</span><span><i class="o"></i>À construire, avec l’année prévue</span></div>
+    <div class="legend"><span><i></i>Déjà dans le prototype</span><span><i class="o"></i>À construire, avec l’année prévue</span><span><i class="o opt"></i>Option&nbsp;: <a href="#satellite">à essayer avec une première SRM</a></span></div>
 
     <div class="horizon">
       <ol>
@@ -660,13 +749,14 @@
         <ul>
           <li><a href="#equipe">L’équipe</a></li>
           <li><a href="#offre">L’offre</a></li>
+          <li><a href="#satellite">L’option satellite</a></li>
           <li><a href="#feuille-de-route">La feuille de route</a></li>
           <li><a href="#contact">Nous écrire</a></li>
         </ul>
       </div>
     </div>
     <details class="sources" id="sources">
-      <summary>Sources des chiffres <span>22 sources, consultées en décembre 2026</span></summary>
+      <summary>Sources des chiffres <span>24 sources, consultées en décembre 2026</span></summary>
       <div class="src-cols">
         <div><h5>MAROC · LES SRM ET L’ÉTAT</h5><ol>
           <li><a href="https://fr.le360.ma/economie/objectifs-investissements-financement-le-detail-des-missions-assignees-aux-societes-regionales_MRSNYBBJFZAOHEDAZIACUQHRTQ/" target="_blank" rel="noopener">Objectifs du contrat type des SRM</a> · Le360, mai 2024</li>
@@ -695,6 +785,8 @@
         <div><h5>DONNÉES</h5><ol start="21">
           <li><a href="https://doi.org/10.17632/tnbp6hwp78.1" target="_blank" rel="noopener">Transactional records for water and electricity consumption in M’diq province, Morocco</a> · Safouane Boudakkou, Université Abdelmalek Essaâdi, Mendeley Data, 2025, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a></li>
           <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Carte des régions</a> · © les contributeurs d’OpenStreetMap</li>
+          <li><a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Contours des bâtiments de Marrakech</a> · Overture Maps Foundation, © les contributeurs d’OpenStreetMap, déc. 2026, licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a></li>
+          <li><a href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" target="_blank" rel="noopener">Images satellite de Marrakech</a> · contient des données Copernicus Sentinel-2 modifiées, étés 2017 et 2025, ESA</li>
         </ol>
         <p class="small" style="color:var(--brume);margin-top:16px">Nous avons remis en état les volumes abîmés à l’export, retiré les montants du prototype et refait tous les codes au hasard. L’auteur et son université n’ont pas relu nos résultats. Avant décembre 2026, nos essais portaient sur des données publiques tunisiennes&nbsp;: ces factures marocaines les remplacent.</p></div>
       </div>
@@ -710,5 +802,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/map.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/satellite-donnees.js"></script>
+<script src="assets/js/satellite.js"></script>
 </body>
 </html>
