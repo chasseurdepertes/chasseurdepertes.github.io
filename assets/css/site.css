@@ -88,7 +88,8 @@ p { margin: 0; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--f-display); font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--chaux); white-space: nowrap; }
 .brand svg { width: 34px; height: 34px; }
 .nav-links { display: flex; gap: 4px; margin-left: auto; list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
-.nav-links a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: rgba(244,237,225,.78); transition: color .2s, background .2s; }
+.nav-links a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; color: rgba(244,237,225,.78); white-space: nowrap; transition: color .2s, background .2s; }
+@media (min-width: 1081px) and (max-width: 1140px) { .nav-links a { padding: 8px 9px; } }
 .nav-links a:hover, .nav-links a.on { color: var(--chaux); background: rgba(244,237,225,.07); }
 .nav-links a.on { color: var(--safran); }
 .nav .btn { padding: 11px 18px; font-size: 14.5px; }
@@ -325,7 +326,7 @@ input[type=range]:active::-webkit-slider-thumb { box-shadow: 0 0 0 10px color-mi
 
 /* ---------- 5. simulateur */
 .sim { display: grid; grid-template-columns: .8fr 1.2fr; gap: 0; border-radius: 26px; overflow: hidden; border: 1px solid var(--card-line); background: var(--card); }
-@media (max-width: 960px) { .sim { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .sim { grid-template-columns: minmax(0, 1fr); } }
 .sim-in { padding: clamp(26px, 3vw, 40px); display: grid; gap: 30px; align-content: start; border-right: 1px solid var(--card-line); }
 @media (max-width: 960px) { .sim-in { border-right: 0; border-bottom: 1px solid var(--card-line); } }
 .sim-in .hint { font-size: 13.5px; color: var(--muted); margin-top: -2px; }
@@ -374,15 +375,16 @@ input[type=range]:active::-webkit-slider-thumb { box-shadow: 0 0 0 10px color-mi
 .tl-inner { min-width: 1050px; }
 .now-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 4vw, 56px); margin-top: clamp(48px, 6vw, 80px); align-items: stretch; }
 @media (max-width: 960px) { .now-grid { grid-template-columns: minmax(0, 1fr); } }
-.seuil { background: var(--nuit); color: var(--chaux); border-radius: 24px; padding: clamp(24px, 3vw, 38px); display: grid; gap: 24px; --accent: var(--safran); --line: rgba(244,237,225,.16); --bg: var(--nuit); }
+.seuil { background: var(--nuit); color: var(--chaux); border-radius: 24px; padding: clamp(24px, 3vw, 38px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; --accent: var(--safran); --line: rgba(244,237,225,.16); --bg: var(--nuit); }
 .seuil .mono { color: var(--safran); font-weight: 700; }
 .seuil h3 { font-size: clamp(24px, 2.4vw, 32px); }
-.bill { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .bill div { border-radius: 14px; padding: 16px 18px; background: var(--nuit2); transition: background .35s, color .35s; }
 .bill .v { font-family: var(--f-display); font-weight: 800; font-size: clamp(34px, 3.6vw, 46px); letter-spacing: -0.04em; line-height: 1; }
 .bill .k { font-size: 14px; color: var(--brume); margin-top: 6px; }
 .bill .hot { background: var(--terre); color: #fff; }
 .bill .hot .k { color: rgba(255,255,255,.85); }
+@media (max-width: 400px) { .bill div { padding: 14px; } .bill div div { padding: 0; } .bill .v { font-size: 30px; } }
 .gauge { position: relative; height: 54px; margin-top: 14px; }
 .gauge .track { position: absolute; left: 0; right: 0; top: 22px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgba(208,96,58,.55) 0 var(--t), rgba(244,237,225,.14) var(--t) 100%); }
 .gauge .thr { position: absolute; top: 6px; bottom: 0; width: 2px; background: var(--chaux); left: var(--t); }
@@ -470,6 +472,7 @@ input[type=range]:active::-webkit-slider-thumb { box-shadow: 0 0 0 10px color-mi
 .arch li i { width: 11px; height: 11px; border-radius: 50%; background: var(--safran); display: block; }
 .arch li.todo { color: var(--brume); }
 .arch li.todo i { background: transparent; border: 2px solid var(--brume); }
+.arch li.opt i, .legend i.opt { border-color: var(--safran) !important; }
 .arch li em { font-style: normal; font-family: var(--f-mono); font-size: 11.5px; color: var(--brume); }
 .arch .arrow { display: grid; place-items: center; color: var(--safran); font-size: 26px; }
 .arch-loop { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--safran); font-weight: 700; font-size: 15px; text-align: center; }
