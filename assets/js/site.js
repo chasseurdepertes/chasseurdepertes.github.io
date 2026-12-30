@@ -1,6 +1,7 @@
 /* Chasseur de pertes : interactions du site. Aucune dépendance, aucun cookie. */
 (() => {
   'use strict';
+  window.CDP_PRET = 1;   // sans ce signal, la page montre tout sans attendre les animations
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const NS = 'http://www.w3.org/2000/svg';
@@ -45,7 +46,9 @@
 
   /* section active : lien du menu et rail unifilaire */
   const rail = $('#rail');
-  const alias = { goulot: 'probleme', calcul: 'preuve' };
+  const alias = { goulot: 'probleme', voir: 'preuve', calcul: 'offre' };
+  // anciennes adresses : ces sections ont maintenant leur page
+  if (/^#(difference|feuille-de-route)$/.test(location.hash) && !$(location.hash)) location.replace('projet/' + location.hash);
   const secs = $$('main > section, footer.site-foot');
   const setActive = (sec) => {
     const id = sec.id;
@@ -56,8 +59,7 @@
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-    rail.classList.toggle('light', sec.dataset.theme === 'light');
-    rail.classList.toggle('away', id === 'top');
+    if (rail) { rail.classList.toggle('light', sec.dataset.theme === 'light'); rail.classList.toggle('away', id === 'top'); }
   };
   const secObs = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) setActive(e.target); });
@@ -65,7 +67,7 @@
   secs.forEach(s => secObs.observe(s));
 
   /* ------------------------------------------------ apparitions */
-  const revealTargets = $$('.rv, .chart, .why, #fiche');
+  const revealTargets = $$('.rv, .chart, .why, #fiche, #duo');
   const onReveal = new Map();
   const revObs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -80,8 +82,9 @@
   revealTargets.forEach(el => watch(el));
 
   /* ------------------------------------------------ héros : le réseau */
-  const net = $('#net');
-  const BASE = 110, PERIOD = 150, X0 = 140, NH = 10;
+  (() => {
+  const net = $('#net'); if (!net) return;
+  const BASE = 110, PERIOD = 150, X0 = 140, NH = 20;
   const tips = [];
   let d = `M96 ${BASE} L${X0} ${BASE}`;
   for (let i = 0; i < NH; i++) {
@@ -90,7 +93,10 @@
     d += ` L${x + 22} ${BASE - 22} L${x + 22} ${BASE - 53} L${x + 53} ${BASE - 53} L${x + 75} ${BASE - 75} L${x + 97} ${BASE - 53} L${x + 128} ${BASE - 53} L${x + 128} ${BASE - 22} L${x + 150} ${BASE}`;
   }
   tips.push(X0 + NH * PERIOD);
-  d += ` L1640 ${BASE}`;
+  d += ` L3200 ${BASE}`;
+  let LARG = 1600;
+  const etendre = () => { LARG = Math.max(1600, net.getBoundingClientRect().width / .95); net.setAttribute('viewBox', `0 0 ${LARG} 300`); };
+  etendre();
   // poste source (symbole de transformateur : deux cercles)
   const halo = svg('circle', { cx: 65, cy: BASE, r: 34, fill: '#F2A93B', 'fill-opacity': .1 }, net);
   if (!reduce) svg('animate', { attributeName: 'fill-opacity', values: '0.08;0.24;0.08', dur: '3.2s', repeatCount: 'indefinite' }, halo);
@@ -129,8 +135,8 @@
   let ri = 0, hi = -1;
   const visibleUnits = () => {
     const r = net.getBoundingClientRect();
-    if (!r.height) return 1600;
-    const k = Math.max(r.width / 1600, r.height / 300);
+    if (!r.height) return LARG;
+    const k = Math.max(r.width / LARG, r.height / 300);
     return r.width / k;
   };
   const target = () => {
@@ -148,18 +154,18 @@
     const [a, b] = reasons[ri++ % reasons.length];
     cT1.textContent = a; cT2.textContent = b;
     const r = net.getBoundingClientRect();
-    const k = r.height ? Math.max(r.width / 1600, r.height / 300) : 1;
+    const k = r.height ? Math.max(r.width / LARG, r.height / 300) : 1;
     const z = Math.max(1, 0.78 / k);
     cT1.setAttribute('font-size', 11.5 * z); cT1.setAttribute('x', 14 * z); cT1.setAttribute('y', 20 * z);
     cT2.setAttribute('font-size', 14.5 * z); cT2.setAttribute('x', 14 * z); cT2.setAttribute('y', 40 * z);
     cBox.setAttribute('height', 52 * z);
     let w = 260;
-    try { w = Math.max(cT1.getComputedTextLength(), cT2.getComputedTextLength()) + 28 * z; } catch (_) { /* rendu différé */ }
+    try { w = Math.max(cT1.getComputedTextLength(), cT2.getComputedTextLength(), cT1.getBBox().width, cT2.getBBox().width) + 28 * z; } catch (_) { /* rendu différé */ }
     cBox.setAttribute('width', w);
     let cx = H.x + 52;
     if (cx + w > vw - 8) cx = H.x - 52 - w;
     if (cx < 100) cx = Math.max(4, Math.min(H.x + 52, vw - w - 8));
-    const cy = z > 1 ? BASE + 118 : BASE - 2;
+    const cy = BASE - 2;
     callout.setAttribute('transform', `translate(${cx} ${cy})`);
     callout.style.transform = `translate(${cx}px, ${cy}px)`;
     if (!reduce) requestAnimationFrame(() => { sight.classList.add('ready'); callout.classList.add('ready'); });
@@ -167,26 +173,48 @@
   // on attend les polices pour mesurer les étiquettes
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
     target();
-    if (!reduce) setInterval(() => { if (!document.hidden) target(); }, 3400);
+    if (!reduce) setInterval(() => { if (!document.hidden && net.getBoundingClientRect().bottom > 0) target(); }, 3400);
   });
-  window.addEventListener('resize', () => { if (hi >= 0 && houses[hi].x > visibleUnits() - 50) target(); });
+  window.addEventListener('resize', () => { etendre(); if (hi >= 0 && houses[hi].x > visibleUnits() - 50) target(); });
+  })();
+
+  /* les deux compteurs d'un même logement : vraies factures de M'diq */
+  (() => {
+    const box = $('#duo'); if (!box) return;
+    const D = window.CDP_DATA.fiche, n = D.e.length, W = 340, H = 92, B = 18, T = 4, pas = W / n, arret = 13;
+    const [an0, mo0] = D.debut.split('-').map(Number), barres = [];
+    const trace = (cle, max, coul, unite, dit) => {
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': dit }, $(`[data-c="${cle}"]`, box)), base = H - B;
+      svg('line', { x1: 0, x2: W, y1: base, y2: base, stroke: 'rgba(244,237,225,.28)' }, s);
+      D[cle].forEach((v, i) => {
+        const m = (mo0 + i - 1) % 12, a = an0 + Math.floor((mo0 + i - 1) / 12), h = v / max * (base - T), y = base - h, x = i * pas + 1.5;
+        if (v) {
+          const r = svg('rect', { x, width: pas - 3, rx: 1.5, fill: coul, y: reduce ? y : base, height: reduce ? h : 0, style: `transition-delay:${200 + i * 35}ms` }, s);
+          svg('title', {}, r).textContent = `${String(m + 1).padStart(2, '0')}/${a} : ${f0.format(v)} ${unite}`;
+          barres.push([r, y, h]);
+        } else svg('rect', { x, width: pas - 3, y: base - 3, height: 3, rx: 1.5, fill: '#D0603A' }, s);
+        if (m === 0) svg('text', { x, y: H - 3 }, s).textContent = 'janv. ' + a;
+      });
+      const x = arret * pas;
+      svg('line', { x1: x, x2: x, y1: 0, y2: base, stroke: '#F4EDE1', 'stroke-dasharray': '3 4', opacity: .6 }, s);
+    };
+    trace('e', 805, '#F08A63', 'kWh', 'Électricité : jusqu’à 805 kWh par mois à l’été 2023, puis zéro chaque mois à partir de novembre 2023.');
+    trace('w', 64, '#9CC7F2', 'm³', 'Eau du même logement : entre 6 et 64 m³ chaque mois, avant et après l’arrêt du compteur d’électricité.');
+    watch(box, () => barres.forEach(([r, y, h]) => { r.setAttribute('y', y); r.setAttribute('height', h); r.style.y = y + 'px'; r.style.height = h + 'px'; }));
+  })();
 
   /* compteur de pertes : ≈ 2 Md DH par an */
-  const tick = $('#ticker');
-  const RATE = 2e9 / (365.25 * 24 * 3600);
-  const t0 = performance.now();
-  let lastTick = 0;
-  const loop = (t) => {
-    if (t - lastTick > 90) {
-      lastTick = t;
-      tick.textContent = f0.format(((t - t0) / 1000) * RATE) + NB + 'DH';
-    }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+  (() => {
+    const tick = $('#ticker'); if (!tick) return;
+    const RATE = 2e9 / (365.25 * 24 * 3600), t0 = performance.now();
+    const dire = () => { tick.textContent = f0.format((performance.now() - t0) / 1000 * RATE) + NB + 'DH'; };
+    let h = 0;
+    new IntersectionObserver((es) => { clearInterval(h); if (es[0].isIntersecting) { dire(); h = setInterval(dire, reduce ? 1000 : 120); } }).observe(tick);
+  })();
 
   /* ------------------------------------------------ 1. problème : 100 kWh */
-  const cellsEl = $('#cells');
+  (() => {
+  const cellsEl = $('#cells'); if (!cellsEl) return;
   const cells = [];
   for (let i = 0; i < 100; i++) {
     const c = document.createElement('span');
@@ -215,9 +243,11 @@
   };
   $$('[data-net]').forEach(b => b.addEventListener('click', () => drawNet(b.dataset.net)));
   drawNet('elec');
+  })();
 
   /* ------------------------------------------------ 2. goulot */
-  const dotsEl = $('#dots');
+  (() => {
+  const dotsEl = $('#dots'); if (!dotsEl) return;
   const dots = [];
   let seed = 20260915;
   const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -249,31 +279,17 @@
   dots.forEach(d => d.classList.remove('on'));
   setFill(teams);
   watch(dotsEl, () => setTimeout(drawTeams, reduce ? 0 : 350));
-
-  /* ------------------------------------------------ 3. fiche client : les deux compteurs d'un même logement, l'un au-dessus de l'autre */
-  (() => {
-    const box = $('#fiche-chart'), D = window.CDP_DATA.fiche, n = D.e.length, W = 520, L = 40, R = 8, X = (i) => L + (i + 0.5) / n * (W - L - R);
-    const [an0, mo0] = D.debut.split('-').map(Number), arret = D.e.findIndex((v, i) => D.e.slice(i).every(z => z === 0)), larg = (W - L - R) / n - 4;
-    const bloc = (titre, vals, max, unite, coul, H, dit) => {
-      const h = document.createElement('h4'); h.textContent = titre; box.appendChild(h);
-      const T = 8, B = 20, Y = (v) => T + (1 - v / max) * (H - T - B), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': dit });
-      [0, max / 2, max].forEach(v => {
-        svg('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v ? 'rgba(18,26,46,.09)' : 'rgba(18,26,46,.35)' }, s);
-        svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s).textContent = f0.format(v);
-      });
-      const barres = vals.map((v, i) => { const y = Y(v), r = svg('rect', { x: X(i) - larg / 2, width: larg, y: reduce ? y : Y(0), height: reduce ? Y(0) - y : 0, rx: 2, fill: coul, style: 'transition:y .7s cubic-bezier(.2,.7,.2,1),height .7s cubic-bezier(.2,.7,.2,1);transition-delay:' + i * 25 + 'ms' }, s); svg('title', {}, r).textContent = `${String((mo0 + i - 1) % 12 + 1).padStart(2, '0')}/${an0 + Math.floor((mo0 + i - 1) / 12)} : ${f0.format(v)} ${unite}`; return [r, y, Y(0) - y]; });
-      vals.forEach((v, i) => { const m = (mo0 + i - 1) % 12, a = an0 + Math.floor((mo0 + i - 1) / 12); if (m === 0) svg('text', { x: X(i) - larg / 2, y: H - 4, 'font-size': 11, fill: '#4A5068', 'font-family': 'JetBrains Mono, monospace', class: 'fc-t' }, s).textContent = 'Janv. ' + a; });
-      svg('line', { x1: X(arret) - larg / 2 - 2, x2: X(arret) - larg / 2 - 2, y1: 0, y2: Y(0), stroke: '#121A2E', 'stroke-dasharray': '3 4', opacity: .5 }, s);
-      box.appendChild(s); return barres;
-    };
-    const H1 = 150, H2 = 118;
-    const b = [...bloc('Électricité, kWh par mois', D.e, 900, 'kWh', '#D0603A', H1, 'Électricité : jusqu’à 805 kWh par mois à l’été 2023, puis zéro chaque mois à partir de novembre 2023.'),
-      ...bloc('Eau du même logement, m³ par mois', D.w, 70, 'm³', '#4A5068', H2, 'Eau du même logement : entre 6 et 64 m³ chaque mois, avant et après l’arrêt du compteur d’électricité.')];
-    watch($('#fiche'), () => { $('#score-arc').style.strokeDashoffset = 226.2 * (1 - 0.9); b.forEach(([r, y, h]) => { r.setAttribute('y', y); r.setAttribute('height', h); r.style.y = y + 'px'; r.style.height = h + 'px'; }); });
   })();
 
+  /* ------------------------------------------------ 3. fiche client */
+  if ($('#fiche')) watch($('#fiche'), () => { $('#score-arc').style.strokeDashoffset = 226.2 * (1 - 0.9); });
+
+  /* ------------------------------------------------ 4. tri des compteurs à zéro : 41 carrés à voir, 28 ensuite, 162 vides */
+  if ($('#tri')) $('#tri').innerHTML = [['a', 41], ['b', 28], ['c', 162]].map(([c, n]) => `<i class="${c}"></i>`.repeat(n)).join('');
+
   /* ------------------------------------------------ fraudes simulées sur de vrais compteurs */
-  const D = window.CDP_DATA;
+  (() => {
+  const D = window.CDP_DATA; if (!D || !$('#gain-chart')) return;
   const DM = D.demo;
   const cumDemo = (which, kk) => {
     if (which === 'h') return kk * D.taux;
@@ -356,10 +372,12 @@
     });
     set(5000);
   })();
+  })();
 
   /* ------------------------------------------------ 5. calcul pour un réseau */
   (() => {
-    const sc = $('#s-clients'), sk = $('#s-ctrl'), sf = $('#s-conf'), st = $('#s-taux'), sp = $('#s-prej'), R = window.CDP_MAROC;
+    const sc = $('#s-clients'); if (!sc) return;
+    const sk = $('#s-ctrl'), sf = $('#s-conf'), st = $('#s-taux'), sp = $('#s-prej'), R = window.CDP_MAROC;
     const clientsOf = (v) => Math.round((100000 * Math.pow(15, v / 100)) / 10000) * 10000;
     const mdh = (x) => {
       const v = x / 1e6;
@@ -407,7 +425,7 @@
 
   /* ------------------------------------------------ 6. seuil de 100 DH */
   (() => {
-    const sb = $('#s-bill');
+    const sb = $('#s-bill'); if (!sb) return;
     const run = () => {
       const v = +sb.value;
       const free = v <= 100;
@@ -427,7 +445,7 @@
 
   /* ------------------------------------------------ 7. carte de positionnement */
   (() => {
-    const box = $('#quad');
+    const box = $('#quad'); if (!box) return;
     const W = 560, H = 470, cx = 262, cy = 250;
     const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Carte de positionnement : Chasseur de pertes est seul sur le quadrant des pertes commerciales détectées à partir des factures seules, sans compteur ni matériel.' });
     svg('rect', { x: cx + 10, y: 30, width: W - cx - 14, height: cy - 42, rx: 18, fill: 'rgba(242,169,59,.06)', stroke: 'rgba(242,169,59,.4)', 'stroke-dasharray': '4 6' }, s);
@@ -460,7 +478,7 @@
 
   /* ------------------------------------------------ 8. carte du Maroc */
   (() => {
-    const M = window.CDP_MAP; if (!M) return;
+    const M = window.CDP_MAP; if (!M || !$('#map')) return;
     const box = $('#map'), tip = $('#map-tip');
     const s = svg('svg', { viewBox: `0 0 ${M.W} ${M.H}`, role: 'img', 'aria-label': 'Carte des 12 régions du Maroc, chacune desservie par une SRM. Les premières régions visées sont en safran.' });
     const first = { 'MA-04': 1, 'MA-07': 2, 'MA-09': 3 };
@@ -499,6 +517,36 @@
     const em = $('.em', a); if (em) em.textContent = addr;
     a.setAttribute('aria-label', 'Écrire à ' + $('b', a).textContent + ', ' + addr);
   });
+
+  /* le message s'écrit selon les choix ; il part de la messagerie du visiteur, le site n'envoie rien */
+  (() => {
+    const fo = $('#ecrire'); if (!fo) return;
+    const qui = $('#q-qui'), txt = $('#q-txt'), etat = $('#q-etat'), adr = $$('.pcard[data-u]').map(a => a.dataset.u + '@' + a.dataset.d);
+    let auto = '';
+    const estSrm = () => /^SRM/.test(qui.value);
+    const objet = () => 'Chasseur de pertes : ' + (estSrm() ? 'demande de la ' + qui.value : 'prise de contact');
+    const ecrire = () => {
+      if (auto && txt.value !== auto) return;   // le visiteur a écrit : on ne touche plus à son texte
+      const srm = estSrm(), v = $$('input[name=v]:checked', fo).map(i => srm ? i.value : i.value.replace('nos factures', 'des factures').replace('notre ville', 'une ville'));
+      const liste = v.length > 1 ? v.slice(0, -1).join(', ') + ' et ' + v[v.length - 1] : v[0];
+      const intro = srm ? `Je travaille à la ${qui.value}.` : qui.value === 'autre' ? 'Je découvre votre site.' : `Je représente ${qui.value}.`;
+      auto = `Bonjour,\n\n${intro}\n${liste ? `Nous aimerions ${liste}.\n` : ''}\nPouvez-vous nous proposer un premier échange ?\n\nNom et fonction :\nTéléphone :\n\nCordialement,`;
+      txt.value = auto;
+    };
+    fo.addEventListener('change', (e) => { if (e.target !== txt) ecrire(); });
+    $$('[data-voir="satellite"]').forEach(a => a.addEventListener('click', () => { const c = $$('input[name=v]', fo).find(i => /satellite/.test(i.value)); if (c && !c.checked) { c.checked = true; ecrire(); } }));
+    ecrire();
+    fo.addEventListener('submit', (e) => {
+      e.preventDefault();
+      location.href = `mailto:${adr.join(',')}?subject=${encodeURIComponent(objet())}&body=${encodeURIComponent(txt.value.replace(/\n/g, '\r\n'))}`;
+      etat.textContent = `Rien ne s’ouvre ? Copiez le message et envoyez-le à ${adr[0]}.`;
+    });
+    $('#q-copier').addEventListener('click', () => {
+      const ok = () => { etat.textContent = `Message copié. Envoyez-le à ${adr.join(' et ')}.`; };
+      const sinon = () => { txt.select(); etat.textContent = 'Le texte est sélectionné : copiez-le avec Ctrl + C.'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt.value).then(ok, sinon); else sinon();
+    });
+  })();
 
   /* ------------------------------------------------ pied de page */
   (() => {
