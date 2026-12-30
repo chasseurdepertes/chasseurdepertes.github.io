@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chasseur de pertes · Retrouver l’énergie et l’eau qui ne sont jamais facturées</title>
-<meta name="description" content="Chasseur de pertes aide les distributeurs d’eau et d’électricité du Maroc à choisir quels clients contrôler en premier, en comparant l’eau et l’électricité de chaque logement. Avec les factures qu’ils ont déjà, sans compteur intelligent. Mesuré sur 3,6 millions de factures marocaines.">
+<title>Chasseur de pertes · Quels compteurs contrôler en premier</title>
+<meta name="description" content="Chasseur de pertes aide les distributeurs d’eau et d’électricité du Maroc à choisir quels compteurs contrôler en premier, en comparant l’eau et l’électricité de chaque logement. Avec les factures qu’ils ont déjà, sans compteur intelligent. Mesuré sur 3,6 millions de factures marocaines.">
 <meta name="theme-color" content="#0F1830">
 <link rel="canonical" href="https://chasseurdepertes.github.io/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -12,17 +12,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Chasseur de pertes">
-<meta property="og:title" content="Chasseur de pertes · Retrouver l’énergie qui n’arrive jamais sur une facture">
-<meta property="og:description" content="Pour les distributeurs d’eau et d’électricité sans compteurs intelligents : une liste de contrôles classée chaque mois, avec ses raisons en clair. Mesuré sur 3,6 millions de factures marocaines.">
+<meta property="og:title" content="L’eau coule. L’électricité est à zéro. Allez voir.">
+<meta property="og:description" content="Quels compteurs contrôler en premier ? La réponse est déjà dans vos factures d’eau et d’électricité. Mesuré sur 3,6 millions de factures marocaines.">
 <meta property="og:url" content="https://chasseurdepertes.github.io/">
 <meta property="og:image" content="https://chasseurdepertes.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&display=swap&text=%D8%B5%D9%8A%D9%91%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.CDP_PRET) document.documentElement.classList.remove('js'); }, 4000);</script>
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/satellite.css">
 <script type="application/ld+json">
@@ -65,12 +64,12 @@
       <li><a href="#probleme">Le problème</a></li>
       <li><a href="#solution">La solution</a></li>
       <li><a href="#preuve">La preuve</a></li>
+      <li><a href="#satellite">Vue satellite</a></li>
       <li><a href="#offre">L’offre</a></li>
-      <li><a href="#satellite">Satellite</a></li>
-      <li><a href="#equipe">L’équipe</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="projet/">Le projet</a></li>
     </ul>
-    <a class="btn btn-safran" href="prototype/" target="_blank" rel="noopener">Le prototype ↗</a>
+    <a class="btn btn-safran" href="#contact">Demander un test</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
   </div>
   <div class="progress" id="progress"></div>
@@ -83,14 +82,13 @@
     <li><a href="#goulot"><span>Le goulot</span></a></li>
     <li><a href="#solution"><span>La solution</span></a></li>
     <li><a href="#preuve"><span>La preuve</span></a></li>
+    <li><a href="#voir"><span>Voir et essayer</span></a></li>
+    <li><a href="#satellite"><span>Vue satellite</span></a></li>
+    <li><a href="#offre"><span>L’offre</span></a></li>
     <li><a href="#calcul"><span>Le calcul</span></a></li>
     <li><a href="#maintenant"><span>Pourquoi maintenant</span></a></li>
-    <li><a href="#difference"><span>Notre place</span></a></li>
-    <li><a href="#offre"><span>L’offre</span></a></li>
-    <li><a href="#satellite"><span>Option satellite</span></a></li>
-    <li><a href="#feuille-de-route"><span>Feuille de route</span></a></li>
     <li><a href="#equipe"><span>L’équipe</span></a></li>
-    <li><a href="#voir"><span>Voir et essayer</span></a></li>
+    <li><a href="#questions"><span>Questions</span></a></li>
     <li><a href="#contact"><span>Contact</span></a></li>
   </ol>
 </nav>
@@ -100,26 +98,33 @@
 <!-- =========================================================== HÉROS -->
 <section class="hero t-nuit" id="top" data-theme="dark">
   <div class="zellige" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#zel)"/></svg></div>
-  <div class="wrap">
+  <div class="wrap hero-g">
     <div class="hero-text">
-      <p class="tag rv"><span class="w"></span>Eau et électricité · Maroc</p>
-      <h1 class="rv d1">Chasseur <span class="l2">de pertes</span></h1>
-      <p class="hero-ar rv d2" lang="ar" dir="rtl">صيّاد الخسائر</p>
-      <p class="lede rv d2">Nous aidons les distributeurs à retrouver ce qui n’arrive jamais sur une facture. Ils tiennent maintenant l’eau et l’électricité du même logement&nbsp;: nous comparons les deux. Sans compteur intelligent, sans matériel à poser.</p>
-      <div class="cta-row rv d3">
-        <a class="btn btn-safran" href="prototype/" target="_blank" rel="noopener">Voir le prototype <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="diagnostic/">L’essayer sur vos factures</a>
+      <p class="tag"><span class="w"></span>Pour les SRM du Maroc</p>
+      <h1>L’eau coule. L’électricité est à zéro. <em>Allez voir.</em></h1>
+      <p class="lede">Chasseur de pertes compare les factures d’eau et d’électricité du même logement. Chaque mois, votre service contrôle reçoit la liste des compteurs à voir en premier, avec la raison de chacun. Sans compteur intelligent, sans matériel à poser.</p>
+      <div class="cta-row">
+        <a class="btn btn-safran" href="#contact">Demander un test gratuit</a>
+        <a class="btn btn-ghost" href="prototype/" target="_blank" rel="noopener">Voir le prototype <span aria-hidden="true">↗</span></a>
       </div>
     </div>
+    <figure class="duo" id="duo">
+      <figcaption><b>Un logement de M’diq</b><span>Vraies factures, d’octobre 2022 à novembre 2024</span></figcaption>
+      <div class="duo-l e"><div class="duo-v"><span>Électricité</span><b class="num">0 kWh</b><small>par mois, depuis novembre 2023</small></div><div class="duo-c" data-c="e"></div></div>
+      <div class="duo-l w"><div class="duo-v"><span>Eau</span><b class="num">26 m³</b><small>par mois, sur la même période</small></div><div class="duo-c" data-c="w"></div></div>
+      <p class="duo-f"><span class="verdict">À voir en premier</span>L’eau coule encore&nbsp;: le logement est sans doute habité.</p>
+    </figure>
   </div>
   <div class="hero-line" aria-hidden="true">
     <svg id="net" viewBox="0 0 1600 300" preserveAspectRatio="xMinYMid slice"></svg>
   </div>
   <div class="wrap">
-    <div class="hero-foot">
-      <p class="ticker" id="ticker-wrap">Depuis que vous êtes sur cette page, environ <b id="ticker">0 DH</b> d’électricité ont échappé à la facturation au Maroc.<sup>*</sup><br><span class="small" style="color:var(--brume)">* Environ 2 milliards de DH de pertes non techniques par an, soit près de 63 DH par seconde. Estimation publique, sources en bas de page.</span></p>
-      <a class="scroll-cue" href="#probleme"><i></i>Le problème</a>
-    </div>
+    <ul class="hero-foot">
+      <li><b class="num">3,6 millions</b><span>de vraies factures marocaines analysées</span></li>
+      <li><b class="num">411 sur 2 308</b><span>compteurs à zéro sont à voir en premier</span></li>
+      <li><b>0 matériel</b><span>à poser, ni compteur intelligent</span></li>
+      <li><b>0 donnée</b><span>qui sort de chez vous pendant le test</span></li>
+    </ul>
   </div>
 </section>
 
@@ -158,7 +163,7 @@
           <p style="font-size:19px;margin-top:14px;max-width:30ch"><b>fraudes trouvées</b> par la SRM Rabat-Salé-Kénitra de janvier à mai 2026, pour plus de 26 MDH TTC de préjudice estimé.</p>
         </div>
         <div class="card rv d2">
-          <p><b>Environ 2 milliards de DH par an.</b> C’est l’ordre de grandeur des pertes non techniques d’électricité au Maroc, soit environ 2 TWh.</p>
+          <p><b>Environ 2 milliards de DH par an.</b> C’est l’ordre de grandeur des pertes non techniques d’électricité au Maroc. Depuis que vous êtes sur cette page&nbsp;: <b class="tic" id="ticker">0 DH</b>.</p>
         </div>
         <p class="note rv d3">L’écart de rendement mêle pertes techniques et pertes commerciales. Notre cible, ce sont les pertes commerciales&nbsp;: la fraude, les compteurs qui sous-comptent et les erreurs de facturation.</p>
       </div>
@@ -186,7 +191,7 @@
       <div class="facts">
         <div class="fact rv d1"><div class="v num" id="cov">4,2 %</div><p>des clients contrôlés dans l’année, avec <span id="cov-t">5 équipes</span>, soit <span id="cov-c">42 000 contrôles</span>.</p></div>
         <div class="fact rv d2"><div class="v num">120</div><p>équipes seraient nécessaires pour voir chaque client une fois par an.</p></div>
-        <div class="rv d3"><p style="color:var(--brume)">Aujourd’hui, le ciblage se fait à l’expérience, ou avec des règles simples&nbsp;: les plus gros consommateurs, les plus fortes baisses.</p><p class="question">Toute la question est&nbsp;: lesquels&nbsp;?</p></div>
+        <div class="rv d3"><p style="color:var(--brume)">Aujourd’hui, on choisit à l’expérience, ou avec des règles simples&nbsp;: les plus gros consommateurs, les plus fortes baisses.</p></div>
       </div>
     </div>
     <p class="src">Rythme&nbsp;: 700 contrôles par équipe et par mois, soit 8 400 par an. C’est celui que demande un appel d’offres public marocain de 2026 (5 équipes, 3 500 contrôles par mois).</p>
@@ -208,12 +213,6 @@
           <li class="rv d2"><span class="n">03</span><h3>Une liste et ses raisons</h3><p>Les clients sont classés selon ce qui manque, en dirhams par an. Chaque ligne donne une raison que le contrôleur peut vérifier sur place.</p></li>
           <li class="rv d3"><span class="n">04</span><h3>Le retour du terrain</h3><p>Le contrôleur note le résultat. Avec assez de contrôles, l’outil apprend ce qui annonce une fraude chez vous. Une visite sur dix tirée au hasard garde la mesure honnête.</p><span class="loop"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Retour à l’étape 03, chaque mois</span></li>
         </ol>
-        <div class="chips rv">
-          <span class="chip on"><i></i>Utile dès le premier jour, sans contrôle passé</span>
-          <span class="chip">Compteurs arrêtés ou bloqués</span>
-          <span class="chip">Factures à corriger au bureau</span>
-          <span class="chip">Seuils marocains&nbsp;: 150 kWh, 12 m³, 100 DH</span>
-        </div>
       </div>
       <div class="fiche-wrap rv d1">
         <article class="fiche" id="fiche" aria-label="Exemple de fiche client">
@@ -235,10 +234,15 @@
             <li>L’eau est consommée normalement&nbsp;: 26 m³ par mois depuis l’arrêt.</li>
             <li>Le releveur a noté «&nbsp;consommation nulle&nbsp;» douze mois de suite.</li>
           </ul>
-          <div class="fiche-chart" id="fiche-chart"></div>
           <div class="fiche-foot"><span class="mono" style="color:var(--encre2)">Enjeu&nbsp;: environ 1 590 DH par an</span><span class="verdict">À contrôler</span></div>
         </article>
-        <p class="fiche-cap">Une vraie fiche du prototype, sur des factures publiques de M’diq dont les codes ont été refaits au hasard. Personne n’est allé vérifier sur place&nbsp;: c’est un compteur à voir, pas une fraude. Les deux courbes viennent du même logement.</p>
+        <p class="fiche-cap">Une vraie fiche du prototype, sur des factures publiques de M’diq dont les codes ont été refaits au hasard. Ses deux courbes sont en haut de cette page. Personne n’est allé vérifier sur place&nbsp;: c’est un compteur à voir, pas une fraude.</p>
+        <div class="chips rv">
+          <span class="chip on"><i></i>Utile dès le premier jour, sans contrôle passé</span>
+          <span class="chip">Compteurs arrêtés ou bloqués</span>
+          <span class="chip">Factures à corriger au bureau</span>
+          <span class="chip">Seuils marocains&nbsp;: 150 kWh, 12 m³, 100 DH</span>
+        </div>
       </div>
     </div>
   </div>
@@ -254,7 +258,7 @@
     </div>
     <div class="tri">
       <div class="rv">
-        <div class="tri-g" id="tri" role="img" aria-label="231 carrés représentent les 2 308 compteurs à zéro : 41 en safran sont à voir en premier, 28 ensuite, 162 sont sans doute dans des logements vides."><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+        <div class="tri-g" id="tri" role="img" aria-label="231 carrés représentent les 2 308 compteurs à zéro : 41 en safran sont à voir en premier, 28 ensuite, 162 sont sans doute dans des logements vides."></div>
         <p class="mono" style="color:var(--brume);margin-top:16px">1 carré = 10 compteurs à zéro depuis six mois</p>
       </div>
       <ul class="tri-l">
@@ -314,8 +318,203 @@
   </div>
 </section>
 
-<!-- =========================================================== 5. CALCUL -->
-<section class="sec t-chaux" id="calcul" data-theme="light">
+<!-- =========================================================== 5. VOIR -->
+<section class="sec t-nuit" id="voir" data-theme="dark">
+  <div class="zellige" aria-hidden="true" style="-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)"><svg><rect width="100%" height="100%" fill="url(#zel)"/></svg></div>
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>Voir et essayer</p>
+      <h2 class="wide rv d1">Regardez-le travailler. Puis essayez-le chez vous.</h2>
+    </div>
+    <div class="voir">
+      <div class="proto rv">
+        <div><p class="mono">Le prototype · en ligne</p><h3 style="margin-top:8px">Sur de vraies factures de M’diq</h3></div>
+        <a class="browser" href="prototype/" target="_blank" rel="noopener" aria-label="Ouvrir le prototype dans un nouvel onglet">
+          <div class="bar"><i></i><i></i><i></i><span>chasseurdepertes.github.io/prototype</span></div>
+          <img src="assets/img/prototype.webp" alt="Écran du prototype : sur 396 compteurs à zéro, 65 méritent une visite, puis la liste des compteurs à contrôler avec leurs raisons" width="1920" height="1200" loading="lazy">
+        </a>
+        <div><p>Un logement sur cinq de la province&nbsp;: 675 756 factures, 13 756 contrats. La liste des compteurs à voir, leurs raisons, les courbes, la fiche terrain. Il s’ouvre en quelques secondes, sans installation.</p>
+        <a class="btn btn-encre" style="margin-top:18px" href="prototype/" target="_blank" rel="noopener">Ouvrir le prototype <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="proto nuit rv d1">
+        <div><p class="mono">L’outil · hors ligne</p><h3 style="margin-top:8px">Sur vos propres factures</h3></div>
+        <ul>
+          <li><b>Un seul fichier</b>, à ouvrir dans Chrome ou Edge.</li>
+          <li><b>Rien ne sort de chez vous.</b> Il marche réseau coupé, et son code est lisible.</li>
+          <li><b>Vos exports tels quels&nbsp;:</b> CSV ou Excel, eau et électricité.</li>
+          <li><b>Aucun contrôle passé n’est nécessaire</b> pour obtenir la liste.</li>
+        </ul>
+        <div><a class="btn btn-safran" href="diagnostic/">Télécharger l’outil</a></div>
+        <img class="vue" src="assets/img/fiche.webp" width="958" height="760" loading="lazy" alt="La fiche d’un client dans l’outil : la raison, ce qu’il faut vérifier sur place, et la courbe de consommation">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 6. OPTION SATELLITE -->
+<!-- Styles : assets/css/satellite.css. Code : assets/js/satellite.js. Données : assets/js/satellite/ (des carrés de 250 m, aucune position). -->
+<section class="sec t-nuit" id="satellite" data-theme="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>En option · vue satellite</p>
+      <h2 class="wide rv d1">Un bâtiment sans contrat n’a pas de facture. Il se voit du ciel.</h2>
+      <p class="lede rv d2">Un bâtiment raccordé sans contrat échappe à toutes les listes tirées des factures. Cette option part des satellites&nbsp;: elle repère ce qui a été construit depuis 2017, année par année, le compare à vos points de livraison, puis organise les visites. Douze villes sont déjà analysées, une par SRM&nbsp;: choisissez la vôtre.</p>
+    </div>
+    <div class="carto rv">
+      <div class="villes" role="group" aria-label="Choisir une ville" id="sat-villes"></div>
+      <div class="carto-g">
+        <div class="carte" id="sat-carte">
+          <p class="c-etat" id="sat-etat">Chargement des images…</p>
+          <noscript><style>#sat-etat{display:none}</style><p class="c-etat">Cette carte a besoin de JavaScript, que votre navigateur bloque.</p></noscript>
+          <canvas id="sat-canvas" tabindex="0" role="img" aria-label="Vue par satellite en 2017 et en 2026"></canvas>
+          <div class="c-an g" data-avant>Été 2017</div><div class="c-an d" data-avant>Été 2026</div>
+          <div class="c-an f" id="sat-fictif" hidden>Exemple fictif</div>
+          <div class="c-volet" id="sat-volet" data-avant role="slider" tabindex="0" aria-label="Séparation entre l’image de 2017 et celle de 2026" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M8 1L2 7l6 6M18 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="c-zoom"><button type="button" id="sat-plus" aria-label="Agrandir la carte">+</button><button type="button" id="sat-moins" aria-label="Réduire la carte">−</button></div>
+          <div class="c-bulle" id="sat-bulle" hidden></div>
+        </div>
+        <div class="carto-t">
+          <div class="seg s-mode" role="group" aria-label="Choisir une étape">
+            <button type="button" data-m="avant" aria-pressed="true">1. Repérer</button>
+            <button type="button" data-m="croise" aria-pressed="false">2. Comparer</button>
+            <button type="button" data-m="tour" aria-pressed="false">3. Visiter</button>
+          </div>
+          <div class="pan" data-p="avant">
+            <div>
+              <div class="gros num" id="sat-total"></div>
+              <p id="sat-dit"></p>
+            </div>
+            <div class="annees" data-carres>
+              <div class="an-h"><span id="sat-an-t"></span><button type="button" class="lire" id="sat-lire">▶ Voir la ville grandir</button></div>
+              <div class="an-b" id="sat-annees" role="group" aria-label="Filtrer par année de construction"></div>
+            </div>
+            <div class="lieux" role="group" aria-label="Aller à un endroit"><button type="button" class="chip" data-z="0">Là où ça construit le plus</button><button type="button" class="chip" data-z="1">Toute la ville</button></div>
+            <label class="coche"><input type="checkbox" id="sat-montrer" checked> Montrer ce qui a été construit</label>
+            <div data-carres>
+              <p class="echelle"><span><i style="opacity:.4"></i>moins de 0,5 ha</span><span><i style="opacity:.7"></i>0,5 à 2 ha</span><span><i></i>plus de 2 ha</span></p>
+              <p class="small muted" style="margin-top:6px">Sol construit d’un été à l’autre, par carré de 250&nbsp;m. L’année 2026 est sous-estimée&nbsp;: un seul été la confirme. Nous ne publions aucune position exacte.</p>
+            </div>
+          </div>
+          <div class="pan" data-p="croise" hidden>
+            <div>
+              <div class="gros num" id="sat-avoir"></div>
+              <p><b>bâtiments sans point de livraison à côté</b><span data-fictif>, dans cet exemple</span>. En safran, ceux à vérifier&nbsp;; en gris, ceux qui ont un point à proximité.</p>
+            </div>
+            <p class="exemple" data-fictif><b>Exemple fictif.</b> Les points de livraison<span data-carres>, le nombre de bâtiments et leurs positions</span> sont inventés. Chez vous, ce sont vos vrais points qui servent.</p>
+            <p class="small muted">Un bâtiment sans contrat apparent n’est pas une fraude. Il peut être vide, en chantier, ou alimenté par un compteur placé plus loin. L’année d’apparition aide à trier&nbsp;: plus il est ancien, plus il mérite une visite.</p>
+          </div>
+          <div class="pan" data-p="tour" hidden>
+            <div class="seg s-liste" role="group" aria-label="Choisir la liste à visiter"><button type="button" data-q="avoir" aria-pressed="true">À vérifier</button><button type="button" data-q="mesure" aria-pressed="false">100 au hasard</button></div>
+            <p class="small muted" id="sat-note"></p>
+            <div class="range"><div class="range-top"><label for="sat-eq">Équipes</label><output id="sat-eq-o" for="sat-eq">2</output></div><input type="range" id="sat-eq" min="1" max="6" value="2"></div>
+            <div class="range"><div class="range-top"><label for="sat-vpj">Visites par équipe et par jour</label><output id="sat-vpj-o" for="sat-vpj">20</output></div><input type="range" id="sat-vpj" min="5" max="40" value="20"></div>
+            <div class="volumes" aria-live="polite"><div class="fort"><b class="num" id="sat-jours"></b><span id="sat-jours-t"></span></div><div><b class="num" id="sat-km"></b><span id="sat-km-t"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="trust quatre">
+      <div class="card rv">
+        <h3>Ce que vous recevez</h3>
+        <ul>
+          <li><b>Une liste à vérifier</b>&nbsp;: position, surface, année d’apparition et distance au point de livraison le plus proche.</li>
+          <li><b>Des tournées</b> par équipe et par jour. Le même calcul organise aussi vos contrôles de compteurs.</li>
+          <li><b>Une fiche de visite</b> à quatre réponses&nbsp;: contrat existant, occupé sans contrat, vide ou en chantier, pas un bâtiment.</li>
+        </ul>
+      </div>
+      <div class="card rv d1">
+        <h3>Vérifié avec deux cartes indépendantes</h3>
+        <p class="small">Esri et l’Agence spatiale européenne (ESA) publient leurs propres cartes du sol. Notre calcul ne les utilise pas, donc elles peuvent le contredire. Sur les 12 villes&nbsp;:</p>
+        <div class="mini">
+          <div class="m"><span>Construit de 2018 à 2022 selon nous, bâti aussi sur la carte Esri de 2023</span><b class="num">97 %</b><i style="--w:97%"></i></div>
+          <div class="h"><span>Construit de 2023 à 2026 selon nous, mais déjà bâti en 2021 selon l’ESA</span><b class="num">5 %</b><i style="--w:5%"></i></div>
+        </div>
+        <p class="small" style="margin-top:14px">Chaque construction doit aussi être confirmée par le radar de Sentinel-1, qui voit la nuit et sous les nuages. Limite de ce contrôle&nbsp;: la carte d’Esri voit large et range aussi des lotissements encore vides dans le bâti.</p>
+      </div>
+      <div class="card rv">
+        <h3>Un jour de test avant tout</h3>
+        <p class="small">Nous comparons d’abord 100 points de votre fichier à leur position réelle. Au-delà de 5 mètres d’erreur, l’option s’arrête là. Voici pourquoi&nbsp;: la part des signalements justes, dans un essai fictif et favorable où un bâtiment sur dix n’a pas de contrat.</p>
+        <div class="mini">
+          <div class="m"><span>3 m d’erreur</span><b class="num">93 %</b><i style="--w:93%"></i></div>
+          <div class="m"><span>5 m d’erreur</span><b class="num">70 %</b><i style="--w:70%"></i></div>
+          <div class="r"><span>10 m d’erreur</span><b class="num">34 %</b><i style="--w:34%"></i></div>
+          <div class="h"><span>20 m d’erreur</span><b class="num">18 %</b><i style="--w:18%"></i></div>
+        </div>
+      </div>
+      <div class="card honest rv d1">
+        <h3>Les limites</h3>
+        <ul>
+          <li><b>Pas encore essayé avec une SRM.</b> Le repérage tourne sur de vraies images, mais il est automatique et se trompe parfois. Cent visites tirées au hasard mesurent son taux d’erreur chez vous.</li>
+          <li><b>Construit ne veut pas toujours dire habité.</b> Une route, une place ou un parking peut entrer dans le calcul. C’est la visite qui tranche.</li>
+          <li><b>Le tout neuf n’a pas encore de contour.</b> L’image voit le chantier, mais les cartes libres dessinent souvent le bâtiment deux ans plus tard. Nous donnons alors la zone à visiter.</li>
+          <li><b>Un immeuble compte pour un.</b> S’il a un contrat, les logements sans contrat à l’intérieur ne se voient pas.</li>
+          <li><b>Vos points de livraison sont des données personnelles</b>&nbsp;: ils restent chez vous et entrent dans votre formalité CNDP.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="essai rv"><a class="btn btn-safran" href="#contact" data-voir="satellite">Essayer sur ma ville</a><span class="muted">Il suffit d’une ville et de la position de vos points de livraison.</span></p>
+    <p class="src">Images&nbsp;: contient des données Copernicus Sentinel modifiées, étés 2017 à 2026 (ESA). Contours des bâtiments&nbsp;: Overture Maps Foundation, © les contributeurs d’OpenStreetMap, licence ODbL. Contrôle&nbsp;: ESA WorldCover 2021 et Esri Land Cover 2017 à 2023 (Impact Observatory), CC BY 4.0. <span data-fictif>L’agence placée sur la carte est un exemple.</span> <a href="#sources">Toutes les sources</a></p>
+  </div>
+</section>
+
+<!-- =========================================================== 7. OFFRE -->
+<section class="sec t-chaux" id="offre" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag rv"><span class="w"></span>L’offre</p>
+      <h2 class="wide rv d1">Vous ne payez que si l’outil fait mieux.</h2>
+    </div>
+    <div class="offer">
+      <div class="card rv">
+        <div class="step"><b>1</b><span class="dur">2 à 3 mois</span></div>
+        <h3>Test gratuit</h3>
+        <p class="price">0 DH</p>
+        <p>Un fichier à ouvrir chez vous, sur vos factures. La liste sort tout de suite, sans contrôle passé. Aucun engagement d’achat.</p>
+      </div>
+      <div class="card rv d1">
+        <div class="step"><b>2</b><span class="dur">3 à 6 mois</span></div>
+        <h3>Pilote payé au résultat</h3>
+        <p class="price">150 000 DH <span>si le pilote réussit</span></p>
+        <p>La moitié des contrôles vient de l’outil, l’autre de votre méthode habituelle. Si l’outil ne fait pas mieux, vous ne payez rien. Les critères sont signés avant de commencer.</p>
+      </div>
+      <div class="card rv d2">
+        <div class="step"><b>3</b><span class="dur">Une fois le gain prouvé</span></div>
+        <h3>Abonnement</h3>
+        <p class="price">5 DH <span>par compte suivi et par an</span></p>
+        <p>Pour 100 000 comptes, il est remboursé dès 56 fraudes de plus par an, avec les hypothèses du <a href="#calcul">calcul ci-dessous</a>.</p>
+      </div>
+    </div>
+
+    <div class="test">
+      <h3 class="rv">Le test gratuit, en quatre étapes</h3>
+      <ol class="test-e">
+        <li class="rv"><b>Vous choisissez</b><p>Une agence, et un export de ses factures d’eau et d’électricité.</p></li>
+        <li class="rv d1"><b>L’outil classe</b><p>Un seul fichier, ouvert sur un poste chez vous, sans installation ni réseau.</p></li>
+        <li class="rv d2"><b>Vos agents y vont</b><p>Une trentaine de compteurs de la liste, et autant choisis à votre façon.</p></li>
+        <li class="rv d3"><b>Vous comparez</b><p>Quelle liste a donné le plus de visites utiles&nbsp;? Vous le savez avant nous.</p></li>
+      </ol>
+      <div class="test-l">
+        <div class="rv"><h4>Ce qu’il vous faut</h4><ul>
+          <li>Un export des factures ou des relevés, deux ans si possible, sans nom ni adresse.</li>
+          <li>Un code de logement commun à l’eau et à l’électricité.</li>
+          <li>Un interlocuteur, une réunion de départ et une de bilan.</li>
+        </ul></div>
+        <div class="rv d1"><h4>Ce que vous gardez</h4><ul>
+          <li>Toutes vos données&nbsp;: aucune ne sort de chez vous.</li>
+          <li>La liste classée et le bilan du test, même s’il est mauvais.</li>
+          <li>Votre liberté&nbsp;: vous arrêtez quand vous voulez.</li>
+        </ul></div>
+        <div class="test-a rv d2">
+          <a class="btn btn-encre" href="#contact">Demander un test gratuit</a>
+          <a class="lnk" href="assets/doc/par-quels-compteurs-commencer.pdf">La page à transmettre à votre direction (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== 8. CALCUL -->
+<section class="sec t-sable" id="calcul" data-theme="light">
   <div class="wrap">
     <div class="head">
       <p class="tag rv"><span class="w"></span>Le calcul · votre réseau</p>
@@ -374,7 +573,7 @@
   </div>
 </section>
 
-<!-- =========================================================== 6. POURQUOI MAINTENANT -->
+<!-- =========================================================== 9. POURQUOI MAINTENANT -->
 <section class="sec t-safran" id="maintenant" data-theme="light">
   <div class="wrap">
     <div class="head">
@@ -420,222 +619,6 @@
   </div>
 </section>
 
-<!-- =========================================================== 7. DIFFÉRENCE -->
-<section class="sec t-nuit" id="difference" data-theme="dark">
-  <div class="wrap">
-    <div class="head">
-      <p class="tag rv"><span class="w"></span>Notre place</p>
-      <h2 class="wide rv d1">Une place libre&nbsp;: les pertes commerciales, vues depuis les factures.</h2>
-      <p class="lede rv d2">Les grands logiciels de protection des revenus sont pensés pour des réseaux équipés de compteurs intelligents, avec des licences lourdes. Notre niche&nbsp;: les distributeurs qui n’ont que leurs factures, mais les deux, l’eau et l’électricité.</p>
-    </div>
-    <div class="diff">
-      <div class="quad rv" id="quad"></div>
-      <div>
-        <div class="inno">
-          <div class="card rv"><span class="n">01</span><h3>L’eau vérifie l’électricité</h3><p>Les SRM viennent de réunir les deux compteurs du même logement. L’un sert de témoin à l’autre, sans rien installer.</p></div>
-          <div class="card rv d1"><span class="n">02</span><h3>Sans compteur intelligent</h3><p>Il lit les relevés que les SRM ont déjà. Les outils du marché attendent des compteurs prévus entre 2027 et 2030.</p></div>
-          <div class="card rv"><span class="n">03</span><h3>Chaque ligne expliquée</h3><p>Des raisons en clair, vérifiables sur place. Puis il apprend de chaque contrôle saisi.</p></div>
-          <div class="card rv d1"><span class="n">04</span><h3>Des signaux marocains</h3><p>Seuils de 150 kWh, 12 m³ et 100 DH, résidences d’été, codes des releveurs. Réglé et mesuré sur des factures du Maroc.</p></div>
-          <div class="card rv"><span class="n">05</span><h3>De l’alerte au recouvrement</h3><p>Liste, fiche, tournée, résultat, régularisation&nbsp;: tout le métier du contrôle.</p></div>
-          <div class="card rv d1"><span class="n">06</span><h3>Hébergé au Maroc</h3><p>Chez le distributeur ou dans un cloud marocain. Les données ne sortent pas.</p></div>
-        </div>
-        <div class="moat rv"><span class="mono">Ce qui ne se copie pas</span><p>Les résultats de contrôles marocains accumulés, et l’intégration à la facturation de chaque SRM.</p></div>
-      </div>
-    </div>
-    <div class="human rv">
-      <q>Les équipes de contrôle sont nos <em>utilisatrices</em>, pas nos concurrentes.</q>
-      <p class="muted" style="max-width:36ch">Nous n’avons trouvé aucun acteur marocain qui détecte les pertes commerciales à partir des factures (recherche non exhaustive).</p>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== 8. OFFRE -->
-<section class="sec t-chaux" id="offre" data-theme="light">
-  <div class="wrap">
-    <div class="head">
-      <p class="tag rv"><span class="w"></span>L’offre</p>
-      <h2 class="wide rv d1">Le distributeur ne paie que si l’outil fait mieux.</h2>
-    </div>
-    <div class="offer">
-      <div class="card rv">
-        <div class="step"><b>1</b><span class="dur">2 à 3 mois</span></div>
-        <h3>Test gratuit</h3>
-        <p class="price">0 DH</p>
-        <p>Un fichier à ouvrir chez vous, sur vos factures. La liste sort tout de suite, sans contrôle passé. Si vous en avez, l’outil mesure combien de fraudes il aurait trouvées face à votre méthode. Les données ne sortent pas.</p>
-        <p style="margin-top:14px"><a class="lnk" href="diagnostic/">Essayer hors ligne, dès maintenant</a></p>
-      </div>
-      <div class="card rv d1">
-        <div class="step"><b>2</b><span class="dur">3 à 6 mois</span></div>
-        <h3>Pilote payé au résultat</h3>
-        <p class="price">150 000 DH <span style="font-size:18px;letter-spacing:0">si le pilote réussit</span></p>
-        <p>La moitié des contrôles vient de l’outil, l’autre de la méthode habituelle&nbsp;: un groupe témoin. Si l’outil ne fait pas mieux, vous ne payez rien. Les critères de réussite sont fixés avec vous et signés avant de commencer.</p>
-      </div>
-      <div class="card rv d2">
-        <div class="step"><b>3</b><span class="dur">Une fois le gain prouvé</span></div>
-        <h3>Abonnement</h3>
-        <p class="price">5 DH <span style="font-size:18px;letter-spacing:0">par compte suivi et par an</span></p>
-        <p>Pour 100 000 comptes, il est remboursé dès 56 fraudes de plus par an, avec les hypothèses du calcul ci-dessus. Puis des modules en plus, comme l’application du contrôleur.</p>
-      </div>
-    </div>
-    <div class="norisk rv"><span>Aucun matériel</span><span>Aucun risque pour le distributeur</span><span>Un gain mesuré contre un groupe témoin</span><span>Données hébergées au Maroc</span></div>
-
-    <div class="market">
-      <div class="map rv" id="map"><div class="map-tip" id="map-tip"></div></div>
-      <div>
-        <p class="tag rv"><span class="w"></span>Pour qui</p>
-        <h3 class="rv d1" style="font-size:clamp(28px,3vw,40px);margin-bottom:26px;letter-spacing:-0.03em">Les 12 SRM d’abord, puis au-delà.</h3>
-        <ul class="seg-list">
-          <li class="rv"><span class="w">Dès 2027</span><div><h3>Les 12 SRM du Maroc</h3><p>L’eau et l’électricité ensemble, dès le premier jour. Environ 11,7 millions d’abonnés à l’électricité. En safran sur la carte&nbsp;: les premières régions visées.</p></div></li>
-          <li class="rv d1"><span class="w">Dès 2027</span><div><h3>Les fabricants de compteurs</h3><p>Notre moteur en module d’analyse, sous licence, dans leurs offres aux SRM.</p></div></li>
-          <li class="rv d2"><span class="w">À tester</span><div><h3>L’État, qui paie les factures de moins de 100 DH</h3><p>Repérer les factures anormalement tassées sous le seuil.</p></div></li>
-          <li class="rv d3"><span class="w">Dès 2029</span><div><h3>L’Afrique francophone</h3><p>Missions financées par les bailleurs, puis abonnements. Au Sénégal et au Cameroun, la fraude électrique se chiffre en dizaines de milliards de FCFA par an.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== 8 bis. OPTION SATELLITE -->
-<!-- Styles : assets/css/satellite.css. Code : assets/js/satellite.js. Données : assets/js/satellite-donnees.js (des carrés de 250 m, aucune position). -->
-<section class="sec t-nuit" id="satellite" data-theme="dark">
-  <div class="wrap">
-    <div class="head">
-      <p class="tag rv"><span class="w"></span>En option · vue satellite</p>
-      <h2 class="wide rv d1">Un bâtiment sans contrat n’a pas de facture. Il se voit du ciel.</h2>
-      <p class="lede rv d2">Notre outil part des factures&nbsp;: un bâtiment raccordé sans contrat lui échappe. Cette option le cherche autrement. Elle repère les bâtiments récents sur des images satellite publiques, les compare à vos points de livraison, puis organise les visites.</p>
-    </div>
-    <div class="carto rv">
-      <div class="seg s-mode" role="group" aria-label="Choisir une étape">
-        <button type="button" data-m="avant" aria-pressed="true">1. Repérer</button>
-        <button type="button" data-m="croise" aria-pressed="false">2. Comparer</button>
-        <button type="button" data-m="tour" aria-pressed="false">3. Visiter</button>
-      </div>
-      <div class="carto-g">
-        <div class="carte" id="sat-carte">
-          <p class="c-etat" id="sat-etat">Chargement des images…</p>
-          <canvas id="sat-canvas" tabindex="0" role="img" aria-label="Marrakech vue par satellite en 2017 et en 2025"></canvas>
-          <div class="c-an g" data-avant>2017</div><div class="c-an d" data-avant>2025</div>
-          <div class="c-an f" id="sat-fictif" hidden>Exemple fictif</div>
-          <div class="c-volet" id="sat-volet" data-avant role="slider" tabindex="0" aria-label="Séparation entre l’image de 2017 et celle de 2025" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M8 1L2 7l6 6M18 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="c-zoom"><button type="button" id="sat-plus" aria-label="Agrandir la carte">+</button><button type="button" id="sat-moins" aria-label="Réduire la carte">−</button></div>
-          <div class="c-bulle" id="sat-bulle" hidden></div>
-        </div>
-        <div class="carto-t">
-          <div data-p="avant">
-            <div class="gros num" data-n="total">2 408</div>
-            <p><b>bâtiments récents repérés</b>, sur <span data-n="analyses">141 938</span> analysés à Marrakech. Ils font au moins 100&nbsp;m² et n’apparaissent pas sur les images de 2017.</p>
-            <p class="small muted">Glissez la poignée pour comparer 2017 et 2025.</p>
-            <div class="lieux" role="group" aria-label="Aller à un endroit"><button type="button" class="chip" data-z="0">Un quartier neuf</button><button type="button" class="chip" data-z="1">Un golf bâti</button><button type="button" class="chip" data-z="2">Toute la ville</button></div>
-            <label class="coche"><input type="checkbox" id="sat-montrer" checked> Montrer les bâtiments repérés</label>
-            <div data-carres>
-              <p class="echelle"><span><i style="opacity:.4"></i>1 ou 2</span><span><i style="opacity:.7"></i>3 à 9</span><span><i></i>10 et plus</span></p>
-              <p class="small muted" style="margin-top:8px">Bâtiments récents par carré de 250&nbsp;m. Nous ne publions pas leur position exacte.</p>
-            </div>
-          </div>
-          <div data-p="croise" hidden>
-            <div class="gros num" data-n="avoir">241</div>
-            <p><b>bâtiments sans point de livraison à côté</b><span data-fictif>, dans cet exemple</span>. En safran, ceux à vérifier&nbsp;; en gris, ceux qui ont un point à proximité.</p>
-            <p class="exemple" data-fictif><b>Exemple fictif.</b> Les points de livraison<span data-carres> et les positions affichées</span> sont inventés. Chez vous, ce sont vos vrais points qui servent.</p>
-            <p class="small muted">Un bâtiment sans contrat apparent n’est pas une fraude. Il peut être vide, en chantier, ou alimenté par un compteur placé plus loin.</p>
-          </div>
-          <div data-p="tour" hidden>
-            <div class="seg s-liste" role="group" aria-label="Choisir la liste à visiter"><button type="button" data-q="avoir" aria-pressed="true">À vérifier</button><button type="button" data-q="mesure" aria-pressed="false">100 au hasard</button></div>
-            <p class="small muted" id="sat-note"></p>
-            <div class="range"><div class="range-top"><label for="sat-eq">Équipes</label><output id="sat-eq-o" for="sat-eq">2</output></div><input type="range" id="sat-eq" min="1" max="6" value="2"></div>
-            <div class="range"><div class="range-top"><label for="sat-vpj">Visites par équipe et par jour</label><output id="sat-vpj-o" for="sat-vpj">20</output></div><input type="range" id="sat-vpj" min="5" max="40" value="20"></div>
-            <div class="volumes" aria-live="polite"><div class="fort"><b class="num" id="sat-jours"></b><span id="sat-jours-t"></span></div><div><b class="num" id="sat-km"></b><span id="sat-km-t"></span></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="trust">
-      <div class="card rv">
-        <h3>Ce que vous recevez</h3>
-        <ul>
-          <li><b>Une liste à vérifier</b>, avec la position, la surface et la distance au point de livraison le plus proche.</li>
-          <li><b>Des tournées</b> par équipe et par jour. Le même calcul peut organiser vos contrôles de compteurs.</li>
-          <li><b>Une fiche de visite</b> à quatre réponses&nbsp;: contrat existant, occupé sans contrat, vide ou en chantier, pas un bâtiment.</li>
-        </ul>
-      </div>
-      <div class="card rv d1">
-        <h3>Un jour de test avant tout</h3>
-        <p class="small">Nous comparons d’abord 100 points de votre fichier à leur position réelle. Au-delà de 5 mètres d’erreur, l’option s’arrête là. Voici pourquoi&nbsp;: la part des signalements justes, dans un essai fictif et favorable où un bâtiment sur dix n’a pas de contrat.</p>
-        <div class="mini">
-          <div class="m"><span>3 m d’erreur</span><b class="num">93 %</b><i style="--w:93%"></i></div>
-          <div class="m"><span>5 m d’erreur</span><b class="num">70 %</b><i style="--w:70%"></i></div>
-          <div class="r"><span>10 m d’erreur</span><b class="num">34 %</b><i style="--w:34%"></i></div>
-          <div class="h"><span>20 m d’erreur</span><b class="num">18 %</b><i style="--w:18%"></i></div>
-        </div>
-      </div>
-      <div class="card honest rv d2">
-        <h3>Les limites</h3>
-        <ul>
-          <li><b>Pas encore essayé avec une SRM.</b> Le repérage tourne sur de vraies images, mais il est automatique et se trompe parfois. Cent visites tirées au hasard mesurent son taux d’erreur chez vous.</li>
-          <li><b>Un immeuble compte pour un.</b> S’il a un contrat, les logements sans contrat à l’intérieur ne se voient pas.</li>
-          <li><b>Vos points de livraison sont des données personnelles</b>&nbsp;: ils restent chez vous et entrent dans votre formalité CNDP.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="essai rv"><a class="lnk" href="#contact">Essayer l’option sur votre ville</a></p>
-    <p class="src">Images&nbsp;: contient des données Copernicus Sentinel modifiées, 2017 et 2025 (ESA). Contours des bâtiments&nbsp;: Overture Maps Foundation, © les contributeurs d’OpenStreetMap, licence ODbL.<span data-fictif> L’agence placée sur la carte est un exemple.</span> <a href="#sources">Toutes les sources</a></p>
-  </div>
-</section>
-
-<!-- =========================================================== 9. FEUILLE DE ROUTE -->
-<section class="sec t-nuit" id="feuille-de-route" data-theme="dark">
-  <div class="wrap">
-    <div class="head">
-      <p class="tag rv"><span class="w"></span>La feuille de route</p>
-      <h2 class="wide rv d1">Du moteur de détection à l’ERP du contrôle.</h2>
-      <p class="lede rv d2">Nous ne vendons pas un algorithme, mais l’outil de travail du service contrôle. Nous commençons par la liste des compteurs à contrôler, parce que le gain se mesure en quelques mois.</p>
-    </div>
-    <div class="arch">
-      <div class="col rv"><span class="mono">Les données</span><h3>Ce que la SRM a</h3><ul>
-        <li><i></i><span>Factures d’eau et d’électricité</span></li>
-        <li><i></i><span>Résultats des contrôles</span></li>
-        <li class="todo"><i></i><span>Postes de quartier</span><em>2027</em></li>
-        <li class="todo opt"><i></i><span>Bâtiments par satellite</span><em>option</em></li>
-        <li class="todo"><i></i><span>Logiciel de facturation</span><em>2027</em></li>
-        <li class="todo"><i></i><span>Compteurs intelligents</span><em>demain</em></li>
-      </ul></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="col rv d1"><span class="mono">Le moteur</span><h3>Ce que l’outil calcule</h3><ul>
-        <li><i></i><span>Eau et électricité comparées</span></li>
-        <li><i></i><span>Compteurs à voir, avec leurs raisons</span></li>
-        <li><i></i><span>Apprentissage sur vos contrôles</span></li>
-        <li><i></i><span>Anomalies de facturation</span></li>
-        <li><i></i><span>Seuils 150 kWh, 12 m³, 100 DH</span></li>
-        <li class="todo"><i></i><span>Bilan par poste</span><em>2027</em></li>
-        <li class="todo opt"><i></i><span>Bâtiments sans contrat</span><em>option</em></li>
-      </ul></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="col erp rv d2"><span class="mono">L’ERP du contrôle</span><h3>L’outil des équipes</h3><ul>
-        <li><i></i><span>Liste classée et fiches</span></li>
-        <li><i></i><span>Fiche terrain Excel</span></li>
-        <li><i></i><span>Test à l’aveugle</span></li>
-        <li class="todo"><i></i><span>Tournées par équipe</span><em>2027</em></li>
-        <li class="todo"><i></i><span>Application mobile</span><em>2027</em></li>
-        <li class="todo"><i></i><span>Itinéraires optimisés</span><em>2027</em></li>
-        <li class="todo"><i></i><span>Recouvrement des fraudes</span><em>2028</em></li>
-        <li class="todo"><i></i><span>Pilotage du rendement</span><em>2028</em></li>
-      </ul></div>
-    </div>
-    <p class="arch-loop rv"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13a8 8 0 1 1-2.3-5.6M21 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chaque résultat de contrôle améliore la liste du mois suivant.</p>
-    <div class="legend"><span><i></i>Déjà dans le prototype</span><span><i class="o"></i>À construire, avec l’année prévue</span><span><i class="o opt"></i>Option&nbsp;: <a href="#satellite">à essayer avec une première SRM</a></span></div>
-
-    <div class="horizon">
-      <ol>
-        <li class="rv"><div class="y"><small>Aujourd’hui</small>2026</div><h3>L’outil et sa preuve</h3><p>Méthode mesurée sur 3,6 millions de factures marocaines. Outil prêt à essayer. Société en cours de constitution.</p></li>
-        <li class="rv d1"><div class="y"><small>Objectif</small>2027</div><h3>Une première SRM</h3><p>Test gratuit sur ses factures, puis pilote avec groupe témoin. Application mobile du contrôleur.</p></li>
-        <li class="rv d2"><div class="y"><small>Objectif</small>2028</div><h3>Le premier abonnement</h3><p>Qualité de facturation et recouvrement chez le même client.</p></li>
-        <li class="rv d3"><div class="y"><small>Objectif</small>2029</div><h3>Au-delà des SRM</h3><p>Licence pour les fabricants de compteurs. Première mission à l’export.</p></li>
-        <li class="rv d4"><div class="y"><small>Objectif</small>2031</div><h3>6 SRM, 3 M de comptes</h3><p>L’ERP complet des pertes, et l’Afrique francophone.</p></li>
-      </ol>
-      <p class="src">Ce sont des objectifs, pas des promesses&nbsp;: tout dépend d’une première SRM qui passe du pilote à l’abonnement.</p>
-    </div>
-  </div>
-</section>
-
 <!-- =========================================================== 10. ÉQUIPE -->
 <section class="sec t-sable" id="equipe" data-theme="light">
   <div class="wrap">
@@ -656,54 +639,29 @@
         <p>Ingénieur en modélisation et architecte de modèles, avec une expérience en détection de fraude.</p>
         <p class="in-proj"><b>Dans le projet&nbsp;:</b> la relation avec les SRM et les partenaires.</p>
       </article>
-      <article class="card person adv rv d2">
-        <div class="badge"><svg aria-hidden="true"><use href="#khatam" fill="#F2A93B"/></svg><b>+</b></div>
-        <div><h3>Un conseiller, recherché</h3><p class="role">Expertise terrain</p></div>
-        <p>Nous cherchons un ancien cadre de la distribution d’eau ou d’électricité.</p>
-        <p class="in-proj"><b>Dans le projet&nbsp;:</b> accompagnement, expertise métier et connaissance du terrain.</p>
-      </article>
     </div>
     <div class="eq rv">
       <span class="chip">L’IA appliquée à l’énergie</span><span class="op">+</span><span class="chip">La détection de fraude</span><span class="op">=</span><span class="chip on">Chasseur de pertes</span>
     </div>
-    <dl class="facts-co rv">
-      <div><dt>Société</dt><dd>SARL en cours de constitution, au Maroc</dd></div>
-      <div><dt>Démarrage du projet</dt><dd>15 septembre 2026</dd></div>
-      <div><dt>Stade</dt><dd>Outil prêt à essayer, prototype en ligne</dd></div>
-      <div><dt>Prochaine étape</dt><dd>Un test gratuit avec une première SRM</dd></div>
-    </dl>
+    <p class="plus-loin rv"><a class="lnk" href="projet/">Notre place, nos marchés et la feuille de route</a></p>
   </div>
 </section>
 
-<!-- =========================================================== 11. VOIR -->
-<section class="sec t-nuit" id="voir" data-theme="dark">
-  <div class="zellige" aria-hidden="true" style="-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)"><svg><rect width="100%" height="100%" fill="url(#zel)"/></svg></div>
-  <div class="wrap">
+<!-- =========================================================== 11. QUESTIONS -->
+<section class="sec t-nuit" id="questions" data-theme="dark">
+  <div class="wrap faq">
     <div class="head">
-      <p class="tag rv"><span class="w"></span>Voir et essayer</p>
-      <h2 class="wide rv d1">Regardez-le travailler. Puis essayez-le chez vous.</h2>
+      <p class="tag rv"><span class="w"></span>Questions fréquentes</p>
+      <h2 class="rv d1">Ce que votre direction va demander.</h2>
     </div>
-    <div class="voir">
-      <div class="proto rv">
-        <div><p class="mono">Le prototype · en ligne</p><h3 style="margin-top:8px">Sur de vraies factures de M’diq</h3></div>
-        <a class="browser" href="prototype/" target="_blank" rel="noopener" aria-label="Ouvrir le prototype dans un nouvel onglet">
-          <div class="bar"><i></i><i></i><i></i><span>chasseurdepertes.github.io/prototype</span></div>
-          <img src="assets/img/prototype.webp" alt="Écran du prototype : sur 396 compteurs à zéro, 65 méritent une visite, puis la liste des compteurs à contrôler avec leurs raisons" width="1920" height="1200" loading="lazy">
-        </a>
-        <div><p>Un logement sur cinq de la province&nbsp;: 675 756 factures, 13 756 contrats. La liste des compteurs à voir, leurs raisons, les courbes, la fiche terrain. Il s’ouvre en quelques secondes, sans installation.</p>
-        <a class="btn btn-encre" style="margin-top:18px" href="prototype/" target="_blank" rel="noopener">Ouvrir le prototype <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <div class="proto nuit rv d1">
-        <div><p class="mono">L’outil · hors ligne</p><h3 style="margin-top:8px">Sur vos propres factures</h3></div>
-        <ul>
-          <li><b>Un seul fichier</b>, à ouvrir dans Chrome ou Edge.</li>
-          <li><b>Rien ne sort de chez vous.</b> Il marche réseau coupé, et son code est lisible.</li>
-          <li><b>Vos exports tels quels&nbsp;:</b> CSV ou Excel, eau et électricité.</li>
-          <li><b>Aucun contrôle passé n’est nécessaire</b> pour obtenir la liste.</li>
-        </ul>
-        <div><a class="btn btn-safran" href="diagnostic/">Télécharger l’outil</a></div>
-        <img class="vue" src="assets/img/fiche.webp" width="958" height="760" loading="lazy" alt="La fiche d’un client dans l’outil : la raison, ce qu’il faut vérifier sur place, et la courbe de consommation">
-      </div>
+    <div class="faq-l rv d1">
+      <details><summary>Nos données sortent-elles de chez nous&nbsp;?</summary><p>Non. L’outil est un seul fichier, que vous ouvrez dans Chrome ou Edge. Il marche réseau coupé, son code est lisible par votre DSI, et une règle de sécurité interdit au navigateur toute connexion. Fermer l’onglet efface les données.</p></details>
+      <details><summary>Et si l’eau et l’électricité n’ont pas de code commun&nbsp;?</summary><p>C’est le premier point à vérifier, et nous le regardons avec vous à partir des noms de vos colonnes, sans voir de données. Sans ce code, l’outil compare encore chaque compteur à son propre passé. Il perd seulement l’autre compteur du logement&nbsp;: dans nos simulations, il retrouve alors 910 fraudes simulées au lieu de 1 062, pour 5 000 contrôles.</p></details>
+      <details><summary>Faut-il une autorisation de la CNDP&nbsp;?</summary><p>Les factures sont des données personnelles (loi 09-08) et vous en restez responsable. Pendant le test, l’outil tourne chez vous et nous ne voyons aucune donnée. Pour le pilote, une autorisation est probablement nécessaire. Le point est à confirmer avec votre juriste, et nous préparons le dossier avec vous.</p></details>
+      <details><summary>Que se passe-t-il si l’outil se trompe&nbsp;?</summary><p>Un compteur en tête de liste n’est pas une fraude. Il peut être bloqué, déposé, mal relevé ou contourné. L’outil propose, votre agent décide, et aucune sanction ne repose sur ce seul classement. Une visite sur dix, tirée au hasard, mesure ce que l’outil manque.</p></details>
+      <details><summary>Combien de contrôles faut-il pour que ce soit rentable&nbsp;?</summary><p>Environ 10 visites par an pour 100 comptes. Si vous en faites moins, mieux vaut commencer par un périmètre plus petit, comme une agence. Le <a href="#calcul">calcul</a> se règle avec vos chiffres.</p></details>
+      <details><summary>Nos compteurs intelligents arrivent. L’outil sert-il encore&nbsp;?</summary><p>Leur généralisation est prévue entre 2027 et 2030. D’ici là, la facture est la seule donnée que vous avez pour tous vos clients. Lire les relevés des compteurs intelligents fait partie de la <a href="projet/#feuille-de-route">feuille de route</a>.</p></details>
+      <details><summary>Avez-vous déjà un distributeur client&nbsp;?</summary><p>Pas encore. La méthode est mesurée sur 3,6 millions de vraies factures marocaines, publiques. Elles ne disent pas qui fraude, donc seul un essai chez vous donnera votre chiffre. C’est pour cela que le test est gratuit et que le pilote n’est payé que s’il réussit.</p></details>
     </div>
   </div>
 </section>
@@ -715,19 +673,38 @@
       <div>
         <p class="tag rv"><span class="w"></span>Contact</p>
         <h2 class="rv d1">Commençons par un test gratuit sur vos factures.</h2>
-        <p class="lede rv d2">Vous dirigez un service contrôle, une SRM ou un réseau de distribution, vous fabriquez des compteurs, ou vous accompagnez des startups&nbsp;? Écrivez-nous, nous répondons vite.</p>
+        <p class="lede rv d2">Dites-nous qui vous êtes et ce que vous voulez voir. Le message s’écrit tout seul, vous l’envoyez depuis votre messagerie. Ce site n’enregistre rien.</p>
+        <div class="people rv d2">
+          <a class="pcard" data-u="moussaaboualijane" data-d="gmail.com" href="#contact"><div><b>Moussaab Oualijane</b><span>Gérant, à Casablanca · <span class="em">moussaaboualijane [at] gmail.com</span></span></div><span class="arr" aria-hidden="true">→</span></a>
+          <a class="pcard" data-u="aminenachit100" data-d="gmail.com" href="#contact"><div><b>Amine Nachit</b><span>Directeur technique · <span class="em">aminenachit100 [at] gmail.com</span></span></div><span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="people rv d2">
-        <a class="pcard" data-u="aminenachit100" data-d="gmail.com" href="#contact"><div><b>Amine Nachit</b><span>Directeur technique · <span class="em">aminenachit100 [at] gmail.com</span></span></div><span class="arr" aria-hidden="true">→</span></a>
-        <a class="pcard" data-u="moussaaboualijane" data-d="gmail.com" href="#contact"><div><b>Moussaab Oualijane</b><span>Gérant · <span class="em">moussaaboualijane [at] gmail.com</span></span></div><span class="arr" aria-hidden="true">→</span></a>
-      </div>
+      <form class="ecrire rv d2" id="ecrire">
+        <label for="q-qui">Vous êtes</label>
+        <select id="q-qui">
+          <optgroup label="Une SRM">
+            <option>SRM Rabat-Salé-Kénitra</option><option>SRM Casablanca-Settat</option><option>SRM Marrakech-Safi</option><option>SRM Fès-Meknès</option><option>SRM Tanger-Tétouan-Al Hoceïma</option><option>SRM Souss-Massa</option><option>SRM Oriental</option><option>SRM Béni Mellal-Khénifra</option><option>SRM Drâa-Tafilalet</option><option>SRM Guelmim-Oued Noun</option><option>SRM Laâyoune-Sakia El Hamra</option><option>SRM Dakhla-Oued Ed-Dahab</option>
+          </optgroup>
+          <optgroup label="Autre">
+            <option value="une entreprise de contrôle">Une entreprise de contrôle</option><option value="un fabricant de compteurs">Un fabricant de compteurs</option><option value="un programme ou un investisseur">Un programme ou un investisseur</option><option value="autre">Autre</option>
+          </optgroup>
+        </select>
+        <fieldset><legend>Vous voulez</legend>
+          <label><input type="checkbox" name="v" value="un test gratuit sur nos factures" checked><span>Un test gratuit</span></label>
+          <label><input type="checkbox" name="v" value="une démonstration de l’outil"><span>Une démonstration</span></label>
+          <label><input type="checkbox" name="v" value="un essai de la vue satellite sur notre ville"><span>La vue satellite</span></label>
+        </fieldset>
+        <label for="q-txt">Votre message</label>
+        <textarea id="q-txt" rows="8"></textarea>
+        <div class="ecrire-b"><button class="btn btn-encre" type="submit">Ouvrir ma messagerie</button><button class="btn btn-ghost" type="button" id="q-copier">Copier le message</button></div>
+        <p class="ecrire-r" id="q-etat" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- =========================================================== PIED DE PAGE -->
 <footer class="site-foot" id="pied">
   <div class="wrap">
     <div class="foot-top">
@@ -736,29 +713,31 @@
         <p>Nous aidons les distributeurs d’eau et d’électricité sans compteurs intelligents à trouver leurs pertes, avec les factures qu’ils ont déjà.</p>
       </div>
       <div>
-        <h4>Découvrir</h4>
+        <h3>Découvrir</h3>
         <ul>
           <li><a href="prototype/" target="_blank" rel="noopener">Le prototype en ligne ↗</a></li>
           <li><a href="diagnostic/">L’outil à essayer sur vos factures</a></li>
           <li><a href="#calcul">Le calcul pour votre réseau</a></li>
+          <li><a href="#questions">Les questions fréquentes</a></li>
+          <li><a href="assets/doc/par-quels-compteurs-commencer.pdf">La page à transmettre (PDF)</a></li>
           <li><a href="#sources" id="open-sources">Les sources des chiffres</a></li>
         </ul>
       </div>
       <div>
-        <h4>La société</h4>
+        <h3>Le projet</h3>
         <ul>
           <li><a href="#equipe">L’équipe</a></li>
           <li><a href="#offre">L’offre</a></li>
           <li><a href="#satellite">L’option satellite</a></li>
-          <li><a href="#feuille-de-route">La feuille de route</a></li>
+          <li><a href="projet/">Notre place, la feuille de route</a></li>
           <li><a href="#contact">Nous écrire</a></li>
         </ul>
       </div>
     </div>
     <details class="sources" id="sources">
-      <summary>Sources des chiffres <span>24 sources, consultées en décembre 2026</span></summary>
+      <summary>Sources des chiffres <span>26 sources, consultées en décembre 2026</span></summary>
       <div class="src-cols">
-        <div><h5>MAROC · LES SRM ET L’ÉTAT</h5><ol>
+        <div><h4>MAROC · LES SRM ET L’ÉTAT</h4><ol>
           <li><a href="https://fr.le360.ma/economie/objectifs-investissements-financement-le-detail-des-missions-assignees-aux-societes-regionales_MRSNYBBJFZAOHEDAZIACUQHRTQ/" target="_blank" rel="noopener">Objectifs du contrat type des SRM</a> · Le360, mai 2024</li>
           <li><a href="https://lematin.ma/economie/eau-electricite-les-srm-mobilisent-1344mmdh-dinvestissements-dici-2030/373217" target="_blank" rel="noopener">Rendements et investissements des SRM</a> · Le Matin, oct. 2026</li>
           <li><a href="https://telquel.ma/instant-t/2026/06/03/rabat-sale-kenitra-1-199-cas-de-fraude-sur-le-reseau-electrique-detectes-par-la-srm_1992303/" target="_blank" rel="noopener">1 199 fraudes à la SRM Rabat-Salé-Kénitra</a> · TelQuel, juin 2026</li>
@@ -773,7 +752,7 @@
           <li><a href="https://medias24.com/2026/01/29/la-cour-des-comptes-alerte-leau-dessalee-reste-trop-chere-au-maroc-1619057/" target="_blank" rel="noopener">Coût du dessalement, Cour des comptes</a> · Médias24, janv. 2026</li>
           <li><a href="https://fr.hespress.com/498263-srm-le-cese-alerte-sur-les-defis-de-la-viabilite-financiere.html" target="_blank" rel="noopener">Le CESE sur la viabilité des SRM</a> · Hespress, nov. 2026</li>
         </ol></div>
-        <div><h5>AILLEURS</h5><ol start="14">
+        <div><h4>AILLEURS</h4><ol start="14">
           <li><a href="https://www.endesa.com/en/press/press-room/news/customers/artificial-intelligence-inspections-against-electrical-fraud" target="_blank" rel="noopener">Endesa&nbsp;: l’IA dans les inspections</a> · Endesa, 2021</li>
           <li><a href="https://bestpractice.ai/ai-use-cases/case-studies/energy-utilities/enel-improved-the-average-energy-recovered-per-non-technical-loss-inspection-by-70-in-italy-and-more-than-300-in-spain-using-machine-learning" target="_blank" rel="noopener">Enel et C3&nbsp;: énergie récupérée</a> · Best Practice AI</li>
           <li><a href="https://sew.ai/node/735" target="_blank" rel="noopener">Rachat de CHOICE Technologies par SEW</a> · SEW</li>
@@ -782,27 +761,28 @@
           <li><a href="https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/mapping-mission-300-the-digital-levers-in-national-energy-compacts/" target="_blank" rel="noopener">Mission 300 et les distributeurs</a> · GSMA</li>
           <li><a href="https://snrtnews.com/fr/article/fes-inauguration-dune-nouvelle-ligne-de-production-de-compteurs-electriques-intelligents" target="_blank" rel="noopener">Zinco et Hexing&nbsp;: compteurs à Fès</a> · SNRT News, févr. 2025</li>
         </ol></div>
-        <div><h5>DONNÉES</h5><ol start="21">
+        <div><h4>DONNÉES</h4><ol start="21">
           <li><a href="https://doi.org/10.17632/tnbp6hwp78.1" target="_blank" rel="noopener">Transactional records for water and electricity consumption in M’diq province, Morocco</a> · Safouane Boudakkou, Université Abdelmalek Essaâdi, Mendeley Data, 2025, licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a></li>
           <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Carte des régions</a> · © les contributeurs d’OpenStreetMap</li>
-          <li><a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Contours des bâtiments de Marrakech</a> · Overture Maps Foundation, © les contributeurs d’OpenStreetMap, déc. 2026, licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a></li>
-          <li><a href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" target="_blank" rel="noopener">Images satellite de Marrakech</a> · contient des données Copernicus Sentinel-2 modifiées, étés 2017 et 2025, ESA</li>
+          <li><a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Contours des bâtiments</a> · Overture Maps Foundation, © les contributeurs d’OpenStreetMap, déc. 2026, licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a></li>
+          <li><a href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" target="_blank" rel="noopener">Images satellite et radar</a> · contient des données Copernicus Sentinel-1 et Sentinel-2 modifiées, étés 2017 à 2026, ESA</li>
+          <li><a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noopener">Carte de contrôle ESA WorldCover 2021</a> · © ESA WorldCover project, données Copernicus Sentinel modifiées, licence CC BY 4.0</li>
+          <li><a href="https://livingatlas.arcgis.com/landcover/" target="_blank" rel="noopener">Carte de contrôle Esri Land Cover, 2017 à 2023</a> · Impact Observatory, Microsoft et Esri, licence CC BY 4.0</li>
         </ol>
         <p class="small" style="color:var(--brume);margin-top:16px">Nous avons remis en état les volumes abîmés à l’export, retiré les montants du prototype et refait tous les codes au hasard. L’auteur et son université n’ont pas relu nos résultats. Avant décembre 2026, nos essais portaient sur des données publiques tunisiennes&nbsp;: ces factures marocaines les remplacent.</p></div>
       </div>
     </details>
     <div class="legal">
       <p>© 2026 Chasseur de pertes · SARL en cours de constitution, Maroc. Projet démarré le 15 septembre 2026.</p>
-      <p>Ce site ne dépose aucun cookie et ne mesure pas votre visite.</p>
+      <p>Ce site ne dépose aucun cookie, ne mesure pas votre visite et n’appelle aucun autre site.</p>
     </div>
     <div class="foot-line" aria-hidden="true"><svg viewBox="0 0 1600 60" preserveAspectRatio="xMidYMid slice"><path id="foot-path" fill="none" stroke="#F2A93B" stroke-width="2.5" stroke-linejoin="round" opacity=".55"/></svg></div>
   </div>
 </footer>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/map.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/satellite-donnees.js"></script>
-<script src="assets/js/satellite.js"></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/satellite/villes.js" defer></script>
+<script src="assets/js/satellite.js" defer></script>
 </body>
 </html>

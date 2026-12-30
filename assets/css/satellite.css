@@ -1,17 +1,22 @@
 /* Chasseur de pertes : option satellite. Tout est limité à #satellite ; seule exception, la dernière règle, pour le menu.
    Utilise les variables et les classes de site.css (.seg, .chip, .card, .trust, .mini, .range). */
 #satellite [hidden] { display: none !important; }
-#satellite + .sec { border-top: 1px solid rgba(244,237,225,.13); }
 
 /* carte et panneau */
 #satellite .carto { display: grid; gap: 18px; }
-#satellite .s-mode { justify-self: start; }
+#satellite .villes { display: flex; flex-wrap: wrap; gap: 8px; }
+#satellite .chip { background: transparent; color: inherit; cursor: pointer; min-height: 42px; transition: border-color .2s, background .2s, color .2s; }
+#satellite .chip:hover { border-color: var(--safran); }
+#satellite .chip[aria-pressed="true"] { background: var(--safran); border-color: var(--safran); color: var(--encre); }
+#satellite .s-mode { align-self: start; justify-self: stretch; display: flex; }
+#satellite .s-mode button { flex: 1; padding: 10px 6px; }
 #satellite .carto-g { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr); background: var(--nuit2); border: 1px solid var(--card-line); border-radius: 24px; overflow: hidden; }
-#satellite .carte { position: relative; min-height: clamp(400px, 46vw, 620px); background: #0B1226; overflow: hidden; user-select: none; -webkit-user-select: none; }
+#satellite .carte { position: relative; min-height: clamp(440px, 50vw, 700px); background: #0B1226; overflow: hidden; user-select: none; -webkit-user-select: none; }
 #satellite .carte canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 #satellite .carte canvas:active { cursor: grabbing; }
 #satellite .carte canvas:focus-visible { outline-offset: -4px; }
-#satellite .c-etat { position: absolute; inset: 0; margin: 0; padding: 20px; display: grid; place-items: center; text-align: center; color: var(--brume); font-size: 15px; pointer-events: none; }
+#satellite .carte canvas { transition: opacity .25s; } #satellite .carte.attend canvas { opacity: .25; }
+#satellite .c-etat { z-index: 1; position: absolute; inset: 0; margin: 0; padding: 20px; display: grid; place-items: center; text-align: center; color: var(--brume); font-size: 15px; pointer-events: none; }
 #satellite .c-volet { position: absolute; top: 0; bottom: 0; left: 50%; width: 48px; margin-left: -24px; cursor: ew-resize; touch-action: pan-y; }
 #satellite .c-volet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--safran); }
 #satellite .c-volet span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: var(--safran); color: var(--encre); display: grid; place-items: center; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
@@ -26,12 +31,26 @@
 #satellite .c-zoom button[aria-disabled="true"] { background: rgba(15,24,48,.6); color: rgba(244,237,225,.45); cursor: default; }
 #satellite .c-bulle { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: var(--chaux); color: var(--encre); border-radius: 8px; padding: 7px 11px; font-size: 14px; font-weight: 600; pointer-events: none; white-space: nowrap; }
 
-#satellite .carto-t { padding: clamp(22px, 2.6vw, 34px); display: grid; align-content: center; }
-#satellite .carto-t > div { display: grid; gap: 18px; align-content: center; }
-#satellite .gros { font-family: var(--f-display); font-weight: 800; font-size: clamp(60px, 6.4vw, 92px); letter-spacing: -0.05em; line-height: .9; color: var(--safran); }
+#satellite .carto-t { padding: clamp(20px, 2.2vw, 30px); display: grid; grid-template-rows: auto 1fr; gap: 24px; }
+#satellite .pan { display: grid; gap: 18px; align-content: center; }
+#satellite .pan p { font-size: 16.5px; line-height: 1.5; } #satellite .pan .small { font-size: 14.5px; }
+#satellite .gros { font-family: var(--f-display); font-weight: 800; font-size: clamp(56px, 5.8vw, 84px); letter-spacing: -0.05em; line-height: .95; color: var(--safran); margin-bottom: 8px; }
+#satellite .gros small { font-size: .42em; letter-spacing: -0.02em; margin-left: .18em; }
+#satellite .c-an { transition: opacity .2s; }
 #satellite .lieux { display: flex; flex-wrap: wrap; gap: 8px; }
-#satellite .lieux .chip { background: transparent; color: inherit; cursor: pointer; min-height: 40px; }
-#satellite .lieux .chip:hover { border-color: var(--safran); }
+
+/* année d'apparition */
+#satellite .annees { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0 12px; }
+#satellite .an-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; min-height: 34px; }
+#satellite .an-h b { color: var(--safran); font-size: 17px; }
+#satellite .lire { border: 0; background: transparent; color: var(--safran); font-weight: 700; font-size: 14.5px; cursor: pointer; padding: 8px 0; white-space: nowrap; }
+#satellite .lire:hover { text-decoration: underline; text-underline-offset: 3px; }
+#satellite .an-b { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; height: 98px; margin-top: 6px; }
+#satellite .an-b button { border: 0; background: transparent; padding: 0; cursor: pointer; display: grid; grid-template-rows: 1fr 20px; min-width: 0; color: var(--brume); }
+#satellite .an-b i { align-self: end; display: block; border-radius: 4px 4px 0 0; background: rgba(174,183,206,.32); transition: background .2s; }
+#satellite .an-b span { font-family: var(--f-mono); font-size: 12px; line-height: 20px; text-align: center; border-top: 1px solid rgba(244,237,225,.25); }
+#satellite .an-b .on i { background: var(--safran); } #satellite .an-b .on { color: var(--chaux); }
+#satellite .an-b button:hover i { background: #ffd08a; }
 #satellite .coche { display: flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; }
 #satellite .coche input { width: 20px; height: 20px; accent-color: var(--safran); }
 #satellite .echelle { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--brume); }
@@ -48,15 +67,18 @@
 
 #satellite .trust .small { color: var(--brume); }
 #satellite .mini .m span { font-weight: 600; }
-#satellite .essai { margin-top: 28px; }
+#satellite .trust.quatre { grid-template-columns: 1fr 1fr; }
+#satellite .essai { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 
-/* sur grand écran, les trois panneaux occupent la même place : la carte ne change pas de taille d'une étape à l'autre */
-@media (min-width: 961px) {
-  #satellite .carto-t > div { grid-area: 1 / 1; }
-  #satellite .carto-t > div[hidden] { display: grid !important; visibility: hidden; }
+@media (max-width: 960px) {
+  #satellite .trust.quatre { grid-template-columns: minmax(0, 1fr); }
+  #satellite .carto-g { grid-template-columns: minmax(0, 1fr); } #satellite .carte { min-height: 0; height: min(440px, 62vh); }
 }
-@media (max-width: 960px) { #satellite .carto-g { grid-template-columns: minmax(0, 1fr); } #satellite .carte { min-height: 0; height: min(420px, 62vh); } }
-@media (max-width: 600px) { #satellite .s-mode { justify-self: stretch; } #satellite .s-mode button { flex: 1; padding: 11px 6px; } }
+@media (max-width: 640px) {
+  #satellite .villes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 3px var(--pad); }
+  #satellite .villes::-webkit-scrollbar { display: none; }
+  #satellite .villes .chip { white-space: nowrap; flex-shrink: 0; }
+  #satellite .s-mode button { padding: 11px 2px; font-size: 14.5px; white-space: nowrap; }
+  #satellite .lieux .chip { padding-left: 12px; padding-right: 12px; font-size: 14px; }
+}
 @media print { #satellite .c-zoom { display: none; } #satellite .carto-g { break-inside: avoid; } }
-/* Entre 1081 et 1199 px, un lien de plus ferait passer le menu sur deux lignes : il reste dans le rail et le menu mobile. */
-@media (min-width: 1081px) and (max-width: 1199px) { .nav-links a[href="#satellite"] { display: none; } }
